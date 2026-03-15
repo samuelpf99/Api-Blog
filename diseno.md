@@ -1,7 +1,10 @@
-logica de negocio
-- objectivo es que los usuarios puedan registrarse, loguearse, crear post, comentar
-
-
+## logica de negocio ##
+- objectivo es que los usuarios puedan: 
+  - registrarse, loguearse
+  - ver users
+  - crear, ver, eliminar y programar posts
+  - crear, ver y eliminar comentarios
+  
 ## tablas ##
 
 - Users:
@@ -41,6 +44,15 @@ logica de negocio
 ## modulos ##
 
 - authentication
-- post
-- comments
+servicios - registro y login
+dtos
 
+- post
+servicios - 
+repositorio
+dtos
+
+- comments
+servicios - 
+repositorio
+dtos

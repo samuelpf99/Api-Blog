@@ -7,10 +7,11 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Post extends Model
 {
+    protected $table = 'posts';
     protected $fillable = ['title', 'content', 'state', 'author_id'];
 
     public function author(): HasOne
     {
-        return $this->hasOne(User::class, 'id','author_id');
+        return $this->hasOne(User::class, 'id', 'author_id');
     }
 }
