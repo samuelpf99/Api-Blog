@@ -5,9 +5,11 @@ namespace App\Modules\User\Controller;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Modules\Shared\Base\BaseDto;
+use App\Modules\User\Exceptions\UserRepositoryException;
 use App\Modules\User\Repositories\UserRepository;
 use App\Modules\User\Requests\UserGetRequest;
-
+use Error;
+use Illuminate\Support\Facades\Log;
 
 class UserController extends Controller
 {
@@ -19,6 +21,14 @@ class UserController extends Controller
     public function get(UserGetRequest $request)
     {
         $dto = $request->toDto();
-        return $this->userRepository->get($dto);   
+        try {
+            return response(['success' => true, 'message' => 'User found successfully', 'user' => $this->userRepository->get($dto)], 200);
+        } catch (UserRepositoryException $e) {
+            Log::error($e->getMessageToLog());
+            return response(['success' => false, 'message' => 'An server error ocurred'], 500);
+        } catch (\Throwable $e) {
+            Log::error($e->getMessage());
+            return response(['success' => false, 'message' => 'An server error ocurred'], 500);
+        }
     }
 }

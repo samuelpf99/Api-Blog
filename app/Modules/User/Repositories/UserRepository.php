@@ -27,7 +27,7 @@ class UserRepository extends BaseRepository implements RepositoryInterface, Catc
     public function get(BaseDto|UserGetDto $dto): Model|null
     {
         return $this->catchException(function () use ($dto) {
-            return User::with($dto->with)->find($dto->id);
+            return User::with($dto->with)->withCount($dto->counts)->find($dto->id);
         });
     }
     // public function getBy(BaseDto $criteriaDto) {}
@@ -44,7 +44,6 @@ class UserRepository extends BaseRepository implements RepositoryInterface, Catc
         } catch (QueryException $e) {
             throw new UserRepositoryException('Error in user repository', previous: $e);
         } catch (Throwable $e) {
-            Log::error($e->getMessage());
             throw new UserRepositoryException('Error in user repository', previous: $e);
         }
     }

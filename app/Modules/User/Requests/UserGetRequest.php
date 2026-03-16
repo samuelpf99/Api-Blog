@@ -46,4 +46,8 @@ class UserGetRequest extends FormRequest
     {
         return UserGetDto::fromRequest($this->validated());
     }
+    public function messages()
+    {
+        return ['id' => 'Is not de correct format'];
+    }
 }
