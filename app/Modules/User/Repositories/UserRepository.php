@@ -7,9 +7,13 @@ use App\Modules\Shared\Base\BaseDto;
 use App\Modules\Shared\Base\BaseRepository;
 use App\Modules\Shared\Contracts\CatchExceptionInterface;
 use App\Modules\Shared\Contracts\RepositoryInterface;
+use App\Modules\User\Dto\UserGetDto;
+use App\Modules\User\Exceptions\UserRepositoryException;
 use Closure;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\Log;
 use Throwable;
 
 class UserRepository extends BaseRepository implements RepositoryInterface, CatchExceptionInterface
@@ -20,27 +24,28 @@ class UserRepository extends BaseRepository implements RepositoryInterface, Catc
         return parent::__construct($model);
     }
 
-    public function get(BaseDto $dto)
+    public function get(BaseDto|UserGetDto $dto): Model|null
     {
         return $this->catchException(function () use ($dto) {
-            return User::find($dto->data['id']);
+            return User::with($dto->with)->find($dto->id);
         });
     }
-    public function getBy(BaseDto $criteriaDto) {}
-    public function getAll(BaseDto $dto) {}
-    public function getAllBy(BaseDto $criteriaDto) {}
-    public function create(BaseDto $dto) {}
-    public function delete(BaseDto $dto) {}
-    public function update(BaseDto $dto) {}
+    // public function getBy(BaseDto $criteriaDto) {}
+    // public function getAll(BaseDto $dto) {}
+    // public function getAllBy(BaseDto $criteriaDto) {}
+    // public function create(BaseDto $dto) {}
+    // public function delete(BaseDto $dto) {}
+    // public function update(BaseDto $dto) {}
 
     public function catchException(Closure $operation)
     {
         try {
-           return $operation();
-        } catch (ModelNotFoundException $e) {
-            throw $e;
+            return $operation();
+        } catch (QueryException $e) {
+            throw new UserRepositoryException('Error in user repository', previous: $e);
         } catch (Throwable $e) {
-            throw $e;
+            Log::error($e->getMessage());
+            throw new UserRepositoryException('Error in user repository', previous: $e);
         }
     }
 }

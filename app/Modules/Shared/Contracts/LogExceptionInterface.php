@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Shared\Interfaces;
+namespace App\Modules\Shared\Contracts;
 
 interface LogExceptionInterface
 {

@@ -2,7 +2,7 @@
 
 namespace App\Modules\User\Exceptions;
 
-use App\Modules\Shared\Interfaces\LogExceptionInterface;
+use App\Modules\Shared\Contracts\LogExceptionInterface;
 use App\Modules\Shared\Traits\LogExceptionTrait;
 use Exception;
 

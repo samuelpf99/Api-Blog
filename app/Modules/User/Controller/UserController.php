@@ -18,7 +18,7 @@ class UserController extends Controller
     }
     public function get(UserGetRequest $request)
     {
-        $dto = new BaseDto($request->validated());
+        $dto = $request->toDto();
         return $this->userRepository->get($dto);   
     }
 }

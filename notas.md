@@ -12,3 +12,6 @@ extended
 - pagination
 - sort
 - direction
+
+lluvia de ideas
+

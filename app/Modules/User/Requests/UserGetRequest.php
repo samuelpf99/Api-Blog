@@ -2,6 +2,7 @@
 
 namespace App\Modules\User\Requests;
 
+use App\Modules\User\Dto\UserGetDto;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -29,21 +30,20 @@ class UserGetRequest extends FormRequest
             'counts' => 'array|nullable'
         ];
     }
-    protected function prepareForValidation()
-    {
-        $this->mergeIfMissing([
-            'with' => [],
-            'counts' => []
-        ]);
-    }
     public function validationData()
     {
         return array_merge($this->all(), [
-            'id' => $this->route('id') ?? null
+            'id' => $this->route('id') ?? null,
+            'with' => $this->query('with') ?? [],
+            'counts' => $this->query('counts') ?? []
         ]);
     }
     public function failedValidation(Validator $validator)
     {
         throw new HttpResponseException(response()->json(['success' => false, 'errors' => $validator->errors()], 422));
+    }
+    public function toDto(): UserGetDto
+    {
+        return UserGetDto::fromRequest($this->validated());
     }
 }
