@@ -13,5 +13,6 @@ extended
 - sort
 - direction
 
-lluvia de ideas
+#tareas
+- crear un FormRequest Base
 

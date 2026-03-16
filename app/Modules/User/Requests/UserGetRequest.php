@@ -27,15 +27,24 @@ class UserGetRequest extends FormRequest
         return [
             'id' => 'required|integer|exists:users,id',
             'with' => 'array|nullable',
-            'counts' => 'array|nullable'
+            'counts' => 'array|nullable',
+            'limit' => 'integer|nullable',
+            'offset' => 'integer|nullable',
+            'orderby' => 'string|nullable',
+            'direction' => 'string|nullable'
         ];
     }
     public function validationData()
     {
         return array_merge($this->all(), [
             'id' => $this->route('id') ?? null,
-            'with' => $this->query('with') ?? [],
-            'counts' => $this->query('counts') ?? []
+            'with' => $this->query('with', []),
+            'counts' => $this->query('counts', []),
+            'limit' => $this->query('limit', null),
+            'offset' => $this->query('offset', null),
+            'orderby' => $this->query('orderby', null),
+            'direction' => $this->query('direction', null)
+
         ]);
     }
     public function failedValidation(Validator $validator)

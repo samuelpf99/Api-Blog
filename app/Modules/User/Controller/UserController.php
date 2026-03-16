@@ -9,6 +9,7 @@ use App\Modules\User\Exceptions\UserRepositoryException;
 use App\Modules\User\Repositories\UserRepository;
 use App\Modules\User\Requests\UserGetRequest;
 use Error;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 class UserController extends Controller
@@ -27,7 +28,7 @@ class UserController extends Controller
             Log::error($e->getMessageToLog());
             return response(['success' => false, 'message' => 'An server error ocurred'], 500);
         } catch (\Throwable $e) {
-            Log::error($e->getMessage());
+            Log::error($e);
             return response(['success' => false, 'message' => 'An server error ocurred'], 500);
         }
     }
