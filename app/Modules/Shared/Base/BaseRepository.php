@@ -13,18 +13,4 @@ abstract class BaseRepository
     {
         $this->model = $model;
     }
-
-    public function get(BaseDto $dto)
-    {
-        $query = $this->model->query();
-        $query->with($dto->relations);
-        $query->withCount($dto->counts);
-        return $query->find($dto['id']);
-    }
-    public function getBy($criteria) {}
-    public function getAll($id) {}
-    public function getAllBy($criteria) {}
-    public function create($data) {}
-    public function update($id) {}
-    public function delete($id) {}
 }

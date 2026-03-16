@@ -2,7 +2,9 @@
 
 namespace App\Modules\User\Requests;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Exceptions\HttpResponseException;
 
 class UserGetRequest extends FormRequest
 {
@@ -23,15 +25,25 @@ class UserGetRequest extends FormRequest
     {
         return [
             'id' => 'required|integer|exists:users,id',
-            'relations' => 'array|nullable',
+            'with' => 'array|nullable',
             'counts' => 'array|nullable'
         ];
     }
     protected function prepareForValidation()
     {
         $this->mergeIfMissing([
-            'relations' => 'array|nullable',
-            'counts' => 'array|nullable'
+            'with' => [],
+            'counts' => []
         ]);
+    }
+    public function validationData()
+    {
+        return array_merge($this->all(), [
+            'id' => $this->route('id') ?? null
+        ]);
+    }
+    public function failedValidation(Validator $validator)
+    {
+        throw new HttpResponseException(response()->json(['success' => false, 'errors' => $validator->errors()], 422));
     }
 }

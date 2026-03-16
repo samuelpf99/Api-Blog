@@ -4,15 +4,15 @@ namespace App\Modules\Shared\Base;
 
 class BaseDto
 {
-    static array $x = ['counts', 'relations'];
-    public array $relations;
+    static array $relations = ['counts', 'relations'];
+    public array $with;
     public array $counts;
     public array $data;
 
     public function __construct(array $data)
     {
-        $this->data = collect($data)->except($this::$x)->all();
-        $this->relations = $data['relations'] ?? [];
+        $this->with = $data['with'] ?? [];
         $this->counts = $data['counts'] ?? [];
+        $this->data = collect($data)->except($this::$relations)->all();
     }
 }

@@ -9,6 +9,7 @@ class Post extends Model
 {
     protected $table = 'posts';
     protected $fillable = ['title', 'content', 'state', 'author_id'];
+    static $relationNames = ['author'];
 
     public function author(): HasOne
     {

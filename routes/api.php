@@ -11,7 +11,6 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::get('/post', function (Request $request) {
-
     return Post::with(['author'])->get();
 });
 
