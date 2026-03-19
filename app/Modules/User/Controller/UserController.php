@@ -21,8 +21,9 @@ class UserController extends Controller
     }
     public function get(UserGetRequest $request)
     {
-        $dto = $request->toDto();
+
         try {
+            $dto = $request->toDto();
             return response(['success' => true, 'message' => 'User found successfully', 'user' => $this->userRepository->get($dto)], 200);
         } catch (UserRepositoryException $e) {
             Log::error($e->getMessageToLog());

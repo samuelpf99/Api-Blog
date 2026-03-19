@@ -1,7 +1,6 @@
 ## logica de negocio ##
 - objectivo es que los usuarios puedan: 
   - registrarse, loguearse
-  - ver users
   - crear, ver, eliminar y programar posts
   - crear, ver y eliminar comentarios
   
