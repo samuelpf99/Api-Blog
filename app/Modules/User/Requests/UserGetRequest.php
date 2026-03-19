@@ -16,22 +16,20 @@ class UserGetRequest extends BaseFormRequest
     {
         return true;
     }
-
     /**
      * Get the validation rules that apply to the request.
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
-    public function rules(): array
+    public function addToValidationData()
     {
-        return [
-            'id' => 'required|integer|exists:users,id',
-        ];
+        return ['id' => $this->route('id') ?? null];
     }
-    public function failedValidation(Validator $validator)
+    public function addToRules()
     {
-        throw new HttpResponseException(response()->json(['success' => false, 'errors' => $validator->errors()], 422));
+        return ['id' => 'required|integer|exists:users,id'];
     }
+
     public function toDto(): UserGetDto
     {
         return UserGetDto::fromRequest($this->validated());

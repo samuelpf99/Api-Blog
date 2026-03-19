@@ -16,7 +16,40 @@ abstract class BaseFormRequest extends FormRequest
     {
         return true;
     }
+    public $withPaginationOptions = false;
 
+    public function getPaginationOptions()
+    {
+        if ($this->withPaginationOptions) {
+            return [
+                'limit' => $this->query('limit', 20),
+                'offset' => $this->query('offset', 0),
+                'orderby' => $this->query('orderby', 'id'),
+                'direction' => $this->query('direction', 'asc')
+            ];
+        }
+        return [];
+    }
+    public function getPaginationOptionsRules()
+    {
+        if ($this->withPaginationOptions) {
+            return [
+                'limit' => 'integer',
+                'offset' => 'integer',
+                'orderby' => 'string',
+                'direction' => 'string'
+            ];
+        }
+        return [];
+    }
+    public function addToValidationData()
+    {
+        return [];
+    }
+    public function addToRules()
+    {
+        return [];
+    }
     /**
      * Get the validation rules that apply to the request.
      *
@@ -25,25 +58,20 @@ abstract class BaseFormRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'id' => 'required|integer|exists:users,id',
+            ...$this->addToRules(),
             'with' => 'array',
             'counts' => 'array',
-            'limit' => 'integer',
-            'offset' => 'integer',
-            'orderby' => 'string',
-            'direction' => 'string'
+            ...$this->getPaginationOptionsRules()
         ];
     }
+    
     public function validationData()
     {
         return array_merge($this->all(), [
-            'id' => $this->route('id') ?? null,
+            ...$this->addToValidationData(),
             'with' => $this->query('with', []),
             'counts' => $this->query('counts', []),
-            'limit' => $this->query('limit', 20),
-            'offset' => $this->query('offset', 0),
-            'orderby' => $this->query('orderby', 'id'),
-            'direction' => $this->query('direction', 'asc')
+            ...$this->getPaginationOptions()
 
         ]);
     }

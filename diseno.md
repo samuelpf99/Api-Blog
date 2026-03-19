@@ -55,3 +55,6 @@ dtos
 servicios - 
 repositorio
 dtos
+
+## Crear un base form request ##
+- que cada form request pueda elegir 
