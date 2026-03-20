@@ -5,6 +5,7 @@ namespace App\Modules\User\Controller;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Modules\Shared\Base\BaseDto;
+use App\Modules\Shared\Helpers\HttpResponseHelper;
 use App\Modules\User\Exceptions\UserRepositoryException;
 use App\Modules\User\Repositories\UserRepository;
 use App\Modules\User\Requests\UserGetAllRequest;
@@ -25,13 +26,13 @@ class UserController extends Controller
 
         try {
             $dto = $request->toDto();
-            return response(['success' => true, 'message' => 'User found successfully', 'user' => $this->userRepository->get($dto)], 200);
+            return HttpResponseHelper::success(message: 'User found successfully', data: [$this->userRepository->get($dto)]);
         } catch (UserRepositoryException $e) {
             Log::error($e->getMessageToLog());
-            return response(['success' => false, 'message' => 'An server error ocurred'], 500);
+            return HttpResponseHelper::error(message: 'An server error ocurred');
         } catch (\Throwable $e) {
             Log::error($e);
-            return response(['success' => false, 'message' => 'An server error ocurred'], 500);
+            return HttpResponseHelper::error(message: 'An server error ocurred');
         }
     }
 
@@ -40,14 +41,13 @@ class UserController extends Controller
 
         try {
             $dto = $request->toDto();
-            return response(['success' => true, 'message' => 'Users retrieved successfully', 'users' => $this->userRepository->getAll($dto)], 200);
+            return HttpResponseHelper::success(message: 'Users retrieved successfully', data: [$this->userRepository->getAll($dto)]);
         } catch (UserRepositoryException $e) {
             Log::error($e->getMessageToLog());
-            return response(['success' => false, 'message' => 'An server error ocurred'], 500);
+            return HttpResponseHelper::error(message: 'An server error ocurred');
         } catch (\Throwable $e) {
             Log::error($e);
-            return response(['success' => false, 'message' => 'An server error ocurred'], 500);
+            return HttpResponseHelper::error(message: 'An server error ocurred');
         }
     }
-
 }

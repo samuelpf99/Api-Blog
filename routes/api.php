@@ -13,3 +13,4 @@ Route::get('/user', function (Request $request) {
 Route::get('/users/{id}', [UserController::class, 'get']);
 Route::get('/users', [UserController::class, 'getAll']);
 
+
