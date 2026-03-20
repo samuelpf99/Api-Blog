@@ -49,4 +49,5 @@ class UserController extends Controller
             return response(['success' => false, 'message' => 'An server error ocurred'], 500);
         }
     }
+
 }

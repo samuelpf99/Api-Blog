@@ -24,6 +24,29 @@ class UserGetAllRequest extends BaseFormRequest
      */
     public $withPaginationOptions = true;
 
+    public function addToValidationData()
+    {
+        return [
+            'name' => $this->query('name', null),
+            'email' => $this->query('email', null),
+            'email_verified_at' => $this->query('email_verified_at', null),
+            'state' => $this->query('state', null),
+            'created_at' => $this->query('created_at', null),
+            'updated_at' => $this->query('updated_at', null),
+        ];
+    }
+    public function addToRules()
+    {
+        return [
+            'name' => 'string|nullable',
+            'email' => 'email|nullable',
+            'email_verified_at' => 'date|nullable',
+            'state' => 'string|nullable',
+            'created_at' => 'date|nullable',
+            'updated_at' => 'date|nullable',
+        ];
+    }
+
     public function toDto(): UserGetAllDto
     {
         return UserGetAllDto::fromRequest($this->validated());

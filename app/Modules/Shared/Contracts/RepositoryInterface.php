@@ -10,9 +10,7 @@ interface RepositoryInterface
 {
 
     public function get(BaseDto $dto): Model|null;
-    // public function getBy(BaseDto $criteriaDto): Model|null;
-    // public function getAll(BaseDto $dto): Collection;
-    // public function getAllBy(BaseDto $criteriaDto): Collection;
+    public function getAll(BaseDto $dto): Collection;
     // public function create(BaseDto $dto): Model;
     // public function update(BaseDto $dto): Model;
     // public function delete(BaseDto $dto): Model;

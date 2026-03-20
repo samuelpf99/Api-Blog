@@ -10,9 +10,6 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::get('/post', function (Request $request) {
-    return Post::with(['author'])->get();
-});
-
 Route::get('/users/{id}', [UserController::class, 'get']);
 Route::get('/users', [UserController::class, 'getAll']);
+
