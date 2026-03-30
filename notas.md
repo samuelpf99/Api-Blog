@@ -1,1 +1,1 @@
-# Me quede en la implementacion de los filtros de getAll
+# Me quede en la implementacion de userUpdateRequest que no valida bien los campos que son opcionales si existe otro

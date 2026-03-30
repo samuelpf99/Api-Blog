@@ -4,9 +4,7 @@ namespace App\Modules\User\Requests;
 
 use App\Modules\Shared\Base\BaseFormRequest;
 use App\Modules\User\Dto\UserGetAllDto;
-use App\Modules\User\Dto\UserGetDto;
-use Illuminate\Contracts\Validation\Validator;
-use Illuminate\Http\Exceptions\HttpResponseException;
+
 
 class UserGetAllRequest extends BaseFormRequest
 {
@@ -24,31 +22,44 @@ class UserGetAllRequest extends BaseFormRequest
      */
     public $withPaginationOptions = true;
 
-    public function addToValidationData()
+    public function addToValidationData(): array
     {
         return [
-            'name' => $this->query('name', null),
-            'email' => $this->query('email', null),
-            'email_verified_at' => $this->query('email_verified_at', null),
-            'state' => $this->query('state', null),
-            'created_at' => $this->query('created_at', null),
-            'updated_at' => $this->query('updated_at', null),
+            'filters' => [
+                'name' => $this->query('name', null),
+                'email' => $this->query('email', null),
+                'email_verified_at' => $this->query('email_verified_at', null),
+                'state' => $this->query('state', null),
+                'created_at' => $this->query('created_at', null),
+                'updated_at' => $this->query('updated_at', null),
+            ]
         ];
     }
-    public function addToRules()
+    public function addToRules(): array
     {
         return [
-            'name' => 'string|nullable',
-            'email' => 'email|nullable',
-            'email_verified_at' => 'date|nullable',
-            'state' => 'string|nullable',
-            'created_at' => 'date|nullable',
-            'updated_at' => 'date|nullable',
+            'filters.name' => 'string|nullable',
+            'filters.email' => 'email|nullable',
+            'filters.email_verified_at' => 'date|nullable',
+            'filters.state' => 'string|nullable',
+            'filters.created_at' => 'date|nullable',
+            'filters.updated_at' => 'date|nullable',
         ];
+    }
+
+    public function cleanNullFilters($validated)
+    {
+        foreach ($validated['filters'] as $name => $value) {
+            if ($value !== null) {
+                continue;
+            }
+            unset($validated['filters'][$name]);
+        }
+        return $validated;
     }
 
     public function toDto(): UserGetAllDto
     {
-        return UserGetAllDto::fromRequest($this->validated());
+        return UserGetAllDto::fromRequest($this->cleanNullFilters($this->validated()));
     }
 }

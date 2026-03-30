@@ -13,9 +13,9 @@ class HttpResponseHelper
         return response()->json(['success' => true, 'message' => $message, 'data' => $data], $status);
     }
 
-    public static function error(string $message, array $data = [],  int $status = 400): JsonResponse
+    public static function error(string $message, array $errors = [],  int $status = 400): JsonResponse
     {
 
-        return response()->json(['success' => false, 'message' => $message, 'data' => $data], $status);
+        return response()->json(['success' => false, 'message' => $message, 'errors' => $errors], $status);
     }
 }

@@ -21,11 +21,11 @@ class UserGetRequest extends BaseFormRequest
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
-    public function addToValidationData()
+    public function addToValidationData(): array
     {
         return ['id' => $this->route('id') ?? null];
     }
-    public function addToRules()
+    public function addToRules(): array
     {
         return ['id' => 'required|integer|exists:users,id'];
     }
@@ -36,6 +36,6 @@ class UserGetRequest extends BaseFormRequest
     }
     public function messages()
     {
-        return ['id' => 'Is not the correct format'];
+        return ['id' => 'User not found'];
     }
 }

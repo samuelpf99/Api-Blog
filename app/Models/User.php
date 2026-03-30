@@ -24,7 +24,6 @@ class User extends Authenticatable
         'password',
         'state'
     ];
-
     /**
      * The attributes that should be hidden for serialization.
      *
@@ -35,6 +34,14 @@ class User extends Authenticatable
         'remember_token',
     ];
     static $relationNames = ['posts'];
+    static $filters = [
+        'name' => '=',
+        'email' => '=',
+        'email_verified_at' => '=',
+        'state' => '=',
+        'created_at' => '=',
+        'updated_at' => '=',
+    ];
     /**
      * Get the attributes that should be cast.
      *

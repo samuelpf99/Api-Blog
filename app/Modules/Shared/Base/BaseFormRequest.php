@@ -2,6 +2,7 @@
 
 namespace App\Modules\Shared\Base;
 
+use App\Modules\Shared\Helpers\HttpResponseHelper;
 use App\Modules\User\Dto\UserGetDto;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
@@ -42,14 +43,10 @@ abstract class BaseFormRequest extends FormRequest
         }
         return [];
     }
-    public function addToValidationData()
-    {
-        return [];
-    }
-    public function addToRules()
-    {
-        return [];
-    }
+    abstract public function addToValidationData(): array;
+
+    abstract public function addToRules(): array;
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -64,7 +61,7 @@ abstract class BaseFormRequest extends FormRequest
             ...$this->getPaginationOptionsRules()
         ];
     }
-    
+
     public function validationData()
     {
         return array_merge($this->all(), [
@@ -77,11 +74,11 @@ abstract class BaseFormRequest extends FormRequest
     }
     public function failedValidation(Validator $validator)
     {
-        throw new HttpResponseException(response()->json(['success' => false, 'errors' => $validator->errors()], 422));
+        throw new HttpResponseException(HttpResponseHelper::error(message: 'The given data was invalid.', errors: $validator->errors()->toArray(), status: 422));
     }
     abstract public function toDto(): BaseDto;
     public function messages()
     {
-        return ['id' => 'Is not the correct format'];
+        return ['id' => 'must be a number'];
     }
 }
