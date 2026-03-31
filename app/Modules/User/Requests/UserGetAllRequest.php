@@ -4,7 +4,7 @@ namespace App\Modules\User\Requests;
 
 use App\Modules\Shared\Base\BaseFormRequest;
 use App\Modules\User\Dto\UserGetAllDto;
-
+use Illuminate\Contracts\Validation\ValidationRule;
 
 class UserGetAllRequest extends BaseFormRequest
 {
@@ -15,10 +15,11 @@ class UserGetAllRequest extends BaseFormRequest
     {
         return true;
     }
+
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public $withPaginationOptions = true;
 
@@ -26,40 +27,50 @@ class UserGetAllRequest extends BaseFormRequest
     {
         return [
             'filters' => [
-                'name' => $this->query('name', null),
-                'email' => $this->query('email', null),
+                'name'              => $this->query('name', null),
+                'email'             => $this->query('email', null),
                 'email_verified_at' => $this->query('email_verified_at', null),
-                'state' => $this->query('state', null),
-                'created_at' => $this->query('created_at', null),
-                'updated_at' => $this->query('updated_at', null),
-            ]
-        ];
-    }
-    public function addToRules(): array
-    {
-        return [
-            'filters.name' => 'string|nullable',
-            'filters.email' => 'email|nullable',
-            'filters.email_verified_at' => 'date|nullable',
-            'filters.state' => 'string|nullable',
-            'filters.created_at' => 'date|nullable',
-            'filters.updated_at' => 'date|nullable',
+                'state'             => $this->query('state', null),
+                'created_at'        => $this->query('created_at', null),
+                'updated_at'        => $this->query('updated_at', null),
+            ],
         ];
     }
 
-    public function cleanNullFilters($validated)
+    public function addToRules(): array
     {
-        foreach ($validated['filters'] as $name => $value) {
+        return [
+            'filters.name'              => 'string|nullable',
+            'filters.email'             => 'email|nullable',
+            'filters.email_verified_at' => 'date|nullable',
+            'filters.state'             => 'string|nullable',
+            'filters.created_at'        => 'date|nullable',
+            'filters.updated_at'        => 'date|nullable',
+        ];
+    }
+
+    public function cleanNullFilters($filters)
+    {
+        foreach ($filters as $name => $value) {
             if ($value !== null) {
                 continue;
             }
-            unset($validated['filters'][$name]);
+            unset($filters[$name]);
         }
-        return $validated;
+
+        return $filters;
     }
 
     public function toDto(): UserGetAllDto
     {
-        return UserGetAllDto::fromRequest($this->cleanNullFilters($this->validated()));
+        return new UserGetAllDto(
+            with: $this->validated('with'),
+            counts: $this->validated('counts'),
+            limit: $this->validated('limit'),
+            offset: $this->validated('offset'),
+            orderby: $this->validated('orderby'),
+            direction: $this->validated('direction'),
+            filters: $this->cleanNullFilters($this->validated('filters')),
+        );
     }
 }

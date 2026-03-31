@@ -1,0 +1,12 @@
+<?php
+
+namespace App\Modules\Post\Exceptions;
+
+use App\Modules\Shared\Contracts\LogExceptionInterface;
+use App\Modules\Shared\Traits\LogExceptionTrait;
+use Exception;
+
+class PostRepositoryException extends Exception implements LogExceptionInterface
+{
+    use LogExceptionTrait;
+}

@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Modules\Post\Requests;
+
+use App\Modules\Post\Dto\PostGetDto;
+use App\Modules\Shared\Base\BaseFormRequest;
+use Illuminate\Contracts\Validation\ValidationRule;
+
+class PostGetRequest extends BaseFormRequest
+{
+    /**
+     * Determine if the post is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, ValidationRule|array<mixed>|string>
+     */
+    public function addToValidationData(): array
+    {
+        return ['id' => $this->route('id') ?? null];
+    }
+
+    public function addToRules(): array
+    {
+        return ['id' => 'required|integer|exists:posts,id'];
+    }
+
+    public function toDto(): PostGetDto
+    {
+        return new PostGetDto(
+            id: $this->validated('id'),
+            with: $this->validated('with'),
+            counts: $this->validated('counts'),
+        );
+    }
+
+    public function messages()
+    {
+        return ['id' => 'Post not found'];
+    }
+}

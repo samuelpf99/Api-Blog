@@ -6,6 +6,5 @@ use Closure;
 
 interface CatchExceptionInterface
 {
-
     public function catchException(Closure $operation);
 }

@@ -1,0 +1,108 @@
+<?php
+
+namespace App\Modules\Post\Repositories;
+
+use App\Models\Post;
+use App\Modules\Post\Dto\PostCreateDto;
+use App\Modules\Post\Dto\PostDeleteDto;
+use App\Modules\Post\Dto\PostGetAllDto;
+use App\Modules\Post\Dto\PostGetDto;
+use App\Modules\Post\Dto\PostUpdateDto;
+use App\Modules\Post\Exceptions\PostRepositoryException;
+use App\Modules\Shared\Base\BaseDto;
+use App\Modules\Shared\Base\BaseRepository;
+use App\Modules\Shared\Contracts\CatchExceptionInterface;
+use App\Modules\Shared\Contracts\RepositoryInterface;
+use Closure;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\QueryException;
+use Throwable;
+
+class PostRepository extends BaseRepository implements CatchExceptionInterface, RepositoryInterface
+{
+    public function __construct(Post $model)
+    {
+        parent::__construct($model);
+    }
+
+    public function get(BaseDto|PostGetDto $dto): ?Model
+    {
+        return $this->catchException(function () use ($dto) {
+            $post = Post::with($dto->with)->withCount($dto->counts)->find($dto->id);
+            if (! $post) {
+                throw new PostRepositoryException('Post not found');
+            }
+
+            return $post;
+        });
+    }
+
+    public function getAll(BaseDto|PostGetAllDto $dto): Collection
+    {
+        return $this->catchException(function () use ($dto) {
+            $query = Post::query();
+            $this->model->filter($query, $dto->filters);
+
+            return $query->with($dto->with)->withCount($dto->counts)->orderBy($dto->orderby, $dto->direction)->offset($dto->offset)->limit($dto->limit)->get();
+        });
+    }
+
+    public function create(BaseDto|PostCreateDto $dto): bool
+    {
+
+        return $this->catchException(function () use ($dto) {
+            $post = Post::create([
+                'title'        => $dto->title,
+                'content'      => $dto->content,
+                'state'        => $dto->state,
+                'author_id'    => $dto->authorId,
+            ]);
+
+            return $post ? true : false;
+        });
+    }
+
+    public function delete(BaseDto|PostDeleteDto $dto): bool
+    {
+        return $this->catchException(function () use ($dto) {
+            $post = Post::find($dto->id);
+            if ($post) {
+                $post->delete();
+
+                return true;
+            } else {
+                throw new PostRepositoryException('Post not found');
+            }
+        });
+    }
+
+    public function update(BaseDto|PostUpdateDto $dto): Model
+    {
+
+        return $this->catchException(function () use ($dto) {
+            $post = Post::find($dto->id);
+            if ($post) {
+                $post->update(
+                    $dto->toArray(),
+                );
+
+                return $post;
+            } else {
+                throw new ModelNotFoundException('Post not found');
+            }
+        });
+    }
+
+    public function catchException(Closure $operation)
+    {
+        try {
+            return $operation();
+        } catch (QueryException $e) {
+            throw new PostRepositoryException('Error in post repository', previous: $e);
+        } catch (Throwable $e) {
+            throw new PostRepositoryException('Error in post repository', previous: $e);
+        }
+    }
+}

@@ -3,9 +3,10 @@
 namespace App\Modules\User\Requests;
 
 use App\Modules\Shared\Base\BaseFormRequest;
-use App\Modules\User\Dto\UserGetDto;
 use App\Modules\User\Dto\UserUpdateDto;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Validation\Validator;
+use phpDocumentor\Reflection\Types\This;
 
 class UserUpdateRequest extends BaseFormRequest
 {
@@ -16,48 +17,58 @@ class UserUpdateRequest extends BaseFormRequest
     {
         return true;
     }
+
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function addToValidationData(): array
     {
         return [
-            'id' => $this->route('id') ?? null,
-            'name' => $this->input('name') ?? null,
-            'email' => $this->input('email') ?? null,
+            'id'       => $this->route('id') ?? null,
+            'name'     => $this->input('name') ?? null,
+            'email'    => $this->input('email') ?? null,
             'password' => $this->input('password') ?? null,
-            'state' => $this->input('state') ?? null
+            'state'    => $this->input('state') ?? null,
         ];
     }
 
     public function addToRules(): array
     {
+
         return [
-            'id' => 'required|integer|exists:users,id',
-            'name' => 'nullable|string|max:255',
-            'email' => 'nullable|email|unique:users,email,' . $this->route('id'),
+            'id'       => 'required|integer|exists:users,id',
+            'name'     => 'nullable|string|max:255',
+            'email'    => 'nullable|email|unique:users,email,'.$this->route('id'),
             'password' => 'nullable|string|min:8',
-            'state' => 'nullable|in:active,inactive',
+            'state'    => 'nullable|in:active,inactive',
         ];
     }
-protected function withValidator(Validator $validator)
-{
-    $validator->after(function ($validator) {
-        if (
-            !$this->filled('name') &&
-            !$this->filled('email') &&
-            !$this->filled('password') &&
-            !$this->filled('state')
-        ) {
-            $validator->errors()->add('fields', 'Debes enviar al menos un campo: name, email, password o state.');
-        }
-    });
-}
+
+    protected function withValidator(Validator $validator)
+    {
+        $validator->after(function ($validator) {
+            if (
+                ! $this->filled('name') &&
+                ! $this->filled('email') &&
+                ! $this->filled('password') &&
+                ! $this->filled('state')
+            ) {
+                $validator->errors()->add('fields', 'You have to send at least: name, email, password o state.');
+            }
+        });
+    }
+
     public function toDto(): UserUpdateDto
     {
-        
-        return UserUpdateDto::fromRequest($this->validated());
+
+        return new UserUpdateDto(
+            id: $this->validated('id'),
+            name: $this->validated('name'),
+            email: $this->validated('email'),
+            password: $this->validated('password'),
+            state: $this->validated('state'),
+        );
     }
 }

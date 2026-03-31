@@ -16,21 +16,26 @@ use Illuminate\Support\Facades\Log;
 class UserController extends Controller
 {
     protected $userRepository;
+
     public function __construct(UserRepository $userRepository)
     {
         $this->userRepository = $userRepository;
     }
+
     public function get(UserGetRequest $request)
     {
 
         try {
             $dto = $request->toDto();
+
             return HttpResponseHelper::success(message: 'User found successfully', data: ['user' => $this->userRepository->get($dto)]);
         } catch (UserRepositoryException $e) {
             Log::error($e->getMessageToLog());
+
             return HttpResponseHelper::error(message: 'An server error ocurred');
         } catch (\Throwable $e) {
             Log::error($e);
+
             return HttpResponseHelper::error(message: 'An server error ocurred');
         }
     }
@@ -40,12 +45,15 @@ class UserController extends Controller
 
         try {
             $dto = $request->toDto();
+
             return HttpResponseHelper::success(message: 'Users retrieved successfully', data: ['users' => $this->userRepository->getAll($dto)]);
         } catch (UserRepositoryException $e) {
             Log::error($e->getMessageToLog());
+
             return HttpResponseHelper::error(message: 'An server error ocurred');
         } catch (\Throwable $e) {
             Log::error($e);
+
             return HttpResponseHelper::error(message: 'An server error ocurred');
         }
     }
@@ -54,12 +62,15 @@ class UserController extends Controller
     {
         try {
             $dto = $request->toDto();
-            return HttpResponseHelper::success(message: 'User created successfully', data: ['created' => $this->userRepository->create($dto)]);
+
+            return HttpResponseHelper::success(message: 'User created successfully', data: []);
         } catch (UserRepositoryException $e) {
             Log::error($e->getMessageToLog());
+
             return HttpResponseHelper::error(message: 'An server error ocurred');
         } catch (\Throwable $e) {
             Log::error($e);
+
             return HttpResponseHelper::error(message: 'An server error ocurred');
         }
     }
@@ -68,25 +79,32 @@ class UserController extends Controller
     {
         try {
             $dto = $request->toDto();
-            return HttpResponseHelper::success(message: 'User deleted successfully', data: ['deleted' => $this->userRepository->delete($dto)]);
+
+            return HttpResponseHelper::success(message: 'User deleted successfully', data: []);
         } catch (UserRepositoryException $e) {
             Log::error($e->getMessageToLog());
+
             return HttpResponseHelper::error(message: 'An server error ocurred');
         } catch (\Throwable $e) {
             Log::error($e);
+
             return HttpResponseHelper::error(message: 'An server error ocurred');
         }
     }
+
     public function update(UserUpdateRequest $request)
     {
         try {
             $dto = $request->toDto();
+
             return HttpResponseHelper::success(message: 'User updated successfully', data: [$this->userRepository->update($dto)]);
         } catch (UserRepositoryException $e) {
             Log::error($e->getMessageToLog());
+
             return HttpResponseHelper::error(message: 'An server error ocurred');
         } catch (\Throwable $e) {
             Log::error($e);
+
             return HttpResponseHelper::error(message: 'An server error ocurred');
         }
     }

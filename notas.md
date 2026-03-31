@@ -1,1 +1,1 @@
-# Me quede en la implementacion de userUpdateRequest que no valida bien los campos que son opcionales si existe otro
+# Me quede arreglando la ruta /posts -> metodo Post que me devuelve un mensaje 200 cuando el usuario no se ha creado

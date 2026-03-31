@@ -8,6 +8,5 @@ use Exception;
 
 class UserRepositoryException extends Exception implements LogExceptionInterface
 {
-
     use LogExceptionTrait;
 }

@@ -4,5 +4,7 @@ namespace App\Modules\Shared\Base;
 
 abstract class BaseDto
 {
-    abstract static function fromRequest(array $data): self;
+    abstract public static function fromArray(array $data): self;
+
+    abstract public function toArray(): array;
 }

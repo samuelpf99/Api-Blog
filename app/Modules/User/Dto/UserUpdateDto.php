@@ -14,26 +14,26 @@ class UserUpdateDto extends BaseDto
         public readonly ?string $state
     ) {}
 
-    public static function fromRequest(array $data): self
+    public static function fromArray(array $data): self
     {
         return new self(
             id: $data['id'],
             name: $data['name'] ?? null,
             email: $data['email'] ?? null,
             password: $data['password'] ?? null,
-            state: $data['state'] ?? null
+            state: $data['state'] ?? null,
         );
     }
 
-    public function toUpdateArray(): array
+    public function toArray(): array
     {
         $data = [
-            'name' => $this->name,
-            'email' => $this->email,
+            'name'     => $this->name,
+            'email'    => $this->email,
             'password' => $this->password ? bcrypt($this->password) : null,
-            'state' => $this->state,
+            'state'    => $this->state,
         ];
 
-        return array_filter($data, fn($v) => !is_null($v));
+        return array_filter($data, fn ($v) => ! is_null($v));
     }
 }

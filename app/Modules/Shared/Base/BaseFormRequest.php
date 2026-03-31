@@ -3,7 +3,7 @@
 namespace App\Modules\Shared\Base;
 
 use App\Modules\Shared\Helpers\HttpResponseHelper;
-use App\Modules\User\Dto\UserGetDto;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -17,32 +17,37 @@ abstract class BaseFormRequest extends FormRequest
     {
         return true;
     }
+
     public $withPaginationOptions = false;
 
     public function getPaginationOptions()
     {
         if ($this->withPaginationOptions) {
             return [
-                'limit' => $this->query('limit', 20),
-                'offset' => $this->query('offset', 0),
-                'orderby' => $this->query('orderby', 'id'),
-                'direction' => $this->query('direction', 'asc')
+                'limit'     => $this->query('limit', 20),
+                'offset'    => $this->query('offset', 0),
+                'orderby'   => $this->query('orderby', 'id'),
+                'direction' => $this->query('direction', 'asc'),
             ];
         }
+
         return [];
     }
+
     public function getPaginationOptionsRules()
     {
         if ($this->withPaginationOptions) {
             return [
-                'limit' => 'integer',
-                'offset' => 'integer',
-                'orderby' => 'string',
-                'direction' => 'string'
+                'limit'     => 'integer',
+                'offset'    => 'integer',
+                'orderby'   => 'string',
+                'direction' => 'string',
             ];
         }
+
         return [];
     }
+
     abstract public function addToValidationData(): array;
 
     abstract public function addToRules(): array;
@@ -50,15 +55,15 @@ abstract class BaseFormRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
         return [
             ...$this->addToRules(),
-            'with' => 'array',
+            'with'   => 'array',
             'counts' => 'array',
-            ...$this->getPaginationOptionsRules()
+            ...$this->getPaginationOptionsRules(),
         ];
     }
 
@@ -66,17 +71,20 @@ abstract class BaseFormRequest extends FormRequest
     {
         return array_merge($this->all(), [
             ...$this->addToValidationData(),
-            'with' => $this->query('with', []),
+            'with'   => $this->query('with', []),
             'counts' => $this->query('counts', []),
-            ...$this->getPaginationOptions()
+            ...$this->getPaginationOptions(),
 
         ]);
     }
+
     public function failedValidation(Validator $validator)
     {
         throw new HttpResponseException(HttpResponseHelper::error(message: 'The given data was invalid.', errors: $validator->errors()->toArray(), status: 422));
     }
+
     abstract public function toDto(): BaseDto;
+
     public function messages()
     {
         return ['id' => 'must be a number'];

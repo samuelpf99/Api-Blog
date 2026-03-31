@@ -4,9 +4,7 @@ namespace App\Modules\User\Requests;
 
 use App\Modules\Shared\Base\BaseFormRequest;
 use App\Modules\User\Dto\UserCreateDto;
-use App\Modules\User\Dto\UserGetDto;
-use Illuminate\Contracts\Validation\Validator;
-use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Contracts\Validation\ValidationRule;
 
 class UserCreateRequest extends BaseFormRequest
 {
@@ -17,32 +15,39 @@ class UserCreateRequest extends BaseFormRequest
     {
         return true;
     }
+
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function addToValidationData(): array
     {
         return [
-            'name' => $this->json('name') ?? null,
-            'email' => $this->json('email') ?? null,
+            'name'     => $this->json('name') ?? null,
+            'email'    => $this->json('email') ?? null,
             'password' => $this->json('password') ?? null,
-            'state' => $this->json('state') ?? null
+            'state'    => $this->json('state') ?? null,
         ];
     }
+
     public function addToRules(): array
     {
         return [
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
+            'name'     => 'required|string|max:255',
+            'email'    => 'required|email|unique:users,email',
             'password' => 'required|string|min:8',
-            'state' => 'required|in:active,inactive'
+            'state'    => 'required|in:active,inactive',
         ];
     }
 
     public function toDto(): UserCreateDto
     {
-        return UserCreateDto::fromRequest($this->validated());
+        return new UserCreateDto(
+            name: $this->validated('name'),
+            email: $this->validated('email'),
+            password: $this->validated('password'),
+            state: $this->validated('state'),
+        );
     }
 }

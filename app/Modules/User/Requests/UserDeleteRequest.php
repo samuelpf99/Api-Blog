@@ -4,7 +4,7 @@ namespace App\Modules\User\Requests;
 
 use App\Modules\Shared\Base\BaseFormRequest;
 use App\Modules\User\Dto\UserDeleteDto;
-use App\Modules\User\Dto\UserGetDto;
+use Illuminate\Contracts\Validation\ValidationRule;
 
 class UserDeleteRequest extends BaseFormRequest
 {
@@ -15,10 +15,11 @@ class UserDeleteRequest extends BaseFormRequest
     {
         return true;
     }
+
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function addToValidationData(): array
     {
@@ -26,6 +27,7 @@ class UserDeleteRequest extends BaseFormRequest
             'id' => $this->route('id') ?? null,
         ];
     }
+
     public function addToRules(): array
     {
         return [
@@ -35,6 +37,6 @@ class UserDeleteRequest extends BaseFormRequest
 
     public function toDto(): UserDeleteDto
     {
-        return UserDeleteDto::fromRequest($this->validated());
+        return new UserDeleteDto(id: $this->validated('id'));
     }
 }

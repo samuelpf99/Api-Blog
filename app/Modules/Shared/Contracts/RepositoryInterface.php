@@ -8,10 +8,13 @@ use Illuminate\Database\Eloquent\Model;
 
 interface RepositoryInterface
 {
+    public function get(BaseDto $dto): ?Model;
 
-    public function get(BaseDto $dto): Model|null;
     public function getAll(BaseDto $dto): Collection;
+
     public function create(BaseDto $dto): bool;
+
     public function update(BaseDto $dto): Model;
+
     public function delete(BaseDto $dto): bool;
 }
