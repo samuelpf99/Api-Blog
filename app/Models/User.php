@@ -5,8 +5,8 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
 use App\Modules\Shared\Constants\Operator;
+use App\Modules\Shared\Traits\Filterable;
 use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -15,7 +15,7 @@ use Illuminate\Notifications\Notifiable;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use Filterable, HasFactory, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -50,23 +50,6 @@ class User extends Authenticatable
         'updated_at'        => Operator::Equal,
     ];
 
-    public function filter(Builder $query, array $filters)
-    {
-        if (empty($filters)) {
-            return;
-        } else {
-            foreach ($filters as $name => $value) {
-                if ($this::$filters[$name] == Operator::Like) {
-                    $query->where($name, Operator::Like->value, "%$value%");
-                } else {
-                    $query->where($name, Operator::Equal->value, $value);
-                }
-            }
-        }
-
-        return $query;
-    }
-
     /**
      * Get the attributes that should be cast.
      *
@@ -83,5 +66,10 @@ class User extends Authenticatable
     public function posts(): HasMany
     {
         return $this->hasMany(Post::class, 'author_id', 'id');
+    }
+    public function comments(): HasMany
+    {
+
+        return $this->hasMany(Comment::class, 'author_id', 'id');
     }
 }

@@ -15,8 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->text('content');
-            $table->string('state','20');
+            $table->string('state', '20');
             $table->foreignId('author_id')->constrained('users')->nullOnDelete();
+            $table->foreignId('category_id')->constrained('categories')->nullOnDelete();
             $table->timestamps();
         });
     }

@@ -62,7 +62,7 @@ class PostController extends Controller
     {
         try {
             $dto = $request->toDto();
-
+            $this->postRepository->create($dto);
             return HttpResponseHelper::success(message: 'Post created successfully', data: []);
         } catch (PostRepositoryException $e) {
             Log::error($e->getMessageToLog());

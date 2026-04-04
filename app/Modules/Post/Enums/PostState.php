@@ -4,7 +4,7 @@ namespace App\Modules\Post\Enums;
 
 enum PostState: string
 {
-    case Active    = 'active';
-    case Inactive  = 'inactive';
-    case Suspended = 'suspended';
+    case Draft    = 'draft';
+    case Published  = 'published';
+    case Unpublished = 'unpublished';
 }

@@ -63,6 +63,8 @@ abstract class BaseFormRequest extends FormRequest
             ...$this->addToRules(),
             'with'   => 'array',
             'counts' => 'array',
+            'with.*' => 'alpha',
+            'counts.*' => 'alpha',
             ...$this->getPaginationOptionsRules(),
         ];
     }
@@ -85,8 +87,10 @@ abstract class BaseFormRequest extends FormRequest
 
     abstract public function toDto(): BaseDto;
 
-    public function messages()
+    public function attributes()
     {
-        return ['id' => 'must be a number'];
+        return [
+            // 'with.*' => 'element'
+        ];
     }
 }

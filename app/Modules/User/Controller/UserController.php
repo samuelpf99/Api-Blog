@@ -62,7 +62,7 @@ class UserController extends Controller
     {
         try {
             $dto = $request->toDto();
-
+            $this->userRepository->create($dto);
             return HttpResponseHelper::success(message: 'User created successfully', data: []);
         } catch (UserRepositoryException $e) {
             Log::error($e->getMessageToLog());

@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use App\Modules\Shared\Constants\Operator;
+use App\Modules\Shared\Traits\Filterable;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+
+class Tag extends Model
+{
+    use Filterable;
+
+    protected $table = 'tags';
+
+    protected $fillable = ['name'];
+
+    public static $relationNames = ['posts'];
+
+    public static array $filters = [
+        'name' => Operator::Equal,
+    ];
+    public function posts(): BelongsToMany
+    {
+        return $this->belongsToMany(Post::class);
+    }
+}

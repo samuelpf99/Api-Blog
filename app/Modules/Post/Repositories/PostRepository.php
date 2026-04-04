@@ -14,6 +14,7 @@ use App\Modules\Shared\Base\BaseRepository;
 use App\Modules\Shared\Contracts\CatchExceptionInterface;
 use App\Modules\Shared\Contracts\RepositoryInterface;
 use Closure;
+use Exception;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -60,7 +61,7 @@ class PostRepository extends BaseRepository implements CatchExceptionInterface, 
                 'author_id'    => $dto->authorId,
             ]);
 
-            return $post ? true : false;
+            return $post ? true : new Exception('Error creating post');
         });
     }
 

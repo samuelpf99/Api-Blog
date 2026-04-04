@@ -14,6 +14,7 @@ use App\Modules\User\Dto\UserGetDto;
 use App\Modules\User\Dto\UserUpdateDto;
 use App\Modules\User\Exceptions\UserRepositoryException;
 use Closure;
+use Exception;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -32,7 +33,7 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
         return $this->catchException(function () use ($dto) {
             $user = User::with($dto->with)->withCount($dto->counts)->find($dto->id);
             if (! $user) {
-                throw new UserRepositoryException('User not found');
+                throw new ModelNotFoundException('User not found');
             }
 
             return $user;
@@ -60,7 +61,7 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
                 'state'    => $dto->state,
             ]);
 
-            return $user ? true : false;
+            return $user ? true : new Exception('Error creating user');
         });
     }
 
@@ -73,7 +74,7 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
 
                 return true;
             } else {
-                throw new UserRepositoryException('User not found');
+                throw new ModelNotFoundException('User not found');
             }
         });
     }

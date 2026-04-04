@@ -3,17 +3,22 @@
 namespace App\Models;
 
 use App\Modules\Shared\Constants\Operator;
+use App\Modules\Shared\Traits\Filterable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Post extends Model
 {
+    use Filterable;
+
     protected $table = 'posts';
 
-    protected $fillable = ['title', 'content', 'state', 'author_id'];
+    protected $fillable = ['title', 'content', 'state', 'author_id', 'category_id'];
 
-    public static $relationNames = ['author'];
+    public static $relationNames = ['author', 'category', 'comments'];
 
     public static array $filters = [
         'title'                 => Operator::Equal,
@@ -25,25 +30,22 @@ class Post extends Model
 
     ];
 
-    public function filter(Builder $query, array $filters)
-    {
-        if (empty($filters)) {
-            return;
-        } else {
-            foreach ($filters as $name => $value) {
-                if ($this::$filters[$name] == Operator::Like) {
-                    $query->where($name, Operator::Like->value, "%$value%");
-                } else {
-                    $query->where($name, Operator::Equal->value, $value);
-                }
-            }
-        }
-
-        return $query;
-    }
-
     public function author(): HasOne
     {
         return $this->hasOne(User::class, 'id', 'author_id');
+    }
+
+    public function comments(): HasMany
+    {
+        return $this->hasMany(Comment::class, 'post_id', 'id');
+    }
+    public function category(): HasOne
+    {
+        return $this->hasOne(Category::class, 'id', 'category_id');
+    }
+
+    public function tags(): BelongsToMany
+    {
+        return $this->belongsToMany(Tag::class);
     }
 }
