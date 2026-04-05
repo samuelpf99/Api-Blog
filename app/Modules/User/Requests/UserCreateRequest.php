@@ -37,7 +37,7 @@ class UserCreateRequest extends BaseFormRequest
             'name'     => 'required|string|max:255',
             'email'    => 'required|email|unique:users,email',
             'password' => 'required|string|min:8',
-            'state'    => 'required|in:active,inactive',
+            'state'    => 'required|in:active,inactive,suspended',
         ];
     }
 

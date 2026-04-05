@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Route;
 
 class CategoryResourceRoutes
 {
-    public static function get()
+    public static function load()
     {
         Route::get('/categories/{id}', [CategoryResourceController::class, 'get']);
         Route::get('/categories', [CategoryResourceController::class, 'getAll']);

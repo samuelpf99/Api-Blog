@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Route;
 
 class PostResourceRoutes
 {
-    public  static function get()
+    public  static function load()
     {
         Route::get('/posts/{id}', [PostResourceController::class, 'get']);
         Route::get('/posts', [PostResourceController::class, 'getAll']);

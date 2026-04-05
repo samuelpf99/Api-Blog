@@ -6,8 +6,8 @@ use App\Modules\Post\Routes\PostResourceRoutes;
 use App\Modules\Tag\Routes\TagResourceRoutes;
 use App\Modules\User\Routes\UserResourceRoutes;
 
-UserResourceRoutes::get();
-PostResourceRoutes::get();
-CommentResourceRoutes::get();
-CategoryResourceRoutes::get();
-TagResourceRoutes::get();
+UserResourceRoutes::load();
+PostResourceRoutes::load();
+CommentResourceRoutes::load();
+CategoryResourceRoutes::load();
+TagResourceRoutes::load();

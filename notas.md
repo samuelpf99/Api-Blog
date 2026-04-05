@@ -1,1 +1,1 @@
-# Me quede arreglando la ruta /posts -> metodo Post que me devuelve un mensaje 200 cuando el usuario no se ha creado
+# Me quede en la implementacion de PostReactions, tambien el modulo de Auth

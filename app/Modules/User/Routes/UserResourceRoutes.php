@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Route;
 
 class UserResourceRoutes
 {
-    public static function get()
+    public static function load()
     {
         Route::get('/users/{id}', [UserResourceController::class, 'get']);
         Route::get('/users', [UserResourceController::class, 'getAll']);

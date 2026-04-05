@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Route;
 
 class CommentResourceRoutes
 {
-    public static function get()
+    public static function load()
     {
         Route::get('/comments/{id}', [CommentResourceController::class, 'get']);
         Route::get('/comments', [CommentResourceController::class, 'getAll']);

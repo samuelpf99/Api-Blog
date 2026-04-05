@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Route;
 
 class TagResourceRoutes
 {
-    public static function get()
+    public static function load()
     {
         Route::get('/tags/{id}', [TagResourceController::class, 'get']);
         Route::get('/tags', [TagResourceController::class, 'getAll']);
