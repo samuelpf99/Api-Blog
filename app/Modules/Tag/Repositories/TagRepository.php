@@ -3,16 +3,16 @@
 namespace App\Modules\Tag\Repositories;
 
 use App\Models\Tag;
+use App\Modules\Shared\Base\BaseDto;
+use App\Modules\Shared\Base\BaseRepository;
+use App\Modules\Shared\Contracts\CatchExceptionInterface;
+use App\Modules\Shared\Contracts\RepositoryInterface;
 use App\Modules\Tag\Dto\TagCreateDto;
 use App\Modules\Tag\Dto\TagDeleteDto;
 use App\Modules\Tag\Dto\TagGetAllDto;
 use App\Modules\Tag\Dto\TagGetDto;
 use App\Modules\Tag\Dto\TagUpdateDto;
 use App\Modules\Tag\Exceptions\TagRepositoryException;
-use App\Modules\Shared\Base\BaseDto;
-use App\Modules\Shared\Base\BaseRepository;
-use App\Modules\Shared\Contracts\CatchExceptionInterface;
-use App\Modules\Shared\Contracts\RepositoryInterface;
 use Closure;
 use Exception;
 use Illuminate\Database\Eloquent\Collection;

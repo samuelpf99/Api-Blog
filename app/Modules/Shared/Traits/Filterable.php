@@ -21,6 +21,7 @@ trait Filterable
                 }
             }
         }
+
         return $query;
     }
 }

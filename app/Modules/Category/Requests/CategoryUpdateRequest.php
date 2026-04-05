@@ -25,14 +25,14 @@ class CategoryUpdateRequest extends BaseFormRequest
     {
         return [
             'id'          => $this->route('id') ?? null,
-            'name'       => $this->input('name') ?? null,
+            'name'        => $this->input('name') ?? null,
         ];
     }
 
     public function addToRules(): array
     {
         return [
-            'id' => 'required|integer|exists:categories,id',
+            'id'         => 'required|integer|exists:categories,id',
             'name'       => 'string',
 
         ];
@@ -44,7 +44,6 @@ class CategoryUpdateRequest extends BaseFormRequest
         return new CategoryUpdateDto(
             id: $this->validated('id'),
             name: $this->validated('name'),
-
         );
     }
 }

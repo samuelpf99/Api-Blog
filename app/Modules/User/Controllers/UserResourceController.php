@@ -1,35 +1,35 @@
 <?php
 
-namespace App\Modules\Tag\Controller;
+namespace App\Modules\User\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Modules\Tag\Exceptions\TagRepositoryException;
-use App\Modules\Tag\Repositories\TagRepository;
-use App\Modules\Tag\Requests\TagCreateRequest;
-use App\Modules\Tag\Requests\TagDeleteRequest;
-use App\Modules\Tag\Requests\TagGetAllRequest;
-use App\Modules\Tag\Requests\TagGetRequest;
-use App\Modules\Tag\Requests\TagUpdateRequest;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
+use App\Modules\User\Exceptions\UserRepositoryException;
+use App\Modules\User\Repositories\UserRepository;
+use App\Modules\User\Requests\UserCreateRequest;
+use App\Modules\User\Requests\UserDeleteRequest;
+use App\Modules\User\Requests\UserGetAllRequest;
+use App\Modules\User\Requests\UserGetRequest;
+use App\Modules\User\Requests\UserUpdateRequest;
 use Illuminate\Support\Facades\Log;
 
-class TagController extends Controller
+class UserResourceController extends Controller
 {
-    protected $tagRepository;
+    protected $userRepository;
 
-    public function __construct(TagRepository $tagRepository)
+    public function __construct(UserRepository $userRepository)
     {
-        $this->tagRepository = $tagRepository;
+        $this->userRepository = $userRepository;
     }
 
-    public function get(TagGetRequest $request)
+    public function get(UserGetRequest $request)
     {
 
         try {
             $dto = $request->toDto();
 
-            return HttpResponseHelper::success(message: 'Tag found successfully', data: ['tag' => $this->tagRepository->get($dto)]);
-        } catch (TagRepositoryException $e) {
+            return HttpResponseHelper::success(message: 'User found successfully', data: $this->userRepository->get($dto));
+        } catch (UserRepositoryException $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -40,14 +40,14 @@ class TagController extends Controller
         }
     }
 
-    public function getAll(TagGetAllRequest $request)
+    public function getAll(UserGetAllRequest $request)
     {
 
         try {
             $dto = $request->toDto();
 
-            return HttpResponseHelper::success(message: 'Tags retrieved successfully', data: ['tags' => $this->tagRepository->getAll($dto)]);
-        } catch (TagRepositoryException $e) {
+            return HttpResponseHelper::success(message: 'Users retrieved successfully', data: $this->userRepository->getAll($dto));
+        } catch (UserRepositoryException $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -58,13 +58,14 @@ class TagController extends Controller
         }
     }
 
-    public function create(TagCreateRequest $request)
+    public function create(UserCreateRequest $request)
     {
         try {
             $dto = $request->toDto();
-            $this->tagRepository->create($dto);
-            return HttpResponseHelper::success(message: 'Tag created successfully', data: []);
-        } catch (TagRepositoryException $e) {
+            $this->userRepository->create($dto);
+
+            return HttpResponseHelper::success(message: 'User created successfully');
+        } catch (UserRepositoryException $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -75,13 +76,13 @@ class TagController extends Controller
         }
     }
 
-    public function delete(TagDeleteRequest $request)
+    public function delete(UserDeleteRequest $request)
     {
         try {
             $dto = $request->toDto();
-
-            return HttpResponseHelper::success(message: 'Tag deleted successfully', data: []);
-        } catch (TagRepositoryException $e) {
+            $this->userRepository->delete($dto);
+            return HttpResponseHelper::success(message: 'User deleted successfully');
+        } catch (UserRepositoryException $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -92,13 +93,13 @@ class TagController extends Controller
         }
     }
 
-    public function update(TagUpdateRequest $request)
+    public function update(UserUpdateRequest $request)
     {
         try {
             $dto = $request->toDto();
 
-            return HttpResponseHelper::success(message: 'Tag updated successfully', data: [$this->tagRepository->update($dto)]);
-        } catch (TagRepositoryException $e) {
+            return HttpResponseHelper::success(message: 'User updated successfully', data: $this->userRepository->update($dto));
+        } catch (UserRepositoryException $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');

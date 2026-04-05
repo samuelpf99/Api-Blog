@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Post\Controller;
+namespace App\Modules\Post\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Modules\Post\Exceptions\PostRepositoryException;
@@ -13,7 +13,7 @@ use App\Modules\Post\Requests\PostUpdateRequest;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Support\Facades\Log;
 
-class PostController extends Controller
+class PostResourceController extends Controller
 {
     protected $postRepository;
 
@@ -28,7 +28,7 @@ class PostController extends Controller
         try {
             $dto = $request->toDto();
 
-            return HttpResponseHelper::success(message: 'Post found successfully', data: ['post' => $this->postRepository->get($dto)]);
+            return HttpResponseHelper::success(message: 'Post found successfully', data: $this->postRepository->get($dto));
         } catch (PostRepositoryException $e) {
             Log::error($e->getMessageToLog());
 
@@ -46,7 +46,7 @@ class PostController extends Controller
         try {
             $dto = $request->toDto();
 
-            return HttpResponseHelper::success(message: 'Posts retrieved successfully', data: ['posts' => $this->postRepository->getAll($dto)]);
+            return HttpResponseHelper::success(message: 'Posts retrieved successfully', data: $this->postRepository->getAll($dto));
         } catch (PostRepositoryException $e) {
             Log::error($e->getMessageToLog());
 
@@ -63,6 +63,7 @@ class PostController extends Controller
         try {
             $dto = $request->toDto();
             $this->postRepository->create($dto);
+
             return HttpResponseHelper::success(message: 'Post created successfully', data: []);
         } catch (PostRepositoryException $e) {
             Log::error($e->getMessageToLog());
@@ -79,8 +80,8 @@ class PostController extends Controller
     {
         try {
             $dto = $request->toDto();
-
-            return HttpResponseHelper::success(message: 'Post deleted successfully', data: []);
+            $this->postRepository->delete($dto);
+            return HttpResponseHelper::success(message: 'Post deleted successfully');
         } catch (PostRepositoryException $e) {
             Log::error($e->getMessageToLog());
 
@@ -97,7 +98,7 @@ class PostController extends Controller
         try {
             $dto = $request->toDto();
 
-            return HttpResponseHelper::success(message: 'Post updated successfully', data: [$this->postRepository->update($dto)]);
+            return HttpResponseHelper::success(message: 'Post updated successfully', data: $this->postRepository->update($dto));
         } catch (PostRepositoryException $e) {
             Log::error($e->getMessageToLog());
 

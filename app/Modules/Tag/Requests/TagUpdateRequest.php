@@ -2,8 +2,8 @@
 
 namespace App\Modules\Tag\Requests;
 
-use App\Modules\Tag\Dto\TagUpdateDto;
 use App\Modules\Shared\Base\BaseFormRequest;
+use App\Modules\Tag\Dto\TagUpdateDto;
 use Illuminate\Contracts\Validation\ValidationRule;
 
 class TagUpdateRequest extends BaseFormRequest
@@ -25,14 +25,14 @@ class TagUpdateRequest extends BaseFormRequest
     {
         return [
             'id'          => $this->route('id') ?? null,
-            'name'       => $this->input('name') ?? null,
+            'name'        => $this->input('name') ?? null,
         ];
     }
 
     public function addToRules(): array
     {
         return [
-            'id' => 'required|integer|exists:tags,id',
+            'id'         => 'required|integer|exists:tags,id',
             'name'       => 'string',
 
         ];
@@ -44,7 +44,6 @@ class TagUpdateRequest extends BaseFormRequest
         return new TagUpdateDto(
             id: $this->validated('id'),
             name: $this->validated('name'),
-
         );
     }
 }

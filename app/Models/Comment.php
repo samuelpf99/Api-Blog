@@ -21,10 +21,11 @@ class Comment extends Model
         'content'                 => Operator::Equal,
         'author_id'               => Operator::Equal,
         'post_id'                 => Operator::Equal,
-        'created_at'            => Operator::Equal,
-        'updated_at'            => Operator::Equal,
+        'created_at'              => Operator::Equal,
+        'updated_at'              => Operator::Equal,
 
     ];
+
     public function author(): HasOne
     {
         return $this->hasOne(User::class, 'id', 'author_id');
@@ -32,6 +33,6 @@ class Comment extends Model
 
     public function post(): HasOne
     {
-        return $this->hasOne(Post::class,'id','post_id');
+        return $this->hasOne(Post::class, 'id', 'post_id');
     }
 }

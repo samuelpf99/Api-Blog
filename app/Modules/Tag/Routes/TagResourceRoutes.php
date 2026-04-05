@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Modules\Tag\Routes;
+
+use App\Modules\Tag\Controllers\TagResourceController;
+use Illuminate\Support\Facades\Route;
+
+class TagResourceRoutes
+{
+    public static function get()
+    {
+        Route::get('/tags/{id}', [TagResourceController::class, 'get']);
+        Route::get('/tags', [TagResourceController::class, 'getAll']);
+        Route::post('/tags', [TagResourceController::class, 'create']);
+        Route::put('/tags/{id}', [TagResourceController::class, 'update']);
+        Route::delete('/tags/{id}', [TagResourceController::class, 'delete']);
+    }
+}

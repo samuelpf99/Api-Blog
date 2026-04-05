@@ -1,35 +1,35 @@
 <?php
 
-namespace App\Modules\Comment\Controller;
+namespace App\Modules\Tag\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Modules\Comment\Exceptions\CommentRepositoryException;
-use App\Modules\Comment\Repositories\CommentRepository;
-use App\Modules\Comment\Requests\CommentCreateRequest;
-use App\Modules\Comment\Requests\CommentDeleteRequest;
-use App\Modules\Comment\Requests\CommentGetAllRequest;
-use App\Modules\Comment\Requests\CommentGetRequest;
-use App\Modules\Comment\Requests\CommentUpdateRequest;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
+use App\Modules\Tag\Exceptions\TagRepositoryException;
+use App\Modules\Tag\Repositories\TagRepository;
+use App\Modules\Tag\Requests\TagCreateRequest;
+use App\Modules\Tag\Requests\TagDeleteRequest;
+use App\Modules\Tag\Requests\TagGetAllRequest;
+use App\Modules\Tag\Requests\TagGetRequest;
+use App\Modules\Tag\Requests\TagUpdateRequest;
 use Illuminate\Support\Facades\Log;
 
-class CommentController extends Controller
+class TagResourceController extends Controller
 {
-    protected $commentRepository;
+    protected $tagRepository;
 
-    public function __construct(CommentRepository $commentRepository)
+    public function __construct(TagRepository $tagRepository)
     {
-        $this->commentRepository = $commentRepository;
+        $this->tagRepository = $tagRepository;
     }
 
-    public function get(CommentGetRequest $request)
+    public function get(TagGetRequest $request)
     {
 
         try {
             $dto = $request->toDto();
 
-            return HttpResponseHelper::success(message: 'Comment found successfully', data: ['comment' => $this->commentRepository->get($dto)]);
-        } catch (CommentRepositoryException $e) {
+            return HttpResponseHelper::success(message: 'Tag found successfully', data: $this->tagRepository->get($dto));
+        } catch (TagRepositoryException $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -40,14 +40,14 @@ class CommentController extends Controller
         }
     }
 
-    public function getAll(CommentGetAllRequest $request)
+    public function getAll(TagGetAllRequest $request)
     {
 
         try {
             $dto = $request->toDto();
 
-            return HttpResponseHelper::success(message: 'Comments retrieved successfully', data: ['comments' => $this->commentRepository->getAll($dto)]);
-        } catch (CommentRepositoryException $e) {
+            return HttpResponseHelper::success(message: 'Tags retrieved successfully', data: $this->tagRepository->getAll($dto));
+        } catch (TagRepositoryException $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -58,13 +58,14 @@ class CommentController extends Controller
         }
     }
 
-    public function create(CommentCreateRequest $request)
+    public function create(TagCreateRequest $request)
     {
         try {
             $dto = $request->toDto();
-            $this->commentRepository->create($dto);
-            return HttpResponseHelper::success(message: 'Comment created successfully', data: []);
-        } catch (CommentRepositoryException $e) {
+            $this->tagRepository->create($dto);
+
+            return HttpResponseHelper::success(message: 'Tag created successfully');
+        } catch (TagRepositoryException $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -75,13 +76,13 @@ class CommentController extends Controller
         }
     }
 
-    public function delete(CommentDeleteRequest $request)
+    public function delete(TagDeleteRequest $request)
     {
         try {
             $dto = $request->toDto();
-
-            return HttpResponseHelper::success(message: 'Comment deleted successfully', data: []);
-        } catch (CommentRepositoryException $e) {
+            $this->tagRepository->delete($dto);
+            return HttpResponseHelper::success(message: 'Tag deleted successfully');
+        } catch (TagRepositoryException $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -92,13 +93,13 @@ class CommentController extends Controller
         }
     }
 
-    public function update(CommentUpdateRequest $request)
+    public function update(TagUpdateRequest $request)
     {
         try {
             $dto = $request->toDto();
 
-            return HttpResponseHelper::success(message: 'Comment updated successfully', data: [$this->commentRepository->update($dto)]);
-        } catch (CommentRepositoryException $e) {
+            return HttpResponseHelper::success(message: 'Tag updated successfully', data: $this->tagRepository->update($dto));
+        } catch (TagRepositoryException $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');

@@ -24,8 +24,8 @@ class CommentCreateRequest extends BaseFormRequest
     public function addToValidationData(): array
     {
         return [
-            'content'      => $this->json('content') ?? null,
-            'author_id'    => $this->json('author_id') ?? null,
+            'content'        => $this->json('content') ?? null,
+            'author_id'      => $this->json('author_id') ?? null,
             'post_id'        => $this->json('post_id') ?? null,
         ];
     }
@@ -33,8 +33,8 @@ class CommentCreateRequest extends BaseFormRequest
     public function addToRules(): array
     {
         return [
-            'content'    => 'required|string',
-            'author_id'  => 'required|integer|exists:users,id',
+            'content'      => 'required|string',
+            'author_id'    => 'required|integer|exists:users,id',
             'post_id'      => 'required|integer|exists:posts,id',
         ];
     }

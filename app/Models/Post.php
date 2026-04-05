@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Modules\Shared\Constants\Operator;
 use App\Modules\Shared\Traits\Filterable;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -39,6 +38,7 @@ class Post extends Model
     {
         return $this->hasMany(Comment::class, 'post_id', 'id');
     }
+
     public function category(): HasOne
     {
         return $this->hasOne(Category::class, 'id', 'category_id');

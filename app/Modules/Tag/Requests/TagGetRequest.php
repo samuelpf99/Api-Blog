@@ -2,8 +2,8 @@
 
 namespace App\Modules\Tag\Requests;
 
-use App\Modules\Tag\Dto\TagGetDto;
 use App\Modules\Shared\Base\BaseFormRequest;
+use App\Modules\Tag\Dto\TagGetDto;
 use Illuminate\Contracts\Validation\ValidationRule;
 
 class TagGetRequest extends BaseFormRequest

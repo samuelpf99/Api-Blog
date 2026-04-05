@@ -20,6 +20,7 @@ class Tag extends Model
     public static array $filters = [
         'name' => Operator::Equal,
     ];
+
     public function posts(): BelongsToMany
     {
         return $this->belongsToMany(Post::class);

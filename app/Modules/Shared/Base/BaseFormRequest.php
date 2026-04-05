@@ -61,9 +61,9 @@ abstract class BaseFormRequest extends FormRequest
     {
         return [
             ...$this->addToRules(),
-            'with'   => 'array',
-            'counts' => 'array',
-            'with.*' => 'alpha',
+            'with'     => 'array',
+            'counts'   => 'array',
+            'with.*'   => 'alpha',
             'counts.*' => 'alpha',
             ...$this->getPaginationOptionsRules(),
         ];

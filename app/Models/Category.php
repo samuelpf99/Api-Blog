@@ -20,6 +20,7 @@ class Category extends Model
     public static array $filters = [
         'name' => Operator::Equal,
     ];
+
     public function post(): HasMany
     {
         return $this->hasMany(Post::class, 'category_id', 'id');

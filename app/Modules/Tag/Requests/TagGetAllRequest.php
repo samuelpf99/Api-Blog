@@ -2,8 +2,8 @@
 
 namespace App\Modules\Tag\Requests;
 
-use App\Modules\Tag\Dto\TagGetAllDto;
 use App\Modules\Shared\Base\BaseFormRequest;
+use App\Modules\Tag\Dto\TagGetAllDto;
 use Illuminate\Contracts\Validation\ValidationRule;
 
 class TagGetAllRequest extends BaseFormRequest
@@ -27,7 +27,7 @@ class TagGetAllRequest extends BaseFormRequest
     {
         return [
             'filters' => [
-                'name'               => $this->query('name', null),
+                'name'                  => $this->query('name', null),
                 'created_at'            => $this->query('created_at', null),
                 'updated_at'            => $this->query('updated_at', null),
             ],

@@ -17,16 +17,16 @@ class CommentCreateDto extends BaseDto
         return new self(
             content: $data['content'],
             authorId: $data['author_id'],
-            postId: $data['post_id']
+            postId: $data['post_id'],
         );
     }
 
     public function toArray(): array
     {
         return [
-            'content' => $this->content,
+            'content'   => $this->content,
             'author_id' => $this->authorId,
-            'post_id' => $this->postId
+            'post_id'   => $this->postId,
         ];
     }
 }

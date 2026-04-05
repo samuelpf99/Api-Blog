@@ -27,7 +27,7 @@ class CategoryGetAllRequest extends BaseFormRequest
     {
         return [
             'filters' => [
-                'name'               => $this->query('name', null),
+                'name'                  => $this->query('name', null),
                 'created_at'            => $this->query('created_at', null),
                 'updated_at'            => $this->query('updated_at', null),
             ],

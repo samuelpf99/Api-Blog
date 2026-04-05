@@ -2,8 +2,8 @@
 
 namespace App\Modules\Tag\Requests;
 
-use App\Modules\Tag\Dto\TagDeleteDto;
 use App\Modules\Shared\Base\BaseFormRequest;
+use App\Modules\Tag\Dto\TagDeleteDto;
 use Illuminate\Contracts\Validation\ValidationRule;
 
 class TagDeleteRequest extends BaseFormRequest

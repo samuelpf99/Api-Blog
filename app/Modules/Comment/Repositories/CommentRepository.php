@@ -55,8 +55,8 @@ class CommentRepository extends BaseRepository implements CatchExceptionInterfac
 
         return $this->catchException(function () use ($dto) {
             $comment = Comment::create([
-                'content'      => $dto->content,
-                'author_id'    => $dto->authorId,
+                'content'        => $dto->content,
+                'author_id'      => $dto->authorId,
                 'post_id'        => $dto->postId,
             ]);
 

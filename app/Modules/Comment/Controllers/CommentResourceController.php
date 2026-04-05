@@ -1,35 +1,35 @@
 <?php
 
-namespace App\Modules\Category\Controller;
+namespace App\Modules\Comment\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Modules\Category\Exceptions\CategoryRepositoryException;
-use App\Modules\Category\Repositories\CategoryRepository;
-use App\Modules\Category\Requests\CategoryCreateRequest;
-use App\Modules\Category\Requests\CategoryDeleteRequest;
-use App\Modules\Category\Requests\CategoryGetAllRequest;
-use App\Modules\Category\Requests\CategoryGetRequest;
-use App\Modules\Category\Requests\CategoryUpdateRequest;
+use App\Modules\Comment\Exceptions\CommentRepositoryException;
+use App\Modules\Comment\Repositories\CommentRepository;
+use App\Modules\Comment\Requests\CommentCreateRequest;
+use App\Modules\Comment\Requests\CommentDeleteRequest;
+use App\Modules\Comment\Requests\CommentGetAllRequest;
+use App\Modules\Comment\Requests\CommentGetRequest;
+use App\Modules\Comment\Requests\CommentUpdateRequest;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Support\Facades\Log;
 
-class CategoryController extends Controller
+class CommentResourceController extends Controller
 {
-    protected $categoryRepository;
+    protected $commentRepository;
 
-    public function __construct(CategoryRepository $categoryRepository)
+    public function __construct(CommentRepository $commentRepository)
     {
-        $this->categoryRepository = $categoryRepository;
+        $this->commentRepository = $commentRepository;
     }
 
-    public function get(CategoryGetRequest $request)
+    public function get(CommentGetRequest $request)
     {
 
         try {
             $dto = $request->toDto();
 
-            return HttpResponseHelper::success(message: 'Category found successfully', data: ['category' => $this->categoryRepository->get($dto)]);
-        } catch (CategoryRepositoryException $e) {
+            return HttpResponseHelper::success(message: 'Comment found successfully', data: $this->commentRepository->get($dto));
+        } catch (CommentRepositoryException $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -40,14 +40,14 @@ class CategoryController extends Controller
         }
     }
 
-    public function getAll(CategoryGetAllRequest $request)
+    public function getAll(CommentGetAllRequest $request)
     {
 
         try {
             $dto = $request->toDto();
 
-            return HttpResponseHelper::success(message: 'Categories retrieved successfully', data: ['categorys' => $this->categoryRepository->getAll($dto)]);
-        } catch (CategoryRepositoryException $e) {
+            return HttpResponseHelper::success(message: 'Comments retrieved successfully', data: $this->commentRepository->getAll($dto));
+        } catch (CommentRepositoryException $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -58,13 +58,14 @@ class CategoryController extends Controller
         }
     }
 
-    public function create(CategoryCreateRequest $request)
+    public function create(CommentCreateRequest $request)
     {
         try {
             $dto = $request->toDto();
-            $this->categoryRepository->create($dto);
-            return HttpResponseHelper::success(message: 'Category created successfully', data: []);
-        } catch (CategoryRepositoryException $e) {
+            $this->commentRepository->create($dto);
+
+            return HttpResponseHelper::success(message: 'Comment created successfully');
+        } catch (CommentRepositoryException $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -75,13 +76,13 @@ class CategoryController extends Controller
         }
     }
 
-    public function delete(CategoryDeleteRequest $request)
+    public function delete(CommentDeleteRequest $request)
     {
         try {
             $dto = $request->toDto();
-
-            return HttpResponseHelper::success(message: 'Category deleted successfully', data: []);
-        } catch (CategoryRepositoryException $e) {
+            $this->commentRepository->delete($dto);
+            return HttpResponseHelper::success(message: 'Comment deleted successfully');
+        } catch (CommentRepositoryException $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -92,13 +93,13 @@ class CategoryController extends Controller
         }
     }
 
-    public function update(CategoryUpdateRequest $request)
+    public function update(CommentUpdateRequest $request)
     {
         try {
             $dto = $request->toDto();
 
-            return HttpResponseHelper::success(message: 'Category updated successfully', data: [$this->categoryRepository->update($dto)]);
-        } catch (CategoryRepositoryException $e) {
+            return HttpResponseHelper::success(message: 'Comment updated successfully', data: $this->commentRepository->update($dto));
+        } catch (CommentRepositoryException $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
