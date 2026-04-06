@@ -12,5 +12,6 @@ class AuthRoutes implements RoutesInterface
     public  static function load()
     {
         Route::post('/register', [AuthController::class, 'register']);
+        Route::post('/login', [AuthController::class, 'login']);
     }
 }
