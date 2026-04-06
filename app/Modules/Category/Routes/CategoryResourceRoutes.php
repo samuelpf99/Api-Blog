@@ -3,9 +3,10 @@
 namespace App\Modules\Category\Routes;
 
 use App\Modules\Category\Controllers\CategoryResourceController;
+use App\Modules\Shared\Contracts\RoutesInterface;
 use Illuminate\Support\Facades\Route;
 
-class CategoryResourceRoutes
+class CategoryResourceRoutes implements RoutesInterface
 {
     public static function load()
     {

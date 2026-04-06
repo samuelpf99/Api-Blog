@@ -1,0 +1,16 @@
+<?php
+
+namespace App\Modules\Auth\Routes;
+
+use App\Modules\Auth\Controllers\AuthController;
+use App\Modules\Auth\Services\AuthService;
+use App\Modules\Shared\Contracts\RoutesInterface;
+use Illuminate\Support\Facades\Route;
+
+class AuthRoutes implements RoutesInterface
+{
+    public  static function load()
+    {
+        Route::post('/register', [AuthController::class, 'register']);
+    }
+}

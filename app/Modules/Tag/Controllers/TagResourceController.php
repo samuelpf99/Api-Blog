@@ -3,6 +3,7 @@
 namespace App\Modules\Tag\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Modules\Shared\Contracts\LogExceptionInterface;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
 use App\Modules\Tag\Exceptions\TagRepositoryException;
 use App\Modules\Tag\Repositories\TagRepository;
@@ -15,12 +16,8 @@ use Illuminate\Support\Facades\Log;
 
 class TagResourceController extends Controller
 {
-    protected $tagRepository;
 
-    public function __construct(TagRepository $tagRepository)
-    {
-        $this->tagRepository = $tagRepository;
-    }
+    public function __construct(protected TagRepository $tagRepository) {}
 
     public function get(TagGetRequest $request)
     {
@@ -29,7 +26,7 @@ class TagResourceController extends Controller
             $dto = $request->toDto();
 
             return HttpResponseHelper::success(message: 'Tag found successfully', data: $this->tagRepository->get($dto));
-        } catch (TagRepositoryException $e) {
+        } catch (LogExceptionInterface $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -47,7 +44,7 @@ class TagResourceController extends Controller
             $dto = $request->toDto();
 
             return HttpResponseHelper::success(message: 'Tags retrieved successfully', data: $this->tagRepository->getAll($dto));
-        } catch (TagRepositoryException $e) {
+        } catch (LogExceptionInterface $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -65,7 +62,7 @@ class TagResourceController extends Controller
             $this->tagRepository->create($dto);
 
             return HttpResponseHelper::success(message: 'Tag created successfully');
-        } catch (TagRepositoryException $e) {
+        } catch (LogExceptionInterface $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -82,7 +79,7 @@ class TagResourceController extends Controller
             $dto = $request->toDto();
             $this->tagRepository->delete($dto);
             return HttpResponseHelper::success(message: 'Tag deleted successfully');
-        } catch (TagRepositoryException $e) {
+        } catch (LogExceptionInterface $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -99,7 +96,7 @@ class TagResourceController extends Controller
             $dto = $request->toDto();
 
             return HttpResponseHelper::success(message: 'Tag updated successfully', data: $this->tagRepository->update($dto));
-        } catch (TagRepositoryException $e) {
+        } catch (LogExceptionInterface $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');

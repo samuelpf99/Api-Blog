@@ -10,16 +10,15 @@ use App\Modules\Post\Requests\PostDeleteRequest;
 use App\Modules\Post\Requests\PostGetAllRequest;
 use App\Modules\Post\Requests\PostGetRequest;
 use App\Modules\Post\Requests\PostUpdateRequest;
+use App\Modules\Shared\Contracts\LogExceptionInterface;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Support\Facades\Log;
 
 class PostResourceController extends Controller
 {
-    protected $postRepository;
 
-    public function __construct(PostRepository $postRepository)
+    public function __construct(protected PostRepository $postRepository)
     {
-        $this->postRepository = $postRepository;
     }
 
     public function get(PostGetRequest $request)
@@ -29,7 +28,7 @@ class PostResourceController extends Controller
             $dto = $request->toDto();
 
             return HttpResponseHelper::success(message: 'Post found successfully', data: $this->postRepository->get($dto));
-        } catch (PostRepositoryException $e) {
+        } catch (LogExceptionInterface $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -47,7 +46,7 @@ class PostResourceController extends Controller
             $dto = $request->toDto();
 
             return HttpResponseHelper::success(message: 'Posts retrieved successfully', data: $this->postRepository->getAll($dto));
-        } catch (PostRepositoryException $e) {
+        } catch (LogExceptionInterface $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -65,7 +64,7 @@ class PostResourceController extends Controller
             $this->postRepository->create($dto);
 
             return HttpResponseHelper::success(message: 'Post created successfully', data: []);
-        } catch (PostRepositoryException $e) {
+        } catch (LogExceptionInterface $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -82,7 +81,7 @@ class PostResourceController extends Controller
             $dto = $request->toDto();
             $this->postRepository->delete($dto);
             return HttpResponseHelper::success(message: 'Post deleted successfully');
-        } catch (PostRepositoryException $e) {
+        } catch (LogExceptionInterface $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -99,7 +98,7 @@ class PostResourceController extends Controller
             $dto = $request->toDto();
 
             return HttpResponseHelper::success(message: 'Post updated successfully', data: $this->postRepository->update($dto));
-        } catch (PostRepositoryException $e) {
+        } catch (LogExceptionInterface $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');

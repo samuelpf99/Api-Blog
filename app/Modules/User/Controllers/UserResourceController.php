@@ -3,6 +3,7 @@
 namespace App\Modules\User\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Modules\Shared\Contracts\LogExceptionInterface;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
 use App\Modules\User\Exceptions\UserRepositoryException;
 use App\Modules\User\Repositories\UserRepository;
@@ -15,12 +16,8 @@ use Illuminate\Support\Facades\Log;
 
 class UserResourceController extends Controller
 {
-    protected $userRepository;
 
-    public function __construct(UserRepository $userRepository)
-    {
-        $this->userRepository = $userRepository;
-    }
+    public function __construct(protected UserRepository $userRepository) {}
 
     public function get(UserGetRequest $request)
     {
@@ -29,7 +26,7 @@ class UserResourceController extends Controller
             $dto = $request->toDto();
 
             return HttpResponseHelper::success(message: 'User found successfully', data: $this->userRepository->get($dto));
-        } catch (UserRepositoryException $e) {
+        } catch (LogExceptionInterface $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -45,9 +42,8 @@ class UserResourceController extends Controller
 
         try {
             $dto = $request->toDto();
-
             return HttpResponseHelper::success(message: 'Users retrieved successfully', data: $this->userRepository->getAll($dto));
-        } catch (UserRepositoryException $e) {
+        } catch (LogExceptionInterface $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -65,7 +61,7 @@ class UserResourceController extends Controller
             $this->userRepository->create($dto);
 
             return HttpResponseHelper::success(message: 'User created successfully');
-        } catch (UserRepositoryException $e) {
+        } catch (LogExceptionInterface $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -82,7 +78,7 @@ class UserResourceController extends Controller
             $dto = $request->toDto();
             $this->userRepository->delete($dto);
             return HttpResponseHelper::success(message: 'User deleted successfully');
-        } catch (UserRepositoryException $e) {
+        } catch (LogExceptionInterface $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');
@@ -99,7 +95,7 @@ class UserResourceController extends Controller
             $dto = $request->toDto();
 
             return HttpResponseHelper::success(message: 'User updated successfully', data: $this->userRepository->update($dto));
-        } catch (UserRepositoryException $e) {
+        } catch (LogExceptionInterface $e) {
             Log::error($e->getMessageToLog());
 
             return HttpResponseHelper::error(message: 'An server error ocurred');

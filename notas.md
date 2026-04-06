@@ -1,1 +1,1 @@
-# Me quede en la implementacion de PostReactions, tambien el modulo de Auth
+# En el Auth me falta añadir el login
