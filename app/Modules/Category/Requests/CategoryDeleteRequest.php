@@ -2,7 +2,7 @@
 
 namespace App\Modules\Category\Requests;
 
-use App\Modules\Category\Dto\CategoryDeleteDto;
+use App\Modules\Category\Dtos\CategoryDeleteDto;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
 

@@ -3,7 +3,7 @@
 namespace App\Modules\User\Requests;
 
 use App\Modules\Shared\Base\BaseFormRequest;
-use App\Modules\User\Dto\UserDeleteDto;
+use App\Modules\User\Dtos\UserDeleteDto;
 use Illuminate\Contracts\Validation\ValidationRule;
 
 class UserDeleteRequest extends BaseFormRequest

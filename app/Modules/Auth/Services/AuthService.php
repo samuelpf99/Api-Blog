@@ -3,15 +3,13 @@
 namespace App\Modules\Auth\Services;
 
 use App\Models\User;
-use App\Modules\Auth\Dto\UserLoginDto;
-use App\Modules\Auth\Dto\UserRegisterDto;
+use App\Modules\Auth\Dtos\UserLoginDto;
+use App\Modules\Auth\Dtos\UserRegisterDto;
 use App\Modules\Auth\Exceptions\AuthServiceException;
 use App\Modules\Shared\Contracts\CatchExceptionInterface;
 use App\Modules\User\Exceptions\UserRepositoryException;
 use App\Modules\User\Repositories\UserRepository;
 use Closure;
-use Illuminate\Auth\AuthenticationException;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class AuthService implements CatchExceptionInterface
@@ -44,9 +42,7 @@ class AuthService implements CatchExceptionInterface
     public function catchException(Closure $operation)
     {
         try {
-           return $operation();
-        } catch (UserRepositoryException $e) {
-            throw new AuthServiceException('Error registering user', previous: $e);
+            return $operation();
         } catch (\Throwable $e) {
             throw new AuthServiceException('Error registering user', previous: $e);
         }

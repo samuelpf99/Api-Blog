@@ -2,7 +2,7 @@
 
 namespace App\Modules\Post\Requests;
 
-use App\Modules\Post\Dto\PostGetAllDto;
+use App\Modules\Post\Dtos\PostGetAllDto;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
 

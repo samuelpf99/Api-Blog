@@ -2,9 +2,8 @@
 
 namespace App\Modules\Auth\Requests;
 
-use App\Modules\Auth\Dto\UserRegisterDto;
+use App\Modules\Auth\Dtos\UserRegisterDto;
 use App\Modules\Shared\Base\BaseFormRequest;
-use App\Modules\User\Dto\UserCreateDto;
 use App\Modules\User\Enums\UserState;
 use Illuminate\Contracts\Validation\ValidationRule;
 

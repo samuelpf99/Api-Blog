@@ -2,7 +2,7 @@
 
 namespace App\Modules\Category\Requests;
 
-use App\Modules\Category\Dto\CategoryGetDto;
+use App\Modules\Category\Dtos\CategoryGetDto;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
 
@@ -28,7 +28,7 @@ class CategoryGetRequest extends BaseFormRequest
 
     public function addToRules(): array
     {
-        return ['id' => 'required|integer|exists:categorys,id'];
+        return ['id' => 'required|integer|exists:categories,id'];
     }
 
     public function toDto(): CategoryGetDto

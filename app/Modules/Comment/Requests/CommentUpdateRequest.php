@@ -2,7 +2,7 @@
 
 namespace App\Modules\Comment\Requests;
 
-use App\Modules\Comment\Dto\CommentUpdateDto;
+use App\Modules\Comment\Dtos\CommentUpdateDto;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Validation\Validator;

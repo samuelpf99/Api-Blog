@@ -3,7 +3,7 @@
 namespace App\Modules\User\Requests;
 
 use App\Modules\Shared\Base\BaseFormRequest;
-use App\Modules\User\Dto\UserGetAllDto;
+use App\Modules\User\Dtos\UserGetAllDto;
 use Illuminate\Contracts\Validation\ValidationRule;
 
 class UserGetAllRequest extends BaseFormRequest

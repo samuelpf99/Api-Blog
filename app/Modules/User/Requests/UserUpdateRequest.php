@@ -3,10 +3,9 @@
 namespace App\Modules\User\Requests;
 
 use App\Modules\Shared\Base\BaseFormRequest;
-use App\Modules\User\Dto\UserUpdateDto;
+use App\Modules\User\Dtos\UserUpdateDto;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Validation\Validator;
-use phpDocumentor\Reflection\Types\This;
 
 class UserUpdateRequest extends BaseFormRequest
 {

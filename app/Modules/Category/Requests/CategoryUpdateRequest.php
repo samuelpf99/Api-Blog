@@ -2,7 +2,7 @@
 
 namespace App\Modules\Category\Requests;
 
-use App\Modules\Category\Dto\CategoryUpdateDto;
+use App\Modules\Category\Dtos\CategoryUpdateDto;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
 

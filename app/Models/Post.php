@@ -24,6 +24,7 @@ class Post extends Model
         'content'               => Operator::Equal,
         'state'                 => Operator::Equal,
         'author_id'             => Operator::Equal,
+        'category_id'             => Operator::Equal,
         'created_at'            => Operator::Equal,
         'updated_at'            => Operator::Equal,
 
@@ -47,5 +48,10 @@ class Post extends Model
     public function tags(): BelongsToMany
     {
         return $this->belongsToMany(Tag::class);
+    }
+
+    public function reactions(): HasMany
+    {
+        return $this->hasMany(PostReactions::class, 'post_id', 'id');
     }
 }

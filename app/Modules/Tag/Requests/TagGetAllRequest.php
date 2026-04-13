@@ -3,7 +3,7 @@
 namespace App\Modules\Tag\Requests;
 
 use App\Modules\Shared\Base\BaseFormRequest;
-use App\Modules\Tag\Dto\TagGetAllDto;
+use App\Modules\Tag\Dtos\TagGetAllDto;
 use Illuminate\Contracts\Validation\ValidationRule;
 
 class TagGetAllRequest extends BaseFormRequest

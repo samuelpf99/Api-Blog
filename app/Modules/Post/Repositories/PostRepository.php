@@ -3,11 +3,11 @@
 namespace App\Modules\Post\Repositories;
 
 use App\Models\Post;
-use App\Modules\Post\Dto\PostCreateDto;
-use App\Modules\Post\Dto\PostDeleteDto;
-use App\Modules\Post\Dto\PostGetAllDto;
-use App\Modules\Post\Dto\PostGetDto;
-use App\Modules\Post\Dto\PostUpdateDto;
+use App\Modules\Post\Dtos\PostCreateDto;
+use App\Modules\Post\Dtos\PostDeleteDto;
+use App\Modules\Post\Dtos\PostGetAllDto;
+use App\Modules\Post\Dtos\PostGetDto;
+use App\Modules\Post\Dtos\PostUpdateDto;
 use App\Modules\Post\Exceptions\PostRepositoryException;
 use App\Modules\Shared\Base\BaseDto;
 use App\Modules\Shared\Base\BaseRepository;

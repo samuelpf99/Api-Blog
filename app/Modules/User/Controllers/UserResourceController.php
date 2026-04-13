@@ -14,6 +14,8 @@ use App\Modules\User\Requests\UserGetRequest;
 use App\Modules\User\Requests\UserUpdateRequest;
 use Illuminate\Support\Facades\Log;
 
+
+
 class UserResourceController extends Controller
 {
 

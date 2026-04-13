@@ -2,7 +2,7 @@
 
 namespace App\Modules\Auth\Requests;
 
-use App\Modules\Auth\Dto\UserLoginDto;
+use App\Modules\Auth\Dtos\UserLoginDto;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
 

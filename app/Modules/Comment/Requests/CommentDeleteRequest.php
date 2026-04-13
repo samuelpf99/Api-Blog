@@ -2,7 +2,7 @@
 
 namespace App\Modules\Comment\Requests;
 
-use App\Modules\Comment\Dto\CommentDeleteDto;
+use App\Modules\Comment\Dtos\CommentDeleteDto;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
 

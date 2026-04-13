@@ -3,11 +3,11 @@
 namespace App\Modules\Comment\Repositories;
 
 use App\Models\Comment;
-use App\Modules\Comment\Dto\CommentCreateDto;
-use App\Modules\Comment\Dto\CommentDeleteDto;
-use App\Modules\Comment\Dto\CommentGetAllDto;
-use App\Modules\Comment\Dto\CommentGetDto;
-use App\Modules\Comment\Dto\CommentUpdateDto;
+use App\Modules\Comment\Dtos\CommentCreateDto;
+use App\Modules\Comment\Dtos\CommentDeleteDto;
+use App\Modules\Comment\Dtos\CommentGetAllDto;
+use App\Modules\Comment\Dtos\CommentGetDto;
+use App\Modules\Comment\Dtos\CommentUpdateDto;
 use App\Modules\Comment\Exceptions\CommentRepositoryException;
 use App\Modules\Shared\Base\BaseDto;
 use App\Modules\Shared\Base\BaseRepository;

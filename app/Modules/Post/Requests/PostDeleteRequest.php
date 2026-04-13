@@ -2,7 +2,7 @@
 
 namespace App\Modules\Post\Requests;
 
-use App\Modules\Post\Dto\PostDeleteDto;
+use App\Modules\Post\Dtos\PostDeleteDto;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
 
