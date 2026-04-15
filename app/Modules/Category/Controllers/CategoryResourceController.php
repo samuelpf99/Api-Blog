@@ -21,88 +21,39 @@ class CategoryResourceController extends Controller
     public function get(CategoryGetRequest $request)
     {
 
-        try {
-            $dto = $request->toDto();
 
-            return HttpResponseHelper::success(message: 'Category found successfully', data: $this->categoryRepository->get($dto));
-        } catch (LogExceptionInterface $e) {
-            Log::error($e->getMessageToLog());
-
-            return HttpResponseHelper::error(message: 'An server error ocurred');
-        } catch (\Throwable $e) {
-            Log::error($e);
-
-            return HttpResponseHelper::error(message: 'An server error ocurred');
-        }
+        $dto = $request->toDto();
+        return HttpResponseHelper::success(message: 'Category found successfully', data: $this->categoryRepository->get($dto));
     }
 
     public function getAll(CategoryGetAllRequest $request)
     {
 
-        try {
-            $dto = $request->toDto();
 
-            return HttpResponseHelper::success(message: 'Categories retrieved successfully', data: $this->categoryRepository->getAll($dto));
-        } catch (LogExceptionInterface $e) {
-            Log::error($e->getMessageToLog());
-
-            return HttpResponseHelper::error(message: 'An server error ocurred');
-        } catch (\Throwable $e) {
-            Log::error($e);
-
-            return HttpResponseHelper::error(message: 'An server error ocurred');
-        }
+        $dto = $request->toDto();
+        return HttpResponseHelper::success(message: 'Categories retrieved successfully', data: $this->categoryRepository->getAll($dto));
     }
 
     public function create(CategoryCreateRequest $request)
     {
-        try {
-            $dto = $request->toDto();
-            $this->categoryRepository->create($dto);
 
-            return HttpResponseHelper::success(message: 'Category created successfully');
-        } catch (LogExceptionInterface $e) {
-            Log::error($e->getMessageToLog());
-
-            return HttpResponseHelper::error(message: 'An server error ocurred');
-        } catch (\Throwable $e) {
-            Log::error($e);
-
-            return HttpResponseHelper::error(message: 'An server error ocurred');
-        }
+        $dto = $request->toDto();
+        $this->categoryRepository->create($dto);
+        return HttpResponseHelper::success(message: 'Category created successfully');
     }
 
     public function delete(CategoryDeleteRequest $request)
     {
-        try {
-            $dto = $request->toDto();
-            $this->categoryRepository->delete($dto);
-            return HttpResponseHelper::success(message: 'Category deleted successfully');
-        } catch (LogExceptionInterface $e) {
-            Log::error($e->getMessageToLog());
 
-            return HttpResponseHelper::error(message: 'An server error ocurred');
-        } catch (\Throwable $e) {
-            Log::error($e);
-
-            return HttpResponseHelper::error(message: 'An server error ocurred');
-        }
+        $dto = $request->toDto();
+        $this->categoryRepository->delete($dto);
+        return HttpResponseHelper::success(message: 'Category deleted successfully');
     }
 
     public function update(CategoryUpdateRequest $request)
     {
-        try {
-            $dto = $request->toDto();
 
-            return HttpResponseHelper::success(message: 'Category updated successfully', data: $this->categoryRepository->update($dto));
-        } catch (LogExceptionInterface $e) {
-            Log::error($e->getMessageToLog());
-
-            return HttpResponseHelper::error(message: 'An server error ocurred');
-        } catch (\Throwable $e) {
-            Log::error($e);
-
-            return HttpResponseHelper::error(message: 'An server error ocurred');
-        }
+        $dto = $request->toDto();
+        return HttpResponseHelper::success(message: 'Category updated successfully', data: $this->categoryRepository->update($dto));
     }
 }

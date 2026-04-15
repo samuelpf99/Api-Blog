@@ -22,88 +22,34 @@ class CommentResourceController extends Controller
     public function get(CommentGetRequest $request)
     {
 
-        try {
-            $dto = $request->toDto();
-
-            return HttpResponseHelper::success(message: 'Comment found successfully', data: $this->commentRepository->get($dto));
-        } catch (LogExceptionInterface $e) {
-            Log::error($e->getMessageToLog());
-
-            return HttpResponseHelper::error(message: 'An server error ocurred');
-        } catch (\Throwable $e) {
-            Log::error($e);
-
-            return HttpResponseHelper::error(message: 'An server error ocurred');
-        }
+        $dto = $request->toDto();
+        return HttpResponseHelper::success(message: 'Comment found successfully', data: $this->commentRepository->get($dto));
     }
 
     public function getAll(CommentGetAllRequest $request)
     {
 
-        try {
-            $dto = $request->toDto();
-
-            return HttpResponseHelper::success(message: 'Comments retrieved successfully', data: $this->commentRepository->getAll($dto));
-        } catch (LogExceptionInterface $e) {
-            Log::error($e->getMessageToLog());
-
-            return HttpResponseHelper::error(message: 'An server error ocurred');
-        } catch (\Throwable $e) {
-            Log::error($e);
-
-            return HttpResponseHelper::error(message: 'An server error ocurred');
-        }
+        $dto = $request->toDto();
+        return HttpResponseHelper::success(message: 'Comments retrieved successfully', data: $this->commentRepository->getAll($dto));
     }
 
     public function create(CommentCreateRequest $request)
     {
-        try {
-            $dto = $request->toDto();
-            $this->commentRepository->create($dto);
-
-            return HttpResponseHelper::success(message: 'Comment created successfully');
-        } catch (LogExceptionInterface $e) {
-            Log::error($e->getMessageToLog());
-
-            return HttpResponseHelper::error(message: 'An server error ocurred');
-        } catch (\Throwable $e) {
-            Log::error($e);
-
-            return HttpResponseHelper::error(message: 'An server error ocurred');
-        }
+        $dto = $request->toDto();
+        $this->commentRepository->create($dto);
+        return HttpResponseHelper::success(message: 'Comment created successfully');
     }
 
     public function delete(CommentDeleteRequest $request)
     {
-        try {
-            $dto = $request->toDto();
-            $this->commentRepository->delete($dto);
-            return HttpResponseHelper::success(message: 'Comment deleted successfully');
-        } catch (LogExceptionInterface $e) {
-            Log::error($e->getMessageToLog());
-
-            return HttpResponseHelper::error(message: 'An server error ocurred');
-        } catch (\Throwable $e) {
-            Log::error($e);
-
-            return HttpResponseHelper::error(message: 'An server error ocurred');
-        }
+        $dto = $request->toDto();
+        $this->commentRepository->delete($dto);
+        return HttpResponseHelper::success(message: 'Comment deleted successfully');
     }
 
     public function update(CommentUpdateRequest $request)
     {
-        try {
-            $dto = $request->toDto();
-
-            return HttpResponseHelper::success(message: 'Comment updated successfully', data: $this->commentRepository->update($dto));
-        } catch (LogExceptionInterface $e) {
-            Log::error($e->getMessageToLog());
-
-            return HttpResponseHelper::error(message: 'An server error ocurred');
-        } catch (\Throwable $e) {
-            Log::error($e);
-
-            return HttpResponseHelper::error(message: 'An server error ocurred');
-        }
+        $dto = $request->toDto();
+        return HttpResponseHelper::success(message: 'Comment updated successfully', data: $this->commentRepository->update($dto));
     }
 }
