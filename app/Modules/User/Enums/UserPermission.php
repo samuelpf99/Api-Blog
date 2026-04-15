@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Enums;
+namespace App\Modules\User\Enums;
 
 enum UserPermission: string
 {

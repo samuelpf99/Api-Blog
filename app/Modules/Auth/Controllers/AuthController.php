@@ -47,8 +47,15 @@ class AuthController extends Controller
             return HttpResponseHelper::error(message: 'An server error ocurred');
         } catch (\Throwable $e) {
             Log::error($e);
-
+          
             return HttpResponseHelper::error(message: 'An server error ocurred');
         }
     }
+    //   public function logout(Request $request)
+    // {
+    //     // Revocar el token actual del usuario autenticado
+    //     $request->user()->currentAccessToken()->delete();
+
+    //     return response()->json(['message' => 'Sesión cerrada correctamente.']);
+    // }
 }

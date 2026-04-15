@@ -5,6 +5,7 @@ use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -16,8 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {})
     ->withExceptions(function (Exceptions $exceptions): void {
-        // if ($exceptions instanceof LogExceptionInterface) {
-        //     Log::error($exceptions->getMessageToLog());
-        //     HttpResponseHelper::error(message: 'An server error ocurred');
-        // }
+        $exceptions->render(function (LogExceptionInterface $e, Request $request) {
+            Log::error($e->getMessageToLog());
+            return HttpResponseHelper::error(message: 'An server error ocurred');
+        });
     })->create();

@@ -12,10 +12,12 @@ use App\Modules\User\Requests\UserDeleteRequest;
 use App\Modules\User\Requests\UserGetAllRequest;
 use App\Modules\User\Requests\UserGetRequest;
 use App\Modules\User\Requests\UserUpdateRequest;
+use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Illuminate\Support\Facades\Log;
 
 
 
+// #[Middleware('auth:sanctum')]
 class UserResourceController extends Controller
 {
 
@@ -41,8 +43,9 @@ class UserResourceController extends Controller
 
     public function getAll(UserGetAllRequest $request)
     {
-
+        throw new UserRepositoryException("Error en repository test");
         try {
+
             $dto = $request->toDto();
             return HttpResponseHelper::success(message: 'Users retrieved successfully', data: $this->userRepository->getAll($dto));
         } catch (LogExceptionInterface $e) {

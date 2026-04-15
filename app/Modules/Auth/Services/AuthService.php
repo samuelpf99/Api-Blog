@@ -7,7 +7,6 @@ use App\Modules\Auth\Dtos\UserLoginDto;
 use App\Modules\Auth\Dtos\UserRegisterDto;
 use App\Modules\Auth\Exceptions\AuthServiceException;
 use App\Modules\Shared\Contracts\CatchExceptionInterface;
-use App\Modules\User\Exceptions\UserRepositoryException;
 use App\Modules\User\Repositories\UserRepository;
 use Closure;
 use Illuminate\Support\Facades\Hash;
