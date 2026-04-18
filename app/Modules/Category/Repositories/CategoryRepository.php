@@ -35,7 +35,6 @@ class CategoryRepository extends BaseRepository implements CatchExceptionInterfa
             if (! $category) {
                 throw new CategoryRepositoryException('Category not found');
             }
-
             return $category;
         });
     }

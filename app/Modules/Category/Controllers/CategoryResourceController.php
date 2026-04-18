@@ -20,8 +20,6 @@ class CategoryResourceController extends Controller
 
     public function get(CategoryGetRequest $request)
     {
-
-
         $dto = $request->toDto();
         return HttpResponseHelper::success(message: 'Category found successfully', data: $this->categoryRepository->get($dto));
     }
