@@ -21,10 +21,10 @@ class DatabaseSeeder extends Seeder
         $reader = Role::firstOrCreate(['name' =>  UserRole::reader(), 'guard_name' => 'web']);
         $author = Role::firstOrCreate(['name' =>  UserRole::author(), 'guard_name' => 'web']);
         $admin = Role::firstOrCreate(['name' => UserRole::admin(), 'guard_name' => 'web']);
+
         foreach (UserPermission::all() as $value) {
             Permission::firstOrCreate(['name' => $value, 'guard_name' => 'web']);
         }
-
 
         $reader->syncPermissions(UserPermission::reader());
         $author->syncPermissions(UserPermission::author());
