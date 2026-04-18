@@ -2,9 +2,12 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
+use App\Modules\User\Enums\UserPermission;
+use App\Modules\User\Enums\UserRole;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +18,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $reader = Role::firstOrCreate(['name' =>  UserRole::reader(), 'guard_name' => 'web']);
+        $author = Role::firstOrCreate(['name' =>  UserRole::author(), 'guard_name' => 'web']);
+        $admin = Role::firstOrCreate(['name' => UserRole::admin(), 'guard_name' => 'web']);
+        foreach (UserPermission::all() as $value) {
+            Permission::firstOrCreate(['name' => $value, 'guard_name' => 'web']);
+        }
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+
+        $reader->syncPermissions(UserPermission::reader());
+        $author->syncPermissions(UserPermission::author());
+        $admin->syncPermissions(UserPermission::admin());
     }
 }

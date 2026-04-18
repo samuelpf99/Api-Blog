@@ -4,11 +4,14 @@ namespace App\Models;
 
 use App\Modules\Shared\Constants\Operator;
 use App\Modules\Shared\Traits\Filterable;
+use App\Policies\PostPolicy;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
+#[UsePolicy(PostPolicy::class)]
 class Post extends Model
 {
     use Filterable;
@@ -52,6 +55,6 @@ class Post extends Model
 
     public function reactions(): HasMany
     {
-        return $this->hasMany(PostReactions::class, 'post_id', 'id');
+        return $this->hasMany(PostReaction::class, 'post_id', 'id');
     }
 }

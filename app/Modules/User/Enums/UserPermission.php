@@ -35,7 +35,6 @@ enum UserPermission: string
     case CATEGORY_READ = 'categories.read';
     case CATEGORY_CREATE = 'categories.create';
     case CATEGORY_UPDATE = 'categories.update';
-    case CATEGORY_UPDATE = 'categories.update';
     case CATEGORY_DELETE = 'categories.delete';
 
         // Tags
@@ -53,7 +52,7 @@ enum UserPermission: string
 
     public static function reader(): array
     {
-        
+
         return [
             self::POST_READ_ANY->value,
             self::CATEGORY_READ->value,
@@ -88,6 +87,10 @@ enum UserPermission: string
     }
 
     public static function admin(): array
+    {
+        return array_map(fn($case) => $case->value, self::cases());
+    }
+    public static function all(): array
     {
         return array_map(fn($case) => $case->value, self::cases());
     }

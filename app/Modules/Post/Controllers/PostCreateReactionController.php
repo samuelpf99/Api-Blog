@@ -3,7 +3,7 @@
 namespace App\Modules\Post\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Models\PostReactions;
+use App\Models\PostReaction;
 use App\Modules\Post\Requests\PostCreateReactionRequest;
 use App\Modules\Shared\Contracts\LogExceptionInterface;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
@@ -16,7 +16,7 @@ class PostCreateReactionController extends Controller
     { {
             try {
                 $dto = $request->toDto();
-                $success = PostReactions::create($dto->toArray());
+                $success = PostReaction::create($dto->toArray());
                 if ($success) {
                     return HttpResponseHelper::success(message: 'Reaction saved successfully');
                 }
