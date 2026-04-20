@@ -3,6 +3,7 @@
 namespace App\Modules\User\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use App\Modules\Shared\Base\BaseFormRequest;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
 use App\Modules\User\Repositories\UserRepository;
@@ -29,7 +30,7 @@ class UserResourceController extends Controller
     public function getAll(UserGetAllRequest $request)
     {
 
-        $this->checkIfUserCan($request, 'getAll');
+        $this->checkIfUserCan($request, 'getAll', User::class);
         $dto = $request->toDto();
         return HttpResponseHelper::success(message: 'Users retrieved successfully', data: $this->userRepository->getAll($dto));
     }
@@ -57,9 +58,9 @@ class UserResourceController extends Controller
         return HttpResponseHelper::success(message: 'User updated successfully', data: $this->userRepository->update($dto));
     }
 
-    public function checkIfUserCan(BaseFormRequest $request, $ability)
+    public function checkIfUserCan(BaseFormRequest $request, $ability, $model = null)
     {
-        if ($request->user()->cannot($ability)) {
+        if ($request->user()->cannot($ability, $model)) {
             abort(403);
         }
     }

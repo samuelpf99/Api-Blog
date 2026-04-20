@@ -18,12 +18,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $reader = Role::firstOrCreate(['name' =>  UserRole::reader(), 'guard_name' => 'web']);
-        $author = Role::firstOrCreate(['name' =>  UserRole::author(), 'guard_name' => 'web']);
-        $admin = Role::firstOrCreate(['name' => UserRole::admin(), 'guard_name' => 'web']);
+        $reader = Role::firstOrCreate(['name' =>  UserRole::reader()]);
+        $author = Role::firstOrCreate(['name' =>  UserRole::author()]);
+        $admin = Role::firstOrCreate(['name' => UserRole::admin()]);
 
         foreach (UserPermission::all() as $value) {
-            Permission::firstOrCreate(['name' => $value, 'guard_name' => 'web']);
+            Permission::firstOrCreate(['name' => $value]);
         }
 
         $reader->syncPermissions(UserPermission::reader());

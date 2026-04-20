@@ -5,7 +5,7 @@ namespace App\Models;
 
 use App\Modules\Shared\Constants\Operator;
 use App\Modules\Shared\Traits\Filterable;
-use App\Policies\UserPolicy;
+use App\Modules\User\Policies\UserPolicy;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -20,7 +20,7 @@ class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use Filterable, HasRoles, HasApiTokens, HasFactory, Notifiable;
-
+    
     /**
      * The attributes that are mass assignable.
      *
@@ -43,7 +43,7 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    public static array $relationNames = ['posts'];
+    public static array $relationNames = ['posts', 'comments'];
 
     public static array $filters = [
         'name'              => Operator::Equal,

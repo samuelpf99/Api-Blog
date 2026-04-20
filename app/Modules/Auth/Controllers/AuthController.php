@@ -18,8 +18,11 @@ class AuthController extends Controller
     {
 
         $dto = $request->toDto();
-        $this->authService->register($dto);
-        return HttpResponseHelper::success(message: 'User registered successfully');
+        $registered =  $this->authService->register($dto);
+        if ($registered['success']) {
+            return HttpResponseHelper::success(message: 'User registered successfully');
+        }
+        return HttpResponseHelper::error(message: 'An error ocurred while registering user');
     }
 
     public function login(UserLoginRequest $request)

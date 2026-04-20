@@ -21,7 +21,11 @@ class AuthService implements CatchExceptionInterface
     public function register(UserRegisterDto $dto)
     {
         return  $this->catchException(function () use ($dto) {
-            return $this->userRepository->create($dto);
+            $created = $this->userRepository->create($dto);
+            if ($created) {
+                return ['success' => true, 'message' => 'User registered successfully', 'data' => null];
+            }
+            return ['success' => true, 'false' => 'An error ocurred while registering user', 'data' => null];
         });
     }
 
