@@ -3,15 +3,17 @@
 namespace App\Modules\User\Policies;
 
 use App\Models\User;
+use Illuminate\Auth\Access\HandlesAuthorization;
 
 class UserPolicy
 {
+    use HandlesAuthorization;
     /**
      * Determine whether the user can view any models.
      */
     public function getAll(User $user): bool
     {
-        return true;
+        return $user->id == 4;
     }
 
     /**

@@ -9,8 +9,10 @@ use App\Modules\Auth\Exceptions\AuthServiceException;
 use App\Modules\Shared\Contracts\CatchExceptionInterface;
 use App\Modules\User\Repositories\UserRepository;
 use Closure;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class AuthService implements CatchExceptionInterface
@@ -21,11 +23,14 @@ class AuthService implements CatchExceptionInterface
     public function register(UserRegisterDto $dto)
     {
         return  $this->catchException(function () use ($dto) {
-            $created = $this->userRepository->create($dto);
-            if ($created) {
-                return ['success' => true, 'message' => 'User registered successfully', 'data' => null];
-            }
-            return ['success' => true, 'false' => 'An error ocurred while registering user', 'data' => null];
+            return  DB::transaction(function () use ($dto) {
+                $user = $this->userRepository->create($dto);
+                if ($user) {
+                    $roleAssigned = $user->assignRole($dto->role);
+                    return ['success' => true, 'message' => 'User registered successfully', 'data' => null];
+                }
+                return ['success' => true, 'false' => 'An error ocurred while registering user', 'data' => null];
+            });
         });
     }
 

@@ -92,6 +92,6 @@ enum UserPermission: string
     }
     public static function all(): array
     {
-        return array_map(fn($case) => $case->value, self::cases());
+        return UserPermission::admin();
     }
 }

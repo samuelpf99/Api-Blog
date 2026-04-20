@@ -12,7 +12,7 @@ interface RepositoryInterface
 
     public function getAll(BaseDto $dto): Collection;
 
-    public function create(BaseDto $dto): bool;
+    public function create(BaseDto $dto): ?Model;
 
     public function update(BaseDto $dto): Model;
 

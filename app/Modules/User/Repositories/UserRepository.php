@@ -28,7 +28,7 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
         parent::__construct($model);
     }
 
-    public function get(BaseDto|UserGetDto $dto): ?Model
+    public function get(BaseDto|UserGetDto $dto): ?User
     {
         return $this->catchException(function () use ($dto) {
             $user = User::with($dto->with)->withCount($dto->counts)->find($dto->id);
@@ -50,7 +50,7 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
         });
     }
 
-    public function create(BaseDto|UserCreateDto $dto): bool
+    public function create(BaseDto|UserCreateDto $dto): User
     {
 
         return $this->catchException(function () use ($dto) {
@@ -61,7 +61,7 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
                 'state'    => $dto->state,
             ]);
 
-            return $user ? true : new Exception('Error creating user');
+            return $user ?? new Exception('Error creating user');
         });
     }
 
@@ -79,7 +79,7 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
         });
     }
 
-    public function update(BaseDto|UserUpdateDto $dto): Model
+    public function update(BaseDto|UserUpdateDto $dto): User
     {
 
         return $this->catchException(function () use ($dto) {

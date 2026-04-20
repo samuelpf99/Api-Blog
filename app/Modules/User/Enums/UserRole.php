@@ -20,4 +20,9 @@ enum UserRole: string
     {
         return self::Admin->value;
     }
+
+    public static function arrayNames()
+    {
+       return array_map(fn($case) => $case->value, self::cases());
+    }
 }
