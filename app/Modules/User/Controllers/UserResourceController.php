@@ -22,45 +22,43 @@ class UserResourceController extends Controller
 
     public function get(UserGetRequest $request)
     {
-        $this->checkIfUserCan($request, 'get');
         $dto = $request->toDto();
+        $this->checkIfUserCan($request, 'get', $dto->id);
         return HttpResponseHelper::success(message: 'User found successfully', data: $this->userRepository->get($dto));
     }
 
     public function getAll(UserGetAllRequest $request)
     {
 
-        $this->checkIfUserCan($request, 'getAll', User::class);
         $dto = $request->toDto();
+        $this->checkIfUserCan($request, 'getAll');
         return HttpResponseHelper::success(message: 'Users retrieved successfully', data: $this->userRepository->getAll($dto));
     }
 
     public function create(UserCreateRequest $request)
     {
-        $this->checkIfUserCan($request, 'create');
         $dto = $request->toDto();
+        $this->checkIfUserCan($request, 'create');
         $this->userRepository->create($dto);
         return HttpResponseHelper::success(message: 'User created successfully');
+    }
+    public function update(UserUpdateRequest $request)
+    {
+        $dto = $request->toDto();
+        $this->checkIfUserCan($request, 'update', $dto->id);
+        return HttpResponseHelper::success(message: 'User updated successfully', data: $this->userRepository->update($dto));
     }
 
     public function delete(UserDeleteRequest $request)
     {
-        $this->checkIfUserCan($request, 'delete');
         $dto = $request->toDto();
+        $this->checkIfUserCan($request, 'delete', $dto->id);
         $this->userRepository->delete($dto);
         return HttpResponseHelper::success(message: 'User deleted successfully');
     }
-
-    public function update(UserUpdateRequest $request)
+    public function checkIfUserCan(BaseFormRequest $request, $ability, $data = null)
     {
-        $this->checkIfUserCan($request, 'update');
-        $dto = $request->toDto();
-        return HttpResponseHelper::success(message: 'User updated successfully', data: $this->userRepository->update($dto));
-    }
-
-    public function checkIfUserCan(BaseFormRequest $request, $ability, $model = null)
-    {
-        if ($request->user()->cannot($ability, $model)) {
+        if ($request->user()->cannot($ability, $data)) {
             abort(403);
         }
     }

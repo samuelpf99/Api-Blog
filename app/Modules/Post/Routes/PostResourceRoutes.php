@@ -3,10 +3,10 @@
 namespace App\Modules\Post\Routes;
 
 use App\Modules\Post\Controllers\PostResourceController;
-use App\Modules\Shared\Contracts\RoutesInterface;
+use App\Modules\Shared\Contracts\LoaderInterface;
 use Illuminate\Support\Facades\Route;
 
-class PostResourceRoutes implements RoutesInterface
+class PostResourceRoutes implements LoaderInterface
 {
     public  static function load()
     {

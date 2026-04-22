@@ -2,7 +2,7 @@
 
 namespace App\Modules\Shared\Contracts;
 
-interface RoutesInterface
+interface LoaderInterface
 {
     public static function load();
 }

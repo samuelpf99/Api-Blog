@@ -18,9 +18,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $reader = Role::firstOrCreate(['name' =>  UserRole::reader()]);
-        $author = Role::firstOrCreate(['name' =>  UserRole::author()]);
-        $admin = Role::firstOrCreate(['name' => UserRole::admin()]);
+        $reader = Role::firstOrCreate(['name' =>  UserRole::Reader]);
+        $author = Role::firstOrCreate(['name' =>  UserRole::Author]);
+        $admin = Role::firstOrCreate(['name' => UserRole::Admin]);
 
         foreach (UserPermission::all() as $value) {
             Permission::firstOrCreate(['name' => $value]);

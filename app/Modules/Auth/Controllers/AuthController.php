@@ -8,8 +8,9 @@ use App\Modules\Auth\Requests\UserRegisterRequest;
 use App\Modules\Auth\Services\AuthService;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Routing\Attributes\Controllers\Middleware;
 
+#[Middleware('auth:sanctum', except: ['login'])]
 class AuthController extends Controller
 {
     public function __construct(protected AuthService $authService) {}

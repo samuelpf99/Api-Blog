@@ -2,11 +2,11 @@
 
 namespace App\Modules\User\Routes;
 
-use App\Modules\Shared\Contracts\RoutesInterface;
+use App\Modules\Shared\Contracts\LoaderInterface;
 use App\Modules\User\Controllers\UserResourceController;
 use Illuminate\Support\Facades\Route;
 
-class UserResourceRoutes implements RoutesInterface
+class UserResourceRoutes implements LoaderInterface
 {
     public static function load()
     {

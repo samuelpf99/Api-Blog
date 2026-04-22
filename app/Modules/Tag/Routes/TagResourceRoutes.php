@@ -2,11 +2,11 @@
 
 namespace App\Modules\Tag\Routes;
 
-use App\Modules\Shared\Contracts\RoutesInterface;
+use App\Modules\Shared\Contracts\LoaderInterface;
 use App\Modules\Tag\Controllers\TagResourceController;
 use Illuminate\Support\Facades\Route;
 
-class TagResourceRoutes implements RoutesInterface
+class TagResourceRoutes implements LoaderInterface
 {
     public static function load()
     {

@@ -3,10 +3,10 @@
 namespace App\Modules\Auth\Routes;
 
 use App\Modules\Auth\Controllers\AuthController;
-use App\Modules\Shared\Contracts\RoutesInterface;
+use App\Modules\Shared\Contracts\LoaderInterface;
 use Illuminate\Support\Facades\Route;
 
-class AuthRoutes implements RoutesInterface
+class AuthRoutes implements LoaderInterface
 {
     public static function load()
     {

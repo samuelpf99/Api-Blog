@@ -4,6 +4,7 @@ namespace App\Modules\User\Requests;
 
 use App\Modules\Shared\Base\BaseFormRequest;
 use App\Modules\User\Dtos\UserUpdateDto;
+use App\Modules\User\Enums\UserState;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Validation\Validator;
 
@@ -39,9 +40,9 @@ class UserUpdateRequest extends BaseFormRequest
         return [
             'id'       => 'required|integer|exists:users,id',
             'name'     => 'nullable|string|max:255',
-            'email'    => 'nullable|email|unique:users,email,'.$this->route('id'),
+            'email'    => 'nullable|email|unique:users,email,' . $this->route('id'),
             'password' => 'nullable|string|min:8',
-            'state'    => 'nullable|in:active,inactive',
+            'state'    => 'nullable|in:' . implode(',', UserState::arrayNames()),
         ];
     }
 

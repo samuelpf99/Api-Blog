@@ -15,12 +15,12 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
-#[UsePolicy(UserPolicy::class)]
+// #[UsePolicy(UserPolicy::class)]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use Filterable, HasRoles, HasApiTokens, HasFactory, Notifiable;
-    
+
     /**
      * The attributes that are mass assignable.
      *
@@ -77,4 +77,5 @@ class User extends Authenticatable
 
         return $this->hasMany(Comment::class, 'author_id', 'id');
     }
+    
 }

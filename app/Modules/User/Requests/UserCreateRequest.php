@@ -4,6 +4,7 @@ namespace App\Modules\User\Requests;
 
 use App\Modules\Shared\Base\BaseFormRequest;
 use App\Modules\User\Dtos\UserCreateDto;
+use App\Modules\User\Enums\UserState;
 use Illuminate\Contracts\Validation\ValidationRule;
 
 class UserCreateRequest extends BaseFormRequest
@@ -37,7 +38,7 @@ class UserCreateRequest extends BaseFormRequest
             'name'     => 'required|string|max:255',
             'email'    => 'required|email|unique:users,email',
             'password' => 'required|string|min:8',
-            'state'    => 'required|in:active,inactive,suspended',
+            'state'    => 'required|in:' . implode(',', UserState::arrayNames()),
         ];
     }
 
