@@ -50,7 +50,7 @@ class TagRepository extends BaseRepository implements CatchExceptionInterface, R
         });
     }
 
-    public function create(BaseDto|TagCreateDto $dto): bool
+    public function create(BaseDto|TagCreateDto $dto): Tag
     {
 
         return $this->catchException(function () use ($dto) {
@@ -58,7 +58,7 @@ class TagRepository extends BaseRepository implements CatchExceptionInterface, R
                 'name'      => $dto->name,
             ]);
 
-            return $tag ? true : new Exception('Error creating tag');
+            return $tag ?? new Exception('Error creating tag');
         });
     }
 

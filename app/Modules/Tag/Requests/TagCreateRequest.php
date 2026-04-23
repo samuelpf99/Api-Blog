@@ -31,7 +31,7 @@ class TagCreateRequest extends BaseFormRequest
     public function addToRules(): array
     {
         return [
-            'name'    => 'required|string',
+            'name'    => 'required|string|unique:tags,name',
         ];
     }
 
