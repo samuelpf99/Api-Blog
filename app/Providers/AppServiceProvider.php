@@ -2,10 +2,8 @@
 
 namespace App\Providers;
 
-use App\Models\User;
+use App\Modules\Post\Gates\PostGates;
 use App\Modules\User\Gates\UserGates;
-use App\Modules\User\Policies\UserPolicy;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -25,5 +23,6 @@ class AppServiceProvider extends ServiceProvider
     {
 
         UserGates::load();
+        PostGates::load();
     }
 }

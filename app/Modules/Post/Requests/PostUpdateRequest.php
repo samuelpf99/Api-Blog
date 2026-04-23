@@ -54,7 +54,7 @@ class PostUpdateRequest extends BaseFormRequest
                 ! $this->filled('state') &&
                 ! $this->filled('author_id')
             ) {
-                $validator->errors()->add('fields', 'You have to send at least: title, content, state o author_id.');
+                $validator->errors()->add('fields', 'You have to send at least: title, content, state or author_id.');
             }
         });
     }

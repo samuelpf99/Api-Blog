@@ -32,7 +32,7 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
     {
         return $this->catchException(function () use ($dto) {
             $user = User::with($dto->with)->withCount($dto->counts)->find($dto->id);
-            if (! $user) {
+            if (!$user) {
                 throw new ModelNotFoundException('User not found');
             }
 

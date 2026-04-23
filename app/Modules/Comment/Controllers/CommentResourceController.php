@@ -2,19 +2,16 @@
 
 namespace App\Modules\Comment\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Modules\Comment\Exceptions\CommentRepositoryException;
 use App\Modules\Comment\Repositories\CommentRepository;
 use App\Modules\Comment\Requests\CommentCreateRequest;
 use App\Modules\Comment\Requests\CommentDeleteRequest;
 use App\Modules\Comment\Requests\CommentGetAllRequest;
 use App\Modules\Comment\Requests\CommentGetRequest;
 use App\Modules\Comment\Requests\CommentUpdateRequest;
-use App\Modules\Shared\Contracts\LogExceptionInterface;
+use App\Modules\Shared\Base\BaseController;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
-use Illuminate\Support\Facades\Log;
 
-class CommentResourceController extends Controller
+class CommentResourceController extends BaseController
 {
 
     public function __construct(protected CommentRepository $commentRepository) {}

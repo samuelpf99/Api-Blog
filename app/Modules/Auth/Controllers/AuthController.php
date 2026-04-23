@@ -2,16 +2,16 @@
 
 namespace App\Modules\Auth\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Modules\Auth\Requests\UserLoginRequest;
 use App\Modules\Auth\Requests\UserRegisterRequest;
 use App\Modules\Auth\Services\AuthService;
+use App\Modules\Shared\Base\BaseController;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 
 #[Middleware('auth:sanctum', except: ['login'])]
-class AuthController extends Controller
+class AuthController extends BaseController
 {
     public function __construct(protected AuthService $authService) {}
 

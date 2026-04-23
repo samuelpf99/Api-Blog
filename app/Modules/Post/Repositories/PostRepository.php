@@ -50,7 +50,7 @@ class PostRepository extends BaseRepository implements CatchExceptionInterface, 
         });
     }
 
-    public function create(BaseDto|PostCreateDto $dto): bool
+    public function create(BaseDto|PostCreateDto $dto): Post
     {
 
         return $this->catchException(function () use ($dto) {
@@ -61,7 +61,7 @@ class PostRepository extends BaseRepository implements CatchExceptionInterface, 
                 'author_id'    => $dto->authorId,
             ]);
 
-            return $post ? true : new Exception('Error creating post');
+            return $post ?? new Exception('Error creating post');
         });
     }
 

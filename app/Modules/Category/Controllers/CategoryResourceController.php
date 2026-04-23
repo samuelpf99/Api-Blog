@@ -2,18 +2,16 @@
 
 namespace App\Modules\Category\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Modules\Category\Repositories\CategoryRepository;
 use App\Modules\Category\Requests\CategoryCreateRequest;
 use App\Modules\Category\Requests\CategoryDeleteRequest;
 use App\Modules\Category\Requests\CategoryGetAllRequest;
 use App\Modules\Category\Requests\CategoryGetRequest;
 use App\Modules\Category\Requests\CategoryUpdateRequest;
-use App\Modules\Shared\Contracts\LogExceptionInterface;
+use App\Modules\Shared\Base\BaseController;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
-use Illuminate\Support\Facades\Log;
 
-class CategoryResourceController extends Controller
+class CategoryResourceController extends BaseController
 {
 
     public function __construct(protected CategoryRepository $categoryRepository) {}

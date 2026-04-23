@@ -3,6 +3,7 @@
 namespace App\Modules\Tag\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Modules\Shared\Base\BaseController;
 use App\Modules\Shared\Contracts\LogExceptionInterface;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
 use App\Modules\Tag\Exceptions\TagRepositoryException;
@@ -14,7 +15,7 @@ use App\Modules\Tag\Requests\TagGetRequest;
 use App\Modules\Tag\Requests\TagUpdateRequest;
 use Illuminate\Support\Facades\Log;
 
-class TagResourceController extends Controller
+class TagResourceController extends BaseController
 {
 
     public function __construct(protected TagRepository $tagRepository) {}
