@@ -73,6 +73,7 @@ enum UserPermission: string
             self::CATEGORY_READ->value,
             self::CATEGORY_CREATE->value,
             self::CATEGORY_DELETE->value,
+            self::CATEGORY_UPDATE->value,
             self::TAG_READ->value,
             self::TAG_CREATE,
             self::TAG_DELETE,

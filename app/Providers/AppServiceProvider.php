@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Modules\Category\Gates\CategoryGates;
 use App\Modules\Post\Gates\PostGates;
 use App\Modules\User\Gates\UserGates;
 use Illuminate\Support\ServiceProvider;
@@ -24,5 +25,6 @@ class AppServiceProvider extends ServiceProvider
 
         UserGates::load();
         PostGates::load();
+        CategoryGates::load();
     }
 }

@@ -44,12 +44,11 @@ class CategoryRepository extends BaseRepository implements CatchExceptionInterfa
         return $this->catchException(function () use ($dto) {
             $query = Category::query();
             $this->model->filter($query, $dto->filters);
-
             return $query->with($dto->with)->withCount($dto->counts)->orderBy($dto->orderby, $dto->direction)->offset($dto->offset)->limit($dto->limit)->get();
         });
     }
 
-    public function create(BaseDto|CategoryCreateDto $dto): bool
+    public function create(BaseDto|CategoryCreateDto $dto): Category
     {
 
         return $this->catchException(function () use ($dto) {
@@ -57,7 +56,7 @@ class CategoryRepository extends BaseRepository implements CatchExceptionInterfa
                 'name'      => $dto->name,
             ]);
 
-            return $category ? true : new Exception('Error creating category');
+            return $category ?? new Exception('Error creating category');
         });
     }
 

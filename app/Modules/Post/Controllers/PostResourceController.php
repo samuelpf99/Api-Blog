@@ -2,6 +2,7 @@
 
 namespace App\Modules\Post\Controllers;
 
+use App\Modules\Post\Gates\PostGates;
 use App\Modules\Post\Repositories\PostRepository;
 use App\Modules\Post\Requests\PostCreateRequest;
 use App\Modules\Post\Requests\PostDeleteRequest;
@@ -22,7 +23,7 @@ class PostResourceController extends BaseController
     {
 
         $dto = $request->toDto();
-        // $this->checkIfUserCan($request, 'get', $dto->id);
+        // $this->checkIfUserCan($request, PostGates::GET, $dto->id);
         return HttpResponseHelper::success(message: 'Post found successfully', data: $this->postRepository->get($dto));
     }
 
@@ -30,28 +31,28 @@ class PostResourceController extends BaseController
     {
 
         $dto = $request->toDto();
-        // $this->checkIfUserCan($request, 'posts-get-all');
+        // $this->checkIfUserCan($request, PostGates::GET_ALL);
         return HttpResponseHelper::success(message: 'Posts retrieved successfully', data: $this->postRepository->getAll($dto));
     }
 
     public function create(PostCreateRequest $request)
     {
         $dto = $request->toDto();
-        $this->checkIfUserCan($request, 'posts-create');
+        $this->checkIfUserCan($request, PostGates::CREATE);
         return HttpResponseHelper::success(message: 'Post created successfully', data: $this->postRepository->create($dto));
     }
 
     public function update(PostUpdateRequest $request)
     {
         $dto = $request->toDto();
-        $this->checkIfUserCan($request, 'posts-update', $dto->id);
+        $this->checkIfUserCan($request, PostGates::UPDATE, $dto->id);
         return HttpResponseHelper::success(message: 'Post updated successfully', data: $this->postRepository->update($dto));
     }
 
     public function delete(PostDeleteRequest $request)
     {
         $dto = $request->toDto();
-        $this->checkIfUserCan($request, 'posts-delete', $dto->id);
+        $this->checkIfUserCan($request, PostGates::DELETE, $dto->id);
         $this->postRepository->delete($dto);
         return HttpResponseHelper::success(message: 'Post deleted successfully');
     }
