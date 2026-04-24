@@ -7,10 +7,11 @@ use App\Modules\Auth\Dtos\UserLoginDto;
 use App\Modules\Auth\Dtos\UserRegisterDto;
 use App\Modules\Auth\Exceptions\AuthServiceException;
 use App\Modules\Shared\Contracts\CatchExceptionInterface;
+use App\Modules\Shared\Helpers\Result;
 use App\Modules\User\Repositories\UserRepository;
 use Closure;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -20,46 +21,45 @@ class AuthService implements CatchExceptionInterface
 
     public function __construct(protected UserRepository $userRepository) {}
 
-    public function register(UserRegisterDto $dto)
+    public function register(UserRegisterDto $dto): Result
     {
         return  $this->catchException(function () use ($dto) {
-            return  DB::transaction(function () use ($dto) {
+            return DB::transaction(function () use ($dto) {
                 $user = $this->userRepository->create($dto);
                 if ($user) {
                     $roleAssigned = $user->assignRole($dto->role);
-                    return ['success' => true, 'message' => 'User registered successfully', 'data' => null];
+                    return Result::ok(message: 'User registered successfully', status: 201);
                 }
-                return ['success' => true, 'false' => 'An error ocurred while registering user', 'data' => null];
+                return Result::err(message: 'An error ocurred while registering user');
             });
         });
     }
 
-    public function login(UserLoginDto $dto)
+    public function login(UserLoginDto $dto): Result
     {
         return  $this->catchException(function () use ($dto) {
             $isAuthenticated = Auth::check();
             if ($isAuthenticated) {
-                return ['success' => false, 'message' => 'Already logged, you have to logout to login again', 'data' => null];
+                return Result::err(message: 'Already logged, you have to logout to login again', status: Response::HTTP_UNAUTHORIZED);
             };
             $user = User::where('email', $dto->email)->first();
 
             if (!$user || !Hash::check($dto->password, $user->password)) {
-
-                return ['success' => false, 'message' => 'Invalid credencials', 'data' => null];
+                return Result::err(message: 'Invalid credencials', status: Response::HTTP_UNAUTHORIZED);
             }
             $revokePreviousTokens = $user->tokens()->delete();
             $token = $user->createToken('token')->plainTextToken;
-            return ['success' => true, 'message' => null, 'data' => ['token' => $token]];
+            return Result::ok(message: 'User logged out successfully', data: ['token' => $token]);
         });
     }
-    public function logout(Request $request)
+    public function logout(Request $request): Result
     {
         return $this->catchException(function () use ($request) {
-            if (Auth::check()) {
+            if (!Auth::check()) {
                 $request->user()->currentAccessToken()->delete();
-                return ['success' => true, 'message' => 'User logged out successfully'];
+                return Result::err(message: 'User not authenticated', status: Response::HTTP_UNAUTHORIZED);
             } else {
-                return ['success' => false, 'message' => 'User not authenticated', 'status' => 403];
+                return Result::ok(message: 'User logged out successfully');
             }
         });
     }

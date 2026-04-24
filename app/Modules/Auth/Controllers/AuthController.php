@@ -19,28 +19,28 @@ class AuthController extends BaseController
     {
 
         $dto = $request->toDto();
-        $registered =  $this->authService->register($dto);
-        if ($registered['success']) {
-            return HttpResponseHelper::success(message: 'User registered successfully');
+        $result =  $this->authService->register($dto);
+        if (!$result->ok) {
+            return HttpResponseHelper::error(message: $result->message, status: $result->status);
         }
-        return HttpResponseHelper::error(message: 'An error ocurred while registering user');
+        return HttpResponseHelper::success(message: $result->message);
     }
 
     public function login(UserLoginRequest $request)
     {
         $dto = $request->toDto();
         $result = $this->authService->login($dto);
-        if (!$result['success']) {
-            return HttpResponseHelper::error(message: $result['message']);
+        if (!$result->ok) {
+            return HttpResponseHelper::error(message: $result->message, status: $result->status);
         }
-        return HttpResponseHelper::success(message: 'User logged successfully', data: $result['data']);
+        return HttpResponseHelper::success(message: $result->message, data: $result->data);
     }
     public function logout(Request $request)
     {
         $result = $this->authService->logout($request);
-        if (!$result['success']) {
-            return HttpResponseHelper::error(message: $result['message']);
+        if (!$result->ok) {
+            return HttpResponseHelper::error(message: $result->message, status: $result->status);
         }
-        return HttpResponseHelper::success(message: 'User logged out successfully');
+        return HttpResponseHelper::success(message: $result->message, status: $result->status);
     }
 }
