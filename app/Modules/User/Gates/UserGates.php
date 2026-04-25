@@ -23,7 +23,7 @@ final class UserGates implements LoaderInterface
         });
 
         Gate::define(self::GET, function (User $authUser, int $id) {
-            return $authUser->hasRole(UserRole::Admin) ||
+            return
                 $authUser->hasPermissionTo(UserPermission::USER_READ_ANY) ||
                 $authUser->id == $id;
         });
@@ -33,13 +33,13 @@ final class UserGates implements LoaderInterface
         });
 
         Gate::define(self::UPDATE, function (User $authUser, int $id) {
-            return $authUser->hasRole(UserRole::Admin) ||
+            return
                 $authUser->hasPermissionTo(UserPermission::USER_UPDATE_ANY)  ||
                 $authUser->id == $id && $authUser->hasPermissionTo(UserPermission::USER_UPDATE_OWN);
         });
 
         Gate::define(self::DELETE, function (User $authUser, int $id) {
-            return $authUser->hasRole(UserRole::Admin) ||
+            return
                 $authUser->hasPermissionTo(UserPermission::USER_DELETE_ANY) ||
                 $authUser->id == $id && $authUser->hasPermissionTo(UserPermission::USER_DELETE_OWN);
         });

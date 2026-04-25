@@ -13,21 +13,20 @@ class PostCreateReactionController extends Controller
 {
 
     public function __invoke(PostCreateReactionRequest $request)
-    { {
-            try {
-                $dto = $request->toDto();
-                $success = PostReaction::create($dto->toArray());
-                if ($success) {
-                    return HttpResponseHelper::success(message: 'Reaction saved successfully');
-                }
-                return HttpResponseHelper::error(message: 'An server error ocurred');
-            } catch (LogExceptionInterface $e) {
-                Log::error($e->getMessageToLog());
-                return HttpResponseHelper::error(message: 'An server error ocurred');
-            } catch (\Throwable $e) {
-                Log::error($e);
-                return HttpResponseHelper::error(message: 'An server error ocurred');
+    {
+        try {
+            $dto = $request->toDto();
+            $success = PostReaction::create($dto->toArray());
+            if ($success) {
+                return HttpResponseHelper::success(message: 'Reaction saved successfully');
             }
+            return HttpResponseHelper::error(message: 'An server error ocurred');
+        } catch (LogExceptionInterface $e) {
+            Log::error($e->getMessageToLog());
+            return HttpResponseHelper::error(message: 'An server error ocurred');
+        } catch (\Throwable $e) {
+            Log::error($e);
+            return HttpResponseHelper::error(message: 'An server error ocurred');
         }
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Modules\Post\Gates;
 
+use App\Models\Post;
 use App\Models\User;
 use App\Modules\Shared\Contracts\LoaderInterface;
 use App\Modules\User\Enums\UserPermission;
@@ -30,21 +31,20 @@ final class PostGates implements LoaderInterface
         });
 
         Gate::define(self::CREATE, function (User $authUser) {
-            return $authUser->hasRole(UserRole::Admin) ||
-                $authUser->hasRole(UserRole::Author) ||
+            return
                 $authUser->hasPermissionTo(UserPermission::POST_CREATE);
         });
 
         Gate::define(self::UPDATE, function (User $authUser, int $id) {
-            return $authUser->hasRole(UserRole::Admin) ||
+            return
                 $authUser->hasPermissionTo(UserPermission::POST_UPDATE_ANY)  ||
                 $authUser->id == $id && $authUser->hasPermissionTo(UserPermission::POST_UPDATE_OWN);
         });
 
         Gate::define(self::DELETE, function (User $authUser, int $id) {
-            return $authUser->hasRole(UserRole::Admin) ||
+            return
                 $authUser->hasPermissionTo(UserPermission::POST_DELETE_ANY) ||
-                $authUser->id == $id && $authUser->hasPermissionTo(UserPermission::POST_DELETE_OWN);
+                $authUser->id == Post::find($id)->author->id && $authUser->hasPermissionTo(UserPermission::POST_DELETE_OWN);
         });
     }
 }
