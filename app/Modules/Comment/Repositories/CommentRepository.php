@@ -50,7 +50,7 @@ class CommentRepository extends BaseRepository implements CatchExceptionInterfac
         });
     }
 
-    public function create(BaseDto|CommentCreateDto $dto): bool
+    public function create(BaseDto|CommentCreateDto $dto): Comment
     {
 
         return $this->catchException(function () use ($dto) {
@@ -59,8 +59,10 @@ class CommentRepository extends BaseRepository implements CatchExceptionInterfac
                 'author_id'      => $dto->authorId,
                 'post_id'        => $dto->postId,
             ]);
-
-            return $comment ? true : new Exception('Error creating comment');
+            if (!$comment) {
+                throw new Exception('Error creating comment');
+            }
+            return $comment;
         });
     }
 

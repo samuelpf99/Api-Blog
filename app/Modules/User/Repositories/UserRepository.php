@@ -61,7 +61,10 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
                 'state'    => $dto->state,
             ]);
 
-            return $user ?? new Exception('Error creating user');
+            if (! $user) {
+                throw new \Exception('Error creating user');
+            }
+            return $user;
         });
     }
 

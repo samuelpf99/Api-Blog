@@ -60,8 +60,10 @@ class PostRepository extends BaseRepository implements CatchExceptionInterface, 
                 'state'        => $dto->state,
                 'author_id'    => $dto->authorId,
             ]);
-
-            return $post ?? new Exception('Error creating post');
+            if (!$post) {
+                throw new Exception('Error creating post');
+            }
+            return $post;
         });
     }
 

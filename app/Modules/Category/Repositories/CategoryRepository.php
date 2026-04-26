@@ -55,8 +55,10 @@ class CategoryRepository extends BaseRepository implements CatchExceptionInterfa
             $category = Category::create([
                 'name'      => $dto->name,
             ]);
-
-            return $category ?? new Exception('Error creating category');
+            if (!$category) {
+                throw new Exception('Error creating category');
+            }
+            return  $category;
         });
     }
 
