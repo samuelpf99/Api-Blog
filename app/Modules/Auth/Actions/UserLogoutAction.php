@@ -8,18 +8,14 @@ use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-final class UserLogoutAction 
+final class UserLogoutAction
 {
     public function __construct(protected UserRepository $userRepository) {}
     public function execute(Request $request): bool
     {
         try {
-            if (!Auth::check()) {
-                $request->user()->currentAccessToken()->delete();
-                throw new AuthenticationException();
-            } else {
-                return true;
-            }
+            $request->user()->currentAccessToken()->delete();
+            return true;
         } catch (\Throwable $e) {
             throw new UserLogoutActionException('An error ocurred while login out user', previous: $e);
         }

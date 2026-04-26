@@ -1,11 +1,14 @@
 <?php
 
+use App\Modules\Auth\Exceptions\UserAlreadyLoggedException;
+use App\Modules\Auth\Exceptions\UserInvalidCredentialsException;
 use App\Modules\Shared\Contracts\LogExceptionInterface;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\Routing\Exception\RouteNotFoundException;
 
@@ -19,10 +22,21 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {})
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (LogExceptionInterface $e, Request $request) {
-            Log::error($e->getMessageToLog());
-            return HttpResponseHelper::error(message: 'An server error ocurred');
+
+            if ($e instanceof LogExceptionInterface && $e instanceof Exception) {
+                if (!$e->getPrevious()) {
+                    Log::error($e->getMessageToLog());
+                    return HttpResponseHelper::error(message: 'An server error ocurred');
+                }
+                // if ($e->getPrevious() instanceof UserAlreadyLoggedException) {
+                //     return HttpResponseHelper::error(message: 'User already logged, you have to logout to attempt to login', status: Response::HTTP_CONFLICT);
+                // }
+                if ($e->getPrevious() instanceof UserInvalidCredentialsException) {
+                    return HttpResponseHelper::error(message: 'Invalid credentials', status: Response::HTTP_UNAUTHORIZED);
+                }
+            }
         });
-        
+
         $exceptions->render(function (RouteNotFoundException $e, Request $request) {
             if (str_contains($e->getMessage(), 'login')) {
                 Log::error($e->__toString());

@@ -9,6 +9,7 @@ use App\Modules\Auth\Requests\UserLoginRequest;
 use App\Modules\Auth\Requests\UserRegisterRequest;
 use App\Modules\Shared\Base\BaseController;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
+use App\Modules\User\Gates\AuthGates;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
@@ -26,6 +27,7 @@ class AuthController extends BaseController
     {
 
         $dto = $request->toDto();
+        $this->checkIfUserCan($request, AuthGates::REGISTER);
         $result =  $this->userRegisterAction->execute($dto);
         return HttpResponseHelper::success(message: 'User registered successfully', status: Response::HTTP_CREATED);
     }
