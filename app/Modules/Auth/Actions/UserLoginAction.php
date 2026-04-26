@@ -3,6 +3,7 @@
 namespace App\Modules\Auth\Actions;
 
 use App\Models\User;
+use App\Modules\Auth\Dtos\UserLoginDto;
 use App\Modules\Auth\Dtos\UserRegisterDto;
 use App\Modules\Auth\Exceptions\UserAlreadyLoggedException;
 use App\Modules\Auth\Exceptions\UserInvalidCredentialsException;
@@ -14,7 +15,7 @@ use Illuminate\Support\Facades\Hash;
 final class UserLoginAction
 {
     public function __construct(protected UserRepository $userRepository) {}
-    public function execute(UserRegisterDto $dto): array
+    public function execute(UserLoginDto $dto): array
     {
         try {
             $isAuthenticated = Auth::check();

@@ -22,7 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
             Log::error($e->getMessageToLog());
             return HttpResponseHelper::error(message: 'An server error ocurred');
         });
-
+        
         $exceptions->render(function (RouteNotFoundException $e, Request $request) {
             if (str_contains($e->getMessage(), 'login')) {
                 Log::error($e->__toString());
