@@ -17,7 +17,7 @@ final class UserLoginAction
     public function execute(UserLoginDto $dto): array
     {
         try {
-            $user = User::where('email', $dto->email)->first();
+            $user = $this->userRepository->getByEmail($dto->email);
 
             if (!$user || !Hash::check($dto->password, $user->password)) {
                 throw new UserInvalidCredentialsException();

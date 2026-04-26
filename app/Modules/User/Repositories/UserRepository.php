@@ -27,7 +27,13 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
     {
         parent::__construct($model);
     }
-
+    public function getByEmail($email): ?User
+    {
+        return $this->catchException(function () use ($email) {
+            $user = User::where('email', $email)->first();
+            return $user;
+        });
+    }
     public function get(BaseDto|UserGetDto $dto): ?User
     {
         return $this->catchException(function () use ($dto) {
