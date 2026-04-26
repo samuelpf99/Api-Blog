@@ -49,14 +49,14 @@ class CommentResourceController extends BaseController
     public function update(CommentUpdateRequest $request)
     {
         $dto = $request->toDto();
-        $this->checkIfUserCan($request, CommentGates::UPDATE, $dto->id);
+        $this->checkIfUserCan($request, CommentGates::UPDATE, $dto->authorId);
 
         return HttpResponseHelper::success(message: 'Comment updated successfully', data: $this->commentRepository->update($dto));
     }
     public function delete(CommentDeleteRequest $request)
     {
         $dto = $request->toDto();
-        $this->checkIfUserCan($request, CommentGates::DELETE, $dto->id);
+        $this->checkIfUserCan($request, CommentGates::DELETE, $dto->authorId);
 
         $this->commentRepository->delete($dto);
         return HttpResponseHelper::success(message: 'Comment deleted successfully');

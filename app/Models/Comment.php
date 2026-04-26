@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
-#[UsePolicy(CommentPolicy::class)]
 class Comment extends Model
 {
     use Filterable;

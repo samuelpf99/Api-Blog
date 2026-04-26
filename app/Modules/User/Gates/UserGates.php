@@ -29,7 +29,7 @@ final class UserGates implements LoaderInterface
         });
 
         Gate::define(self::CREATE, function (User $authUser) {
-            return $authUser->hasRole(UserRole::Admin);
+            return $authUser->hasPermissionTo(UserPermission::USER_CREATE);
         });
 
         Gate::define(self::UPDATE, function (User $authUser, int $id) {

@@ -19,12 +19,11 @@ final class CategoryGates implements LoaderInterface
     static function load()
     {
         Gate::define(self::GET_ALL, function (User $authUser) {
-            return $authUser->hasRole(UserRole::Admin);
+            return $authUser->hasPermissionTo(UserPermission::CATEGORY_READ);
         });
 
         Gate::define(self::GET, function (User $authUser) {
-            return $authUser->hasRole(UserRole::Admin) ||
-                $authUser->hasPermissionTo(UserPermission::CATEGORY_READ);
+            return $authUser->hasPermissionTo(UserPermission::CATEGORY_READ);
         });
 
         Gate::define(self::CREATE, function (User $authUser) {

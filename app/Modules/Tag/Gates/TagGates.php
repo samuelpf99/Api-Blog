@@ -20,12 +20,11 @@ final class TagGates implements LoaderInterface
     static function load()
     {
         Gate::define(self::GET_ALL, function (User $authUser) {
-            return $authUser->hasRole(UserRole::Admin);
+            return $authUser->hasPermissionTo(UserPermission::TAG_READ);
         });
 
         Gate::define(self::GET, function (User $authUser) {
-            return $authUser->hasRole(UserRole::Admin) ||
-                $authUser->hasPermissionTo(UserPermission::TAG_READ);
+            return $authUser->hasPermissionTo(UserPermission::TAG_READ);
         });
 
         Gate::define(self::CREATE, function (User $authUser) {

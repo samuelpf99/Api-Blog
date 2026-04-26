@@ -24,7 +24,6 @@ final class CommentGates implements LoaderInterface
 
         Gate::define(self::GET, function (User $authUser, int $id) {
             return
-                $authUser->hasRole(UserRole::Admin) ||
                 $authUser->hasPermissionTo(UserPermission::COMMENT_READ_ANY) ||
                 $authUser->id == $id && $authUser->hasPermissionTo(UserPermission::COMMENT_READ_OWN);
         });

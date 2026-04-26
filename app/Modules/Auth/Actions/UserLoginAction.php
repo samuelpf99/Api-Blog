@@ -2,13 +2,10 @@
 
 namespace App\Modules\Auth\Actions;
 
-use App\Models\User;
 use App\Modules\Auth\Dtos\UserLoginDto;
-use App\Modules\Auth\Exceptions\UserAlreadyLoggedException;
 use App\Modules\Auth\Exceptions\UserInvalidCredentialsException;
 use App\Modules\Auth\Exceptions\UserLoginActionException;
 use App\Modules\User\Repositories\UserRepository;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 final class UserLoginAction

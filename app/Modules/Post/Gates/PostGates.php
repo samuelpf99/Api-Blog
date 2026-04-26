@@ -25,9 +25,6 @@ final class PostGates implements LoaderInterface
 
         Gate::define(self::GET, function (User $authUser, int $id) {
             return true;
-            // $authUser->hasRole(UserRole::Admin) ||
-            // $authUser->hasPermissionTo(UserPermission::POST_READ_ANY) ||
-            // $authUser->id == $id && $authUser->hasPermissionTo(UserPermission::POST_READ_OWN);
         });
 
         Gate::define(self::CREATE, function (User $authUser) {
