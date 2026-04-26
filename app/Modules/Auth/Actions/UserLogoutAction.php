@@ -2,19 +2,16 @@
 
 namespace App\Modules\Auth\Actions;
 
-use App\Modules\Auth\Dtos\UserRegisterDto;
 use App\Modules\Auth\Exceptions\UserLogoutActionException;
-use App\Modules\Auth\Exceptions\UserRegisterActionException;
 use App\Modules\User\Repositories\UserRepository;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 
-final class UserLogoutAction
+final class UserLogoutAction 
 {
     public function __construct(protected UserRepository $userRepository) {}
-    public function __invoke(Request $request): bool
+    public function execute(Request $request): bool
     {
         try {
             if (!Auth::check()) {

@@ -8,10 +8,10 @@ use App\Modules\Auth\Exceptions\UserRegisterActionException;
 use App\Modules\User\Repositories\UserRepository;
 use Illuminate\Support\Facades\DB;
 
-final class UserRegisterAction
+final class UserRegisterAction 
 {
     public function __construct(protected UserRepository $userRepository) {}
-    public function __invoke(UserRegisterDto $dto): User
+    public function execute(UserRegisterDto $dto): User
     {
         try {
             return DB::transaction(function () use ($dto) {

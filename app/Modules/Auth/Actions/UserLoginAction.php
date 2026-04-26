@@ -7,17 +7,14 @@ use App\Modules\Auth\Dtos\UserRegisterDto;
 use App\Modules\Auth\Exceptions\UserAlreadyLoggedException;
 use App\Modules\Auth\Exceptions\UserInvalidCredentialsException;
 use App\Modules\Auth\Exceptions\UserLoginActionException;
-use App\Modules\Auth\Exceptions\UserRegisterActionException;
 use App\Modules\User\Repositories\UserRepository;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 final class UserLoginAction
 {
-
     public function __construct(protected UserRepository $userRepository) {}
-    public function __invoke(UserRegisterDto $dto): array
+    public function execute(UserRegisterDto $dto): array
     {
         try {
             $isAuthenticated = Auth::check();
