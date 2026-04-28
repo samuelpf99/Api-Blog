@@ -11,12 +11,16 @@ use Illuminate\Support\Facades\Gate;
 final class UserGates implements LoaderInterface
 {
     const GET_ALL = 'user-get-all';
+
     const GET = 'user-get';
+
     const CREATE = 'user-create';
+
     const UPDATE = 'user-update';
+
     const DELETE = 'user-delete';
 
-    static function load()
+    public static function load()
     {
         Gate::define(self::GET_ALL, function (User $authUser) {
             return $authUser->hasRole(UserRole::Admin);
@@ -34,7 +38,7 @@ final class UserGates implements LoaderInterface
 
         Gate::define(self::UPDATE, function (User $authUser, int $id) {
             return
-                $authUser->hasPermissionTo(UserPermission::USER_UPDATE_ANY)  ||
+                $authUser->hasPermissionTo(UserPermission::USER_UPDATE_ANY) ||
                 $authUser->id == $id && $authUser->hasPermissionTo(UserPermission::USER_UPDATE_OWN);
         });
 

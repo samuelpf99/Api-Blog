@@ -10,5 +10,5 @@ class UserAlreadyLoggedException extends Exception implements LogExceptionInterf
 {
     use LogExceptionTrait;
 
-    protected $message = "User Already logged";
+    protected $message = 'User Already logged';
 }

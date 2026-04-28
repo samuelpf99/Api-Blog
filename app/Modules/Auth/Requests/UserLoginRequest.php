@@ -24,7 +24,7 @@ class UserLoginRequest extends BaseFormRequest
     public function addToValidationData(): array
     {
         return [
-            'email'    => $this->json('email') ?? null,
+            'email' => $this->json('email') ?? null,
             'password' => $this->json('password') ?? null,
         ];
     }
@@ -32,7 +32,7 @@ class UserLoginRequest extends BaseFormRequest
     public function addToRules(): array
     {
         return [
-            'email'    => 'required|email',
+            'email' => 'required|email',
             'password' => 'required|string|min:8',
         ];
     }

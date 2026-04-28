@@ -27,11 +27,11 @@ class CommentGetAllRequest extends BaseFormRequest
     {
         return [
             'filters' => [
-                'content'                 => $this->query('content', null),
-                'author_id'               => $this->query('author_id', null),
-                'post_id'                 => $this->query('post_id', null),
-                'created_at'              => $this->query('created_at', null),
-                'updated_at'              => $this->query('updated_at', null),
+                'content' => $this->query('content', null),
+                'author_id' => $this->query('author_id', null),
+                'post_id' => $this->query('post_id', null),
+                'created_at' => $this->query('created_at', null),
+                'updated_at' => $this->query('updated_at', null),
             ],
         ];
     }
@@ -39,11 +39,11 @@ class CommentGetAllRequest extends BaseFormRequest
     public function addToRules(): array
     {
         return [
-            'filters.content'                 => 'string|nullable',
-            'filters.author_id'               => 'string|nullable',
-            'filters.post_id'                 => 'string|nullable',
-            'filters.created_at'              => 'date|nullable',
-            'filters.updated_at'              => 'date|nullable',
+            'filters.content' => 'string|nullable',
+            'filters.author_id' => 'string|nullable',
+            'filters.post_id' => 'string|nullable',
+            'filters.created_at' => 'date|nullable',
+            'filters.updated_at' => 'date|nullable',
         ];
     }
 

@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 
 final class Result
 {
-
     public function __construct(
         public bool $ok,
         public int $status,
@@ -22,12 +21,12 @@ final class Result
         $this->errors = $errors;
     }
 
-    public static function ok(string|null $message = null, Model|array|Collection|null $data = null, int $status = 200): self
+    public static function ok(?string $message = null, Model|array|Collection|null $data = null, int $status = 200): self
     {
         return new self(ok: true, message: $message, data: $data, status: $status, errors: []);
     }
 
-    public static function err(string|null $message = null, array $errors = [], int $status = 500): self
+    public static function err(?string $message = null, array $errors = [], int $status = 500): self
     {
         return new self(ok: false, message: $message, errors: $errors, status: $status, data: null);
     }

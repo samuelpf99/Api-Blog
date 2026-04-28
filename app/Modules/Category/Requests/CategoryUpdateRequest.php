@@ -24,16 +24,16 @@ class CategoryUpdateRequest extends BaseFormRequest
     public function addToValidationData(): array
     {
         return [
-            'id'          => $this->route('id') ?? null,
-            'name'        => $this->input('name') ?? null,
+            'id' => $this->route('id') ?? null,
+            'name' => $this->input('name') ?? null,
         ];
     }
 
     public function addToRules(): array
     {
         return [
-            'id'         => 'required|integer|exists:categories,id',
-            'name'       => 'string',
+            'id' => 'required|integer|exists:categories,id',
+            'name' => 'string',
 
         ];
     }

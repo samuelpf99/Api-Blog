@@ -31,7 +31,7 @@ class CategoryCreateRequest extends BaseFormRequest
     public function addToRules(): array
     {
         return [
-            'name'    => 'required|string|unique:categories,name',
+            'name' => 'required|string|unique:categories,name',
         ];
     }
 

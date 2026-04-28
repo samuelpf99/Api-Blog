@@ -11,12 +11,12 @@ use App\Modules\Comment\Requests\CommentGetRequest;
 use App\Modules\Comment\Requests\CommentUpdateRequest;
 use App\Modules\Shared\Base\BaseController;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
+use Illuminate\Http\Response;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 
 #[Middleware('auth:sanctum')]
 class CommentResourceController extends BaseController
 {
-
     public function __construct(protected CommentRepository $commentRepository) {}
 
     public function get(CommentGetRequest $request)
@@ -41,9 +41,7 @@ class CommentResourceController extends BaseController
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, CommentGates::CREATE);
-
-        $this->commentRepository->create($dto);
-        return HttpResponseHelper::success(message: 'Comment created successfully');
+        return HttpResponseHelper::success(message: 'Comment created successfully', data: $this->commentRepository->create($dto), status: Response::HTTP_CREATED);
     }
 
     public function update(CommentUpdateRequest $request)
@@ -53,12 +51,14 @@ class CommentResourceController extends BaseController
 
         return HttpResponseHelper::success(message: 'Comment updated successfully', data: $this->commentRepository->update($dto));
     }
+
     public function delete(CommentDeleteRequest $request)
     {
         $dto = $request->toDto();
-        $this->checkIfUserCan($request, CommentGates::DELETE, $dto->authorId);
+        $this->checkIfUserCan($request, CommentGates::DELETE, $dto->_authorId);
 
         $this->commentRepository->delete($dto);
+
         return HttpResponseHelper::success(message: 'Comment deleted successfully');
     }
 }

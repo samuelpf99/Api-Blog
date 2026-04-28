@@ -9,28 +9,26 @@ class CommentDeleteDto extends BaseDto
 {
     public function __construct(
         public readonly int $id,
-        public readonly int $authorId,
-        public readonly int $postId
-    ) {}
+        public  ?int $_authorId = null,
+        public  ?int $_postId = null
+    ) {
+        $comment = Comment::select(['author_id', 'post_id'])->findOrFail($id)->author_id;
+        $this->_authorId = $comment->author;
+        $this->_postId = $comment->post_id;
+    }
 
     public static function fromArray(array $data): self
     {
-        // Resolvemos el autor y el post asociados al comentario
-        $comment = Comment::select(['author_id', 'post_id'])->findOrFail($data['id']);
 
         return new self(
-            id: $data['id'],
-            authorId: $comment->author_id,
-            postId: $comment->post_id
+            id: $data['id']
         );
     }
 
     public function toArray(): array
     {
         return [
-            'id'       => $this->id,
-            'authorId' => $this->authorId,
-            'postId'   => $this->postId,
+            'id' => $this->id,
         ];
     }
 }

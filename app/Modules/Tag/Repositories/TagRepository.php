@@ -55,11 +55,12 @@ class TagRepository extends BaseRepository implements CatchExceptionInterface, R
 
         return $this->catchException(function () use ($dto) {
             $tag = Tag::create([
-                'name'      => $dto->name,
+                'name' => $dto->name,
             ]);
             if (! $tag) {
                 throw new Exception('Error creating tag');
             }
+
             return $tag;
         });
     }

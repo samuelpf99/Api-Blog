@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-
 use App\Modules\Shared\Constants\Operator;
 use App\Modules\Shared\Traits\Filterable;
 use Database\Factories\UserFactory;
@@ -16,7 +15,7 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use Filterable, HasRoles, HasApiTokens, HasFactory, Notifiable;
+    use Filterable, HasApiTokens, HasFactory, HasRoles, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -43,12 +42,12 @@ class User extends Authenticatable
     public static array $relationNames = ['posts', 'comments'];
 
     public static array $filters = [
-        'name'              => Operator::Equal,
-        'email'             => Operator::Equal,
+        'name' => Operator::Equal,
+        'email' => Operator::Equal,
         'email_verified_at' => Operator::Equal,
-        'state'             => Operator::Equal,
-        'created_at'        => Operator::Equal,
-        'updated_at'        => Operator::Equal,
+        'state' => Operator::Equal,
+        'created_at' => Operator::Equal,
+        'updated_at' => Operator::Equal,
     ];
 
     /**
@@ -60,7 +59,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'password'          => 'hashed',
+            'password' => 'hashed',
         ];
     }
 
@@ -74,5 +73,4 @@ class User extends Authenticatable
 
         return $this->hasMany(Comment::class, 'author_id', 'id');
     }
-    
 }

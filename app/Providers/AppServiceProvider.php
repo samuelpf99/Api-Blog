@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Modules\Auth\Gates\AuthGates;
 use App\Modules\Category\Gates\CategoryGates;
+use App\Modules\Comment\Gates\CommentGates;
 use App\Modules\Post\Gates\PostGates;
 use App\Modules\Tag\Gates\TagGates;
 use App\Modules\User\Gates\UserGates;
@@ -28,5 +30,7 @@ class AppServiceProvider extends ServiceProvider
         PostGates::load();
         CategoryGates::load();
         TagGates::load();
+        CommentGates::load();
+        AuthGates::load();
     }
 }

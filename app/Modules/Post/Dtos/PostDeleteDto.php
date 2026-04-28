@@ -9,17 +9,19 @@ class PostDeleteDto extends BaseDto
 {
     public function __construct(
         public readonly int $id,
-        public readonly int $authorId
-    ) {}
+        public ?int $_authorId = null
+    ) {
+        $this->_authorId = Post::select('author_id')->findOrFail($this->id)->author_id;
+    }
 
     public static function fromArray(array $data): self
     {
-        $post = Post::select('author_id')->findOrFail($data['id']);
-        return new self(id: $data['id'], authorId: $post->author_id);
+
+        return new self(id: $data['id']);
     }
 
     public function toArray(): array
     {
-        return ['id' => $this->id, 'authorId' => $this->authorId];
+        return ['id' => $this->id];
     }
 }

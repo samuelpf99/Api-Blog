@@ -20,13 +20,13 @@ class Post extends Model
     public static $relationNames = ['author', 'category', 'comments'];
 
     public static array $filters = [
-        'title'                 => Operator::Equal,
-        'content'               => Operator::Equal,
-        'state'                 => Operator::Equal,
-        'author_id'             => Operator::Equal,
-        'category_id'             => Operator::Equal,
-        'created_at'            => Operator::Equal,
-        'updated_at'            => Operator::Equal,
+        'title' => Operator::Equal,
+        'content' => Operator::Equal,
+        'state' => Operator::Equal,
+        'author_id' => Operator::Equal,
+        'category_id' => Operator::Equal,
+        'created_at' => Operator::Equal,
+        'updated_at' => Operator::Equal,
 
     ];
 

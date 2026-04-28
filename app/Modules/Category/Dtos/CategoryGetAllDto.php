@@ -32,13 +32,13 @@ class CategoryGetAllDto extends BaseDto
     public function toArray(): array
     {
         return [
-            'with'      => $this->with,
-            'counts'    => $this->counts,
-            'limit'     => $this->limit,
-            'offset'    => $this->offset,
-            'orderby'   => $this->orderby,
+            'with' => $this->with,
+            'counts' => $this->counts,
+            'limit' => $this->limit,
+            'offset' => $this->offset,
+            'orderby' => $this->orderby,
             'direction' => $this->direction,
-            'filters'   => $this->filters,
+            'filters' => $this->filters,
         ];
     }
 }

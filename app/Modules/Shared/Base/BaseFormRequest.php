@@ -24,9 +24,9 @@ abstract class BaseFormRequest extends FormRequest
     {
         if ($this->withPaginationOptions) {
             return [
-                'limit'     => $this->query('limit', 20),
-                'offset'    => $this->query('offset', 0),
-                'orderby'   => $this->query('orderby', 'id'),
+                'limit' => $this->query('limit', 20),
+                'offset' => $this->query('offset', 0),
+                'orderby' => $this->query('orderby', 'id'),
                 'direction' => $this->query('direction', 'asc'),
             ];
         }
@@ -38,9 +38,9 @@ abstract class BaseFormRequest extends FormRequest
     {
         if ($this->withPaginationOptions) {
             return [
-                'limit'     => 'integer',
-                'offset'    => 'integer',
-                'orderby'   => 'string',
+                'limit' => 'integer',
+                'offset' => 'integer',
+                'orderby' => 'string',
                 'direction' => 'string',
             ];
         }
@@ -61,9 +61,9 @@ abstract class BaseFormRequest extends FormRequest
     {
         return [
             ...$this->addToRules(),
-            'with'     => 'array',
-            'counts'   => 'array',
-            'with.*'   => 'alpha',
+            'with' => 'array',
+            'counts' => 'array',
+            'with.*' => 'alpha',
             'counts.*' => 'alpha',
             ...$this->getPaginationOptionsRules(),
         ];
@@ -73,7 +73,7 @@ abstract class BaseFormRequest extends FormRequest
     {
         return array_merge($this->all(), [
             ...$this->addToValidationData(),
-            'with'   => $this->query('with', []),
+            'with' => $this->query('with', []),
             'counts' => $this->query('counts', []),
             ...$this->getPaginationOptions(),
 

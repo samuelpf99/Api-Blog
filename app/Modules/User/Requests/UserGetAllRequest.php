@@ -27,12 +27,12 @@ class UserGetAllRequest extends BaseFormRequest
     {
         return [
             'filters' => [
-                'name'              => $this->query('name', null),
-                'email'             => $this->query('email', null),
+                'name' => $this->query('name', null),
+                'email' => $this->query('email', null),
                 'email_verified_at' => $this->query('email_verified_at', null),
-                'state'             => $this->query('state', null),
-                'created_at'        => $this->query('created_at', null),
-                'updated_at'        => $this->query('updated_at', null),
+                'state' => $this->query('state', null),
+                'created_at' => $this->query('created_at', null),
+                'updated_at' => $this->query('updated_at', null),
             ],
         ];
     }
@@ -40,12 +40,12 @@ class UserGetAllRequest extends BaseFormRequest
     public function addToRules(): array
     {
         return [
-            'filters.name'              => 'string|nullable',
-            'filters.email'             => 'email|nullable',
+            'filters.name' => 'string|nullable',
+            'filters.email' => 'email|nullable',
             'filters.email_verified_at' => 'date|nullable',
-            'filters.state'             => 'string|nullable',
-            'filters.created_at'        => 'date|nullable',
-            'filters.updated_at'        => 'date|nullable',
+            'filters.state' => 'string|nullable',
+            'filters.created_at' => 'date|nullable',
+            'filters.updated_at' => 'date|nullable',
         ];
     }
 

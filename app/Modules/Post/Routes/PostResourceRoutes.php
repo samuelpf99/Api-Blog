@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 class PostResourceRoutes implements LoaderInterface
 {
-    public  static function load()
+    public static function load()
     {
         Route::get('/posts/{id}', [PostResourceController::class, 'get']);
         Route::get('/posts', [PostResourceController::class, 'getAll']);

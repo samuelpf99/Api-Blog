@@ -4,7 +4,6 @@ namespace App\Modules\Comment\Routes;
 
 use App\Modules\Comment\Controllers\CommentResourceController;
 use App\Modules\Shared\Contracts\LoaderInterface;
-use App\Modules\Shared\Contracts\RoutesInterface;
 use Illuminate\Support\Facades\Route;
 
 class CommentResourceRoutes implements LoaderInterface

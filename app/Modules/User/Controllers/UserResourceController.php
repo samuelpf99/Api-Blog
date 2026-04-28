@@ -11,18 +11,19 @@ use App\Modules\User\Requests\UserDeleteRequest;
 use App\Modules\User\Requests\UserGetAllRequest;
 use App\Modules\User\Requests\UserGetRequest;
 use App\Modules\User\Requests\UserUpdateRequest;
+use Illuminate\Http\Response;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 
 #[Middleware('auth:sanctum')]
 class UserResourceController extends BaseController
 {
-
     public function __construct(protected UserRepository $userRepository) {}
 
     public function get(UserGetRequest $request)
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, UserGates::GET, $dto->id);
+
         return HttpResponseHelper::success(message: 'User found successfully', data: $this->userRepository->get($dto));
     }
 
@@ -31,6 +32,7 @@ class UserResourceController extends BaseController
 
         $dto = $request->toDto();
         $this->checkIfUserCan($request, UserGates::GET_ALL);
+
         return HttpResponseHelper::success(message: 'Users retrieved successfully', data: $this->userRepository->getAll($dto));
     }
 
@@ -38,13 +40,14 @@ class UserResourceController extends BaseController
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, UserGates::CREATE);
-        $this->userRepository->create($dto);
-        return HttpResponseHelper::success(message: 'User created successfully');
+        return HttpResponseHelper::success(message: 'User created successfully', data: $this->userRepository->create($dto), status: Response::HTTP_CREATED);
     }
+
     public function update(UserUpdateRequest $request)
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, UserGates::UPDATE, $dto->id);
+
         return HttpResponseHelper::success(message: 'User updated successfully', data: $this->userRepository->update($dto));
     }
 
@@ -53,6 +56,7 @@ class UserResourceController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, UserGates::DELETE, $dto->id);
         $this->userRepository->delete($dto);
+
         return HttpResponseHelper::success(message: 'User deleted successfully');
     }
 }

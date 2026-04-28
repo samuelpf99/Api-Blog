@@ -11,16 +11,18 @@ use Illuminate\Support\Facades\Hash;
 final class UserLoginAction
 {
     public function __construct(protected UserRepository $userRepository) {}
+
     public function execute(UserLoginDto $dto): array
     {
         try {
             $user = $this->userRepository->getByEmail($dto->email);
 
-            if (!$user || !Hash::check($dto->password, $user->password)) {
-                throw new UserInvalidCredentialsException();
+            if (! $user || ! Hash::check($dto->password, $user->password)) {
+                throw new UserInvalidCredentialsException;
             }
             $revokePreviousTokens = $user->tokens()->delete();
             $token = $user->createToken('token')->plainTextToken;
+
             return ['token' => $token];
         } catch (\Throwable $e) {
             throw new UserLoginActionException('An error ocurred while login user', previous: $e);

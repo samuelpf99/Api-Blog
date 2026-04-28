@@ -27,9 +27,9 @@ class CategoryGetAllRequest extends BaseFormRequest
     {
         return [
             'filters' => [
-                'name'                  => $this->query('name', null),
-                'created_at'            => $this->query('created_at', null),
-                'updated_at'            => $this->query('updated_at', null),
+                'name' => $this->query('name', null),
+                'created_at' => $this->query('created_at', null),
+                'updated_at' => $this->query('updated_at', null),
             ],
         ];
     }
@@ -37,9 +37,9 @@ class CategoryGetAllRequest extends BaseFormRequest
     public function addToRules(): array
     {
         return [
-            'filters.name'          => 'nullable|string',
-            'filters.created_at'    => 'date|nullable',
-            'filters.updated_at'    => 'date|nullable',
+            'filters.name' => 'nullable|string',
+            'filters.created_at' => 'date|nullable',
+            'filters.updated_at' => 'date|nullable',
         ];
     }
 

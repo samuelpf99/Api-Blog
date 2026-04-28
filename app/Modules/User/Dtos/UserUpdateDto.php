@@ -28,10 +28,10 @@ class UserUpdateDto extends BaseDto
     public function toArray(): array
     {
         $data = [
-            'name'     => $this->name,
-            'email'    => $this->email,
+            'name' => $this->name,
+            'email' => $this->email,
             'password' => $this->password ? bcrypt($this->password) : null,
-            'state'    => $this->state,
+            'state' => $this->state,
         ];
 
         return array_filter($data, fn ($v) => ! is_null($v));

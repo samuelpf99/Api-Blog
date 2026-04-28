@@ -27,12 +27,12 @@ class PostGetAllRequest extends BaseFormRequest
     {
         return [
             'filters' => [
-                'title'                 => $this->query('title', null),
-                'content'               => $this->query('content', null),
-                'state'                 => $this->query('state', null),
-                'author_id'             => $this->query('author_id', null),
-                'created_at'            => $this->query('created_at', null),
-                'updated_at'            => $this->query('updated_at', null),
+                'title' => $this->query('title', null),
+                'content' => $this->query('content', null),
+                'state' => $this->query('state', null),
+                'author_id' => $this->query('author_id', null),
+                'created_at' => $this->query('created_at', null),
+                'updated_at' => $this->query('updated_at', null),
             ],
         ];
     }
@@ -40,12 +40,12 @@ class PostGetAllRequest extends BaseFormRequest
     public function addToRules(): array
     {
         return [
-            'filters.title'                 => 'string|nullable',
-            'filters.content'               => 'string|nullable',
-            'filters.state'                 => 'string|nullable',
-            'filters.author_id'             => 'string|nullable',
-            'filters.created_at'            => 'date|nullable',
-            'filters.updated_at'            => 'date|nullable',
+            'filters.title' => 'string|nullable',
+            'filters.content' => 'string|nullable',
+            'filters.state' => 'string|nullable',
+            'filters.author_id' => 'string|nullable',
+            'filters.created_at' => 'date|nullable',
+            'filters.updated_at' => 'date|nullable',
         ];
     }
 

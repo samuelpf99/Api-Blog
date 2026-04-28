@@ -25,20 +25,20 @@ class UserCreateRequest extends BaseFormRequest
     public function addToValidationData(): array
     {
         return [
-            'name'     => $this->json('name') ?? null,
-            'email'    => $this->json('email') ?? null,
+            'name' => $this->json('name') ?? null,
+            'email' => $this->json('email') ?? null,
             'password' => $this->json('password') ?? null,
-            'state'    => $this->json('state') ?? null,
+            'state' => $this->json('state') ?? null,
         ];
     }
 
     public function addToRules(): array
     {
         return [
-            'name'     => 'required|string|max:255',
-            'email'    => 'required|email|unique:users,email',
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
             'password' => 'required|string|min:8',
-            'state'    => 'required|in:' . implode(',', UserState::arrayNames()),
+            'state' => 'required|in:'.implode(',', UserState::arrayNames()),
         ];
     }
 

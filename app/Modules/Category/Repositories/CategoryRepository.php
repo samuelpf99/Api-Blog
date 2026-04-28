@@ -35,6 +35,7 @@ class CategoryRepository extends BaseRepository implements CatchExceptionInterfa
             if (! $category) {
                 throw new CategoryRepositoryException('Category not found');
             }
+
             return $category;
         });
     }
@@ -44,6 +45,7 @@ class CategoryRepository extends BaseRepository implements CatchExceptionInterfa
         return $this->catchException(function () use ($dto) {
             $query = Category::query();
             $this->model->filter($query, $dto->filters);
+
             return $query->with($dto->with)->withCount($dto->counts)->orderBy($dto->orderby, $dto->direction)->offset($dto->offset)->limit($dto->limit)->get();
         });
     }
@@ -53,12 +55,13 @@ class CategoryRepository extends BaseRepository implements CatchExceptionInterfa
 
         return $this->catchException(function () use ($dto) {
             $category = Category::create([
-                'name'      => $dto->name,
+                'name' => $dto->name,
             ]);
-            if (!$category) {
+            if (! $category) {
                 throw new Exception('Error creating category');
             }
-            return  $category;
+
+            return $category;
         });
     }
 

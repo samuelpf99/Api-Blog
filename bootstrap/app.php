@@ -28,9 +28,6 @@ return Application::configure(basePath: dirname(__DIR__))
                     Log::error($e->getMessageToLog());
                     return HttpResponseHelper::error(message: 'An server error ocurred');
                 }
-                // if ($e->getPrevious() instanceof UserAlreadyLoggedException) {
-                //     return HttpResponseHelper::error(message: 'User already logged, you have to logout to attempt to login', status: Response::HTTP_CONFLICT);
-                // }
                 if ($e->getPrevious() instanceof UserInvalidCredentialsException) {
                     return HttpResponseHelper::error(message: 'Invalid credentials', status: Response::HTTP_UNAUTHORIZED);
                 }

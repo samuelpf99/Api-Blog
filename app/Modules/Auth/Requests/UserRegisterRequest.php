@@ -26,8 +26,8 @@ class UserRegisterRequest extends BaseFormRequest
     public function addToValidationData(): array
     {
         return [
-            'name'     => $this->json('name') ?? null,
-            'email'    => $this->json('email') ?? null,
+            'name' => $this->json('name') ?? null,
+            'email' => $this->json('email') ?? null,
             'password' => $this->json('password') ?? null,
             'role' => $this->json('role') ?? null,
         ];
@@ -36,10 +36,10 @@ class UserRegisterRequest extends BaseFormRequest
     public function addToRules(): array
     {
         return [
-            'name'     => 'required|string|max:255',
-            'email'    => 'required|email|unique:users,email',
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
             'password' => 'required|string|min:8',
-            'role' => 'required|string|in:' . implode(',', UserRole::arrayNames())
+            'role' => 'required|string|in:'.implode(',', UserRole::arrayNames()),
         ];
     }
 

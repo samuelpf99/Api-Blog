@@ -25,22 +25,22 @@ class CommentUpdateRequest extends BaseFormRequest
     public function addToValidationData(): array
     {
         return [
-            'id'          => $this->route('id') ?? null,
-            'title'       => $this->input('title') ?? null,
-            'content'     => $this->input('content') ?? null,
-            'state'       => $this->input('state') ?? null,
-            'author_id'   => $this->input('author_id') ?? null,
+            'id' => $this->route('id') ?? null,
+            'title' => $this->input('title') ?? null,
+            'content' => $this->input('content') ?? null,
+            'state' => $this->input('state') ?? null,
+            'author_id' => $this->input('author_id') ?? null,
         ];
     }
 
     public function addToRules(): array
     {
         return [
-            'id'          => 'required|integer|exists:comments,id',
-            'title'       => 'nullable|string',
-            'content'     => 'nullable|string',
-            'state'       => 'nullable|string|max:10',
-            'author_id'   => 'nullable|integer|exists:users,id',
+            'id' => 'required|integer|exists:comments,id',
+            'title' => 'nullable|string',
+            'content' => 'nullable|string',
+            'state' => 'nullable|string|max:10',
+            'author_id' => 'nullable|integer|exists:users,id',
         ];
     }
 

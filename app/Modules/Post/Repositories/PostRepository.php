@@ -55,14 +55,15 @@ class PostRepository extends BaseRepository implements CatchExceptionInterface, 
 
         return $this->catchException(function () use ($dto) {
             $post = Post::create([
-                'title'        => $dto->title,
-                'content'      => $dto->content,
-                'state'        => $dto->state,
-                'author_id'    => $dto->authorId,
+                'title' => $dto->title,
+                'content' => $dto->content,
+                'state' => $dto->state,
+                'author_id' => $dto->authorId,
             ]);
-            if (!$post) {
+            if (! $post) {
                 throw new Exception('Error creating post');
             }
+
             return $post;
         });
     }

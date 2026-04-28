@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Route;
 
 class PostRoutes implements LoaderInterface
 {
-    public  static function load()
+    public static function load()
     {
         Route::post('/post_reactions', PostCreateReactionController::class);
         Route::put('/post_reactions/{id}', PostUpdateReactionController::class);

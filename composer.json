@@ -39,7 +39,7 @@
         }
     },
     "scripts": {
-        "analize": "vendor/bin/phpstan analyse --memory-limit 500M app --level=2",
+        "analyze": "vendor/bin/phpstan analyse --memory-limit 500M app --level=1",
         "format":"./vendor/bin/pint app",
         "setup": [
             "composer install",

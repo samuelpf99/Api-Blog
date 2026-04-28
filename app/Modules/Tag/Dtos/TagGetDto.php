@@ -20,6 +20,6 @@ class TagGetDto extends BaseDto
     public function toArray(): array
     {
         return ['id' => $this->id,
-            'with'   => $this->with, 'counts' => $this->counts];
+            'with' => $this->with, 'counts' => $this->counts];
     }
 }

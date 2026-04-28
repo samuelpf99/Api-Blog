@@ -16,7 +16,6 @@ use App\Modules\User\Exceptions\UserRepositoryException;
 use Closure;
 use Exception;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Database\QueryException;
 use Throwable;
@@ -27,18 +26,21 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
     {
         parent::__construct($model);
     }
+
     public function getByEmail(string $email): ?User
     {
         return $this->catchException(function () use ($email) {
             $user = User::where('email', $email)->first();
+
             return $user;
         });
     }
+
     public function get(BaseDto|UserGetDto $dto): ?User
     {
         return $this->catchException(function () use ($dto) {
             $user = User::with($dto->with)->withCount($dto->counts)->find($dto->id);
-            if (!$user) {
+            if (! $user) {
                 throw new ModelNotFoundException('User not found');
             }
 
@@ -61,15 +63,16 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
 
         return $this->catchException(function () use ($dto) {
             $user = User::create([
-                'name'     => $dto->name,
-                'email'    => $dto->email,
+                'name' => $dto->name,
+                'email' => $dto->email,
                 'password' => bcrypt($dto->password),
-                'state'    => $dto->state,
+                'state' => $dto->state,
             ]);
 
             if (! $user) {
-                throw new \Exception('Error creating user');
+                throw new Exception('Error creating user');
             }
+
             return $user;
         });
     }

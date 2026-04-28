@@ -26,11 +26,11 @@ class UserUpdateRequest extends BaseFormRequest
     public function addToValidationData(): array
     {
         return [
-            'id'       => $this->route('id') ?? null,
-            'name'     => $this->input('name') ?? null,
-            'email'    => $this->input('email') ?? null,
+            'id' => $this->route('id') ?? null,
+            'name' => $this->input('name') ?? null,
+            'email' => $this->input('email') ?? null,
             'password' => $this->input('password') ?? null,
-            'state'    => $this->input('state') ?? null,
+            'state' => $this->input('state') ?? null,
         ];
     }
 
@@ -38,11 +38,11 @@ class UserUpdateRequest extends BaseFormRequest
     {
 
         return [
-            'id'       => 'required|integer|exists:users,id',
-            'name'     => 'nullable|string|max:255',
-            'email'    => 'nullable|email|unique:users,email,' . $this->route('id'),
+            'id' => 'required|integer|exists:users,id',
+            'name' => 'nullable|string|max:255',
+            'email' => 'nullable|email|unique:users,email,'.$this->route('id'),
             'password' => 'nullable|string|min:8',
-            'state'    => 'nullable|in:' . implode(',', UserState::arrayNames()),
+            'state' => 'nullable|in:'.implode(',', UserState::arrayNames()),
         ];
     }
 

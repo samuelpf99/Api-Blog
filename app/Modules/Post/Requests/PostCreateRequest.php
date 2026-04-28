@@ -24,20 +24,20 @@ class PostCreateRequest extends BaseFormRequest
     public function addToValidationData(): array
     {
         return [
-            'title'        => $this->json('title') ?? null,
-            'content'      => $this->json('content') ?? null,
-            'state'        => $this->json('state') ?? null,
-            'author_id'    => $this->json('author_id') ?? null,
+            'title' => $this->json('title') ?? null,
+            'content' => $this->json('content') ?? null,
+            'state' => $this->json('state') ?? null,
+            'author_id' => $this->json('author_id') ?? null,
         ];
     }
 
     public function addToRules(): array
     {
         return [
-            'title'      => 'required|string',
-            'content'    => 'required|string',
-            'state'      => 'required|string|max:10',
-            'author_id'  => 'required|integer|exists:users,id',
+            'title' => 'required|string',
+            'content' => 'required|string',
+            'state' => 'required|string|max:10',
+            'author_id' => 'required|integer|exists:users,id',
         ];
     }
 

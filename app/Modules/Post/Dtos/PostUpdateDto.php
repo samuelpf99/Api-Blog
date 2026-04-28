@@ -28,12 +28,12 @@ class PostUpdateDto extends BaseDto
     public function toArray(): array
     {
         $data = [
-            'title'       => $this->title,
-            'content'     => $this->content,
-            'state'       => $this->state,
-            'author_id'    => $this->authorId,
+            'title' => $this->title,
+            'content' => $this->content,
+            'state' => $this->state,
+            'author_id' => $this->authorId,
         ];
 
-        return array_filter($data, fn($v) => ! is_null($v));
+        return array_filter($data, fn ($v) => ! is_null($v));
     }
 }

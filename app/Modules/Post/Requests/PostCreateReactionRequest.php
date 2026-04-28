@@ -2,7 +2,6 @@
 
 namespace App\Modules\Post\Requests;
 
-use App\Modules\Post\Dto\PostCreateDto;
 use App\Modules\Post\Dtos\PostCreateReactionDto;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -25,18 +24,18 @@ class PostCreateReactionRequest extends BaseFormRequest
     public function addToValidationData(): array
     {
         return [
-            'post_id'        => $this->json('post_id') ?? null,
-            'user_id'      => $this->json('user_id') ?? null,
-            'reaction_type'   => $this->json('reaction_type') ?? null,
+            'post_id' => $this->json('post_id') ?? null,
+            'user_id' => $this->json('user_id') ?? null,
+            'reaction_type' => $this->json('reaction_type') ?? null,
         ];
     }
 
     public function addToRules(): array
     {
         return [
-            'post_id'      => 'required|integer|exists:posts,id',
-            'user_id'    => 'required|integer|exists:users,id',
-            'reaction_type'  => 'required|string',
+            'post_id' => 'required|integer|exists:posts,id',
+            'user_id' => 'required|integer|exists:users,id',
+            'reaction_type' => 'required|string',
         ];
     }
 

@@ -26,9 +26,9 @@ class CommentUpdateDto extends BaseDto
     public function toArray(): array
     {
         $data = [
-            'content'       => $this->content,
-            'authorId'      => $this->authorId,
-            'post_id'       => $this->postId,
+            'content' => $this->content,
+            'authorId' => $this->authorId,
+            'post_id' => $this->postId,
         ];
 
         return array_filter($data, fn ($v) => ! is_null($v));
