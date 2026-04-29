@@ -39,13 +39,13 @@ final class UserGates implements LoaderInterface
         Gate::define(self::UPDATE, function (User $authUser, int $id) {
             return
                 $authUser->hasPermissionTo(UserPermission::USER_UPDATE_ANY) ||
-                $authUser->id == $id && $authUser->hasPermissionTo(UserPermission::USER_UPDATE_OWN);
+                $authUser->id == $id;
         });
 
         Gate::define(self::DELETE, function (User $authUser, int $id) {
             return
                 $authUser->hasPermissionTo(UserPermission::USER_DELETE_ANY) ||
-                $authUser->id == $id && $authUser->hasPermissionTo(UserPermission::USER_DELETE_OWN);
+                $authUser->id == $id;
         });
     }
 }

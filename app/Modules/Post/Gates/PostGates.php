@@ -37,13 +37,13 @@ final class PostGates implements LoaderInterface
         Gate::define(self::UPDATE, function (User $authUser, int $id) {
             return
                 $authUser->hasPermissionTo(UserPermission::POST_UPDATE_ANY) ||
-                $authUser->id == $id && $authUser->hasPermissionTo(UserPermission::POST_UPDATE_OWN);
+                $authUser->id == $id ;
         });
 
         Gate::define(self::DELETE, function (User $authUser, int $id) {
             return
                 $authUser->hasPermissionTo(UserPermission::POST_DELETE_ANY) ||
-                $authUser->id == Post::find($id)->author->id && $authUser->hasPermissionTo(UserPermission::POST_DELETE_OWN);
+                $authUser->id == $id ;
         });
     }
 }

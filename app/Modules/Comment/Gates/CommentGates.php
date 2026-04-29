@@ -28,7 +28,7 @@ final class CommentGates implements LoaderInterface
         Gate::define(self::GET, function (User $authUser, int $id) {
             return
                 $authUser->hasPermissionTo(UserPermission::COMMENT_READ_ANY) ||
-                $authUser->id == $id && $authUser->hasPermissionTo(UserPermission::COMMENT_READ_OWN);
+                $authUser->id == $id;
         });
 
         Gate::define(self::CREATE, function (User $authUser) {
@@ -38,13 +38,13 @@ final class CommentGates implements LoaderInterface
         Gate::define(self::UPDATE, function (User $authUser, int $id) {
             return
                 $authUser->hasPermissionTo(UserPermission::COMMENT_UPDATE_ANY) ||
-                $authUser->id == $id && $authUser->hasPermissionTo(UserPermission::COMMENT_UPDATE_OWN);
+                $authUser->id == $id;
         });
 
         Gate::define(self::DELETE, function (User $authUser, int $id) {
             return
                 $authUser->hasPermissionTo(UserPermission::COMMENT_DELETE_ANY) ||
-                $authUser->id == $id && $authUser->hasPermissionTo(UserPermission::COMMENT_DELETE_OWN);
+                $authUser->id == $id;
         });
     }
 }
