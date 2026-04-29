@@ -2,24 +2,25 @@
 
 namespace App\Modules\Comment\Dtos;
 
+use App\Models\Comment;
 use App\Modules\Shared\Base\BaseDto;
 
 class CommentUpdateDto extends BaseDto
 {
     public function __construct(
         public readonly int $id,
-        public readonly ?string $content,
-        public readonly ?int $authorId,
-        public readonly ?int $postId
-    ) {}
+        public readonly string $content,
+        public ?int $_authorId = null
+    ) {
+        $this->_authorId = Comment::select('author_id')
+            ->findOrFail($this->id)->author_id;
+    }
 
     public static function fromArray(array $data): self
     {
         return new self(
             id: $data['id'],
             content: $data['content'] ?? null,
-            authorId: $data['author_id'] ?? null,
-            postId: $data['post_id'] ?? null,
         );
     }
 
@@ -27,10 +28,8 @@ class CommentUpdateDto extends BaseDto
     {
         $data = [
             'content' => $this->content,
-            'authorId' => $this->authorId,
-            'post_id' => $this->postId,
         ];
 
-        return array_filter($data, fn ($v) => ! is_null($v));
+        return array_filter($data, fn($v) => ! is_null($v));
     }
 }

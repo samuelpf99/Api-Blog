@@ -18,7 +18,7 @@ abstract class BaseFormRequest extends FormRequest
         return true;
     }
 
-    public $withPaginationOptions = false;
+    public bool $withPaginationOptions = false;
 
     public function getPaginationOptions()
     {

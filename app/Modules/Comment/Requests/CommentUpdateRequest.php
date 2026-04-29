@@ -5,7 +5,6 @@ namespace App\Modules\Comment\Requests;
 use App\Modules\Comment\Dtos\CommentUpdateDto;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Validation\Validator;
 
 class CommentUpdateRequest extends BaseFormRequest
 {
@@ -26,10 +25,7 @@ class CommentUpdateRequest extends BaseFormRequest
     {
         return [
             'id' => $this->route('id') ?? null,
-            'title' => $this->input('title') ?? null,
             'content' => $this->input('content') ?? null,
-            'state' => $this->input('state') ?? null,
-            'author_id' => $this->input('author_id') ?? null,
         ];
     }
 
@@ -37,25 +33,11 @@ class CommentUpdateRequest extends BaseFormRequest
     {
         return [
             'id' => 'required|integer|exists:comments,id',
-            'title' => 'nullable|string',
-            'content' => 'nullable|string',
-            'state' => 'nullable|string|max:10',
-            'author_id' => 'nullable|integer|exists:users,id',
+            'content' => 'required|string|min:2',
         ];
     }
 
-    protected function withValidator(Validator $validator)
-    {
-        $validator->after(function ($validator) {
-            if (
-                ! $this->filled('content') &&
-                ! $this->filled('author_id') &&
-                ! $this->filled('post_id')
-            ) {
-                $validator->errors()->add('fields', 'You have to send at least: content, author_id, o post_id.');
-            }
-        });
-    }
+
 
     public function toDto(): CommentUpdateDto
     {
@@ -63,8 +45,6 @@ class CommentUpdateRequest extends BaseFormRequest
         return new CommentUpdateDto(
             id: $this->validated('id'),
             content: $this->validated('content'),
-            authorId: $this->validated('author_id'),
-            postId: $this->validated('post_id'),
         );
     }
 }
