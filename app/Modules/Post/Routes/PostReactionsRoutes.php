@@ -2,13 +2,11 @@
 
 namespace App\Modules\Post\Routes;
 
-use App\Modules\Post\Controllers\PostCreateReactionController;
 use App\Modules\Post\Controllers\PostReactionController;
-use App\Modules\Post\Controllers\PostUpdateReactionController;
 use App\Modules\Shared\Contracts\LoaderInterface;
 use Illuminate\Support\Facades\Route;
 
-class PostRoutes implements LoaderInterface
+class PostReactionsRoutes implements LoaderInterface
 {
     public static function load()
     {

@@ -1,4 +1,4 @@
 # tareas #
 
 
-- Terminar postreaction controllers
+- Anadir repositorio a postReactions

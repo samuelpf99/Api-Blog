@@ -21,7 +21,7 @@ class TagGetAllRequest extends BaseFormRequest
      *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
-    public $withPaginationOptions = true;
+    public bool $withPaginationOptions = true;
 
     public function addToValidationData(): array
     {

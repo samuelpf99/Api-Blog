@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Auth\Actions;
+namespace App\Modules\Post\Actions;
 
 use App\Models\PostReaction;
 use App\Modules\Post\Dtos\PostUpdateReactionDto;
