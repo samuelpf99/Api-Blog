@@ -6,6 +6,7 @@ use App\Modules\Auth\Gates\AuthGates;
 use App\Modules\Category\Gates\CategoryGates;
 use App\Modules\Comment\Gates\CommentGates;
 use App\Modules\Post\Gates\PostGates;
+use App\Modules\PostReaction\Gates\PostReactionGates;
 use App\Modules\Tag\Gates\TagGates;
 use App\Modules\User\Gates\UserGates;
 use Illuminate\Support\ServiceProvider;
@@ -28,6 +29,7 @@ class AppServiceProvider extends ServiceProvider
 
         UserGates::load();
         PostGates::load();
+        PostReactionGates::load();
         CategoryGates::load();
         TagGates::load();
         CommentGates::load();

@@ -25,7 +25,7 @@ class PostRepository extends BaseRepository implements CatchExceptionInterface, 
         parent::__construct($model);
     }
 
-    public function get(BaseDto|PostGetDto $dto): ?Post
+    public function get(BaseDto|PostGetDto $dto): Post
     {
         return $this->catchException(function () use ($dto) {
             $post = Post::with($dto->with)->withCount($dto->counts)->findOrFail($dto->id);

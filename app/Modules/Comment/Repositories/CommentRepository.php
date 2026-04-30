@@ -25,7 +25,7 @@ class CommentRepository extends BaseRepository implements CatchExceptionInterfac
         parent::__construct($model);
     }
 
-    public function get(BaseDto|CommentGetDto $dto): ?Model
+    public function get(BaseDto|CommentGetDto $dto): Comment
     {
         return $this->catchException(function () use ($dto) {
             $comment = Comment::with($dto->with)->withCount($dto->counts)->findOrFail($dto->id);

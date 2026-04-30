@@ -25,7 +25,7 @@ class CategoryRepository extends BaseRepository implements CatchExceptionInterfa
         parent::__construct($model);
     }
 
-    public function get(BaseDto|CategoryGetDto $dto): ?Category
+    public function get(BaseDto|CategoryGetDto $dto): Category
     {
         return $this->catchException(function () use ($dto) {
             $category = Category::with($dto->with)->withCount($dto->counts)->findOrFail($dto->id);

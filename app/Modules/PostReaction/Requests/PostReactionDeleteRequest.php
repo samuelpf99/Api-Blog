@@ -31,7 +31,7 @@ class PostDeleteRequest extends BaseFormRequest
     public function addToRules(): array
     {
         return [
-            'id' => 'required|integer|exists:posts,id',
+            'id' => 'required|integer|exists:post_reactions,id',
         ];
     }
 

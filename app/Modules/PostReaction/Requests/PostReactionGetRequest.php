@@ -28,7 +28,7 @@ class PostGetRequest extends BaseFormRequest
 
     public function addToRules(): array
     {
-        return ['id' => 'required|integer|exists:posts,id'];
+        return ['id' => 'required|integer|exists:post_reactions,id'];
     }
 
     public function toDto(): PostGetDto

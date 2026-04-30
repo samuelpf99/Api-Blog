@@ -25,7 +25,7 @@ class TagRepository extends BaseRepository implements CatchExceptionInterface, R
         parent::__construct($model);
     }
 
-    public function get(BaseDto|TagGetDto $dto): ?Tag
+    public function get(BaseDto|TagGetDto $dto): Tag
     {
         return $this->catchException(function () use ($dto) {
             $tag = Tag::with($dto->with)->withCount($dto->counts)->findOrFail($dto->id);

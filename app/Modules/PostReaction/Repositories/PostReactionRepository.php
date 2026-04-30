@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Post\Repositories;
+namespace App\Modules\PostReaction\Repositories;
 
 use App\Models\PostReaction;
 use App\Modules\Post\Dtos\PostCreateDto;
@@ -9,6 +9,11 @@ use App\Modules\Post\Dtos\PostGetAllDto;
 use App\Modules\Post\Dtos\PostGetDto;
 use App\Modules\Post\Dtos\PostUpdateDto;
 use App\Modules\Post\Exceptions\PostReactionRepositoryException;
+use App\Modules\PostReaction\Dtos\PostReactionCreateDto;
+use App\Modules\PostReaction\Dtos\PostReactionDeleteDto;
+use App\Modules\PostReaction\Dtos\PostReactionGetAllDto;
+use App\Modules\PostReaction\Dtos\PostReactionGetDto;
+use App\Modules\PostReaction\Dtos\PostReactionUpdateDto;
 use App\Modules\Shared\Base\BaseDto;
 use App\Modules\Shared\Base\BaseRepository;
 use App\Modules\Shared\Contracts\CatchExceptionInterface;
@@ -25,7 +30,7 @@ class PostReactionRepository extends BaseRepository implements CatchExceptionInt
         parent::__construct($model);
     }
 
-    public function get(BaseDto|PostGetDto $dto): ?PostReaction
+    public function get(BaseDto|PostReactionGetDto $dto): PostReaction
     {
         return $this->catchException(function () use ($dto) {
             $post = PostReaction::with($dto->with)->withCount($dto->counts)->findOrFail($dto->id);
@@ -34,7 +39,7 @@ class PostReactionRepository extends BaseRepository implements CatchExceptionInt
         });
     }
 
-    public function getAll(BaseDto|PostGetAllDto $dto): Collection
+    public function getAll(BaseDto|PostReactionGetAllDto $dto): Collection
     {
         return $this->catchException(function () use ($dto) {
             $query = PostReaction::query();
@@ -44,21 +49,20 @@ class PostReactionRepository extends BaseRepository implements CatchExceptionInt
         });
     }
 
-    public function create(BaseDto|PostCreateDto $dto): PostReaction
+    public function create(BaseDto|PostReactionCreateDto $dto): PostReaction
     {
 
         return $this->catchException(function () use ($dto) {
 
             return PostReaction::create([
-                'title' => $dto->title,
-                'content' => $dto->content,
-                'state' => $dto->state,
-                'author_id' => $dto->authorId,
+                'post_id' => $dto->postId,
+                'user_id' => $dto->userId,
+                'reaction_type' => $dto->reactionType,
             ]);
         });
     }
 
-    public function delete(BaseDto|PostDeleteDto $dto): bool
+    public function delete(BaseDto|PostReactionDeleteDto $dto): bool
     {
         return $this->catchException(
             function () use ($dto) {
@@ -69,7 +73,7 @@ class PostReactionRepository extends BaseRepository implements CatchExceptionInt
         );
     }
 
-    public function update(BaseDto|PostUpdateDto $dto): Model
+    public function update(BaseDto|PostReactionUpdateDto $dto): Model
     {
 
         return $this->catchException(function () use ($dto) {
@@ -86,7 +90,7 @@ class PostReactionRepository extends BaseRepository implements CatchExceptionInt
         try {
             return $operation();
         } catch (Throwable $e) {
-            throw new PostReactionRepositoryException('Error in '.$this::class, previous: $e);
+            throw new PostReactionRepositoryException('Error in ' . $this::class, previous: $e);
         }
     }
 }
