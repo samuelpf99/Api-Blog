@@ -3,6 +3,7 @@
 namespace App\Modules\Post\Requests;
 
 use App\Modules\Post\Dtos\PostCreateReactionDto;
+use App\Modules\Post\Enums\PostReactionType;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
 
@@ -35,7 +36,7 @@ class PostCreateReactionRequest extends BaseFormRequest
         return [
             'post_id' => 'required|integer|exists:posts,id',
             'user_id' => 'required|integer|exists:users,id',
-            'reaction_type' => 'required|string',
+            'reaction_type' => 'required|in:'.implode(',', PostReactionType::arrayNames()),
         ];
     }
 

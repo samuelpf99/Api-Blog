@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Post\Enums\PostState;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -15,7 +16,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->text('content');
-            $table->string('state', '20');
+            $table->enum('state', PostState::arrayNames());
             $table->foreignId('author_id')->constrained('users')->nullOnDelete();
             $table->foreignId('category_id')->nullable()->constrained('categories')->nullOnDelete();
             $table->timestamps();
