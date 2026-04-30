@@ -54,48 +54,34 @@ class PostRepository extends BaseRepository implements CatchExceptionInterface, 
     {
 
         return $this->catchException(function () use ($dto) {
-            $post = Post::create([
+
+            return Post::create([
                 'title' => $dto->title,
                 'content' => $dto->content,
                 'state' => $dto->state,
                 'author_id' => $dto->authorId,
             ]);
-            if (! $post) {
-                throw new Exception('Error creating post');
-            }
-
-            return $post;
         });
     }
 
     public function delete(BaseDto|PostDeleteDto $dto): bool
     {
-        return $this->catchException(function () use ($dto) {
-            $post = Post::find($dto->id);
-            if ($post) {
-                $post->delete();
-
-                return true;
-            } else {
-                throw new PostRepositoryException('Post not found');
+        return $this->catchException(
+            function () use ($dto) {
+                $post = Post::findOrFail($dto->id);
+                return $post->delete();
             }
-        });
+        );
     }
 
     public function update(BaseDto|PostUpdateDto $dto): Model
     {
 
         return $this->catchException(function () use ($dto) {
-            $post = Post::find($dto->id);
-            if ($post) {
-                $post->update(
-                    $dto->toArray(),
-                );
-
-                return $post;
-            } else {
-                throw new ModelNotFoundException('Post not found');
-            }
+            $post = Post::findOrFail($dto->id);
+            return  $post->update(
+                $dto->toArray(),
+            );
         });
     }
 
@@ -103,10 +89,8 @@ class PostRepository extends BaseRepository implements CatchExceptionInterface, 
     {
         try {
             return $operation();
-        } catch (QueryException $e) {
-            throw new PostRepositoryException('Error in post repository', previous: $e);
         } catch (Throwable $e) {
-            throw new PostRepositoryException('Error in post repository', previous: $e);
+            throw new PostRepositoryException('Error in ' . $this::class, previous: $e);
         }
     }
 }

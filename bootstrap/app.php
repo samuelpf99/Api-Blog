@@ -1,6 +1,5 @@
 <?php
 
-use App\Modules\Auth\Exceptions\UserAlreadyLoggedException;
 use App\Modules\Auth\Exceptions\UserInvalidCredentialsException;
 use App\Modules\Shared\Contracts\LogExceptionInterface;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
@@ -21,22 +20,28 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {})
     ->withExceptions(function (Exceptions $exceptions): void {
+
+        // $exceptions->dontReport([RouteNotFoundException::class]);
         $exceptions->render(function (LogExceptionInterface $e, Request $request) {
 
             if ($e instanceof LogExceptionInterface && $e instanceof Exception) {
                 if (!$e->getPrevious()) {
                     Log::error($e->getMessageToLog());
-                    return HttpResponseHelper::error(message: 'An server error ocurred');
-                }
-                if ($e->getPrevious() instanceof UserInvalidCredentialsException) {
-                    return HttpResponseHelper::error(message: 'Invalid credentials', status: Response::HTTP_UNAUTHORIZED);
+                    return HttpResponseHelper::error(message: 'An unexpected error ocurred');
+                } else {
+                    if ($e->getPrevious() instanceof UserInvalidCredentialsException) {
+                        Log::error($e->getMessageToLog());
+                        return HttpResponseHelper::error(message: 'Invalid credentials', status: Response::HTTP_UNAUTHORIZED);
+                    } else {
+                        Log::error($e->getMessageToLog());
+                        return HttpResponseHelper::error(message: 'An unexpected error ocurred', status: Response::HTTP_INTERNAL_SERVER_ERROR);
+                    }
                 }
             }
         });
 
         $exceptions->render(function (RouteNotFoundException $e, Request $request) {
             if (str_contains($e->getMessage(), 'login')) {
-                Log::error($e->__toString());
                 return HttpResponseHelper::error(message: 'User not authenticated', status: 403);
             }
         });

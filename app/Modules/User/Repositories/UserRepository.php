@@ -14,10 +14,8 @@ use App\Modules\User\Dtos\UserGetDto;
 use App\Modules\User\Dtos\UserUpdateDto;
 use App\Modules\User\Exceptions\UserRepositoryException;
 use Closure;
-use Exception;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
-use Illuminate\Database\QueryException;
 use Throwable;
 
 class UserRepository extends BaseRepository implements CatchExceptionInterface, RepositoryInterface
@@ -31,7 +29,6 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
     {
         return $this->catchException(function () use ($email) {
             $user = User::where('email', $email)->first();
-
             return $user;
         });
     }
@@ -50,7 +47,9 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
 
     public function getAll(BaseDto|UserGetAllDto $dto): Collection
     {
+       
         return $this->catchException(function () use ($dto) {
+             throw new ModelNotFoundException('User not founddd');
             $query = User::query();
             $this->model->filter($query, $dto->filters);
 
@@ -62,18 +61,13 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
     {
 
         return $this->catchException(function () use ($dto) {
-            $user = User::create([
+
+            return User::create([
                 'name' => $dto->name,
                 'email' => $dto->email,
                 'password' => bcrypt($dto->password),
                 'state' => $dto->state,
             ]);
-
-            if (! $user) {
-                throw new Exception('Error creating user');
-            }
-
-            return $user;
         });
     }
 
@@ -81,13 +75,7 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
     {
         return $this->catchException(function () use ($dto) {
             $user = User::find($dto->id);
-            if ($user) {
-                $user->delete();
-
-                return true;
-            } else {
-                throw new ModelNotFoundException('User not found');
-            }
+            return $user->delete();
         });
     }
 
@@ -95,16 +83,11 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
     {
 
         return $this->catchException(function () use ($dto) {
-            $user = User::find($dto->id);
-            if ($user) {
-                $user->update(
-                    $dto->toArray(),
-                );
+            $user = User::findOrFail($dto->id);
 
-                return $user;
-            } else {
-                throw new ModelNotFoundException('User not found');
-            }
+            return $user->update(
+                $dto->toArray(),
+            );
         });
     }
 
@@ -112,10 +95,8 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
     {
         try {
             return $operation();
-        } catch (QueryException $e) {
-            throw new UserRepositoryException('Error in user repository', previous: $e);
         } catch (Throwable $e) {
-            throw new UserRepositoryException('Error in user repository', previous: $e);
+            throw new UserRepositoryException('Error in ' . $this::class, previous: $e);
         }
     }
 }

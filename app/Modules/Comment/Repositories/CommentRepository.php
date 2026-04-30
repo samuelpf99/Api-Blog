@@ -54,30 +54,20 @@ class CommentRepository extends BaseRepository implements CatchExceptionInterfac
     {
 
         return $this->catchException(function () use ($dto) {
-            $comment = Comment::create([
+            return Comment::create([
                 'content' => $dto->content,
                 'author_id' => $dto->authorId,
                 'post_id' => $dto->postId,
             ]);
-            if (! $comment) {
-                throw new Exception('Error creating comment');
-            }
-
-            return $comment;
         });
     }
 
     public function delete(BaseDto|CommentDeleteDto $dto): bool
     {
         return $this->catchException(function () use ($dto) {
-            $comment = Comment::find($dto->id);
-            if ($comment) {
-                $comment->delete();
 
-                return true;
-            } else {
-                throw new CommentRepositoryException('Comment not found');
-            }
+            $comment = Comment::findOrFail($dto->id);
+            return $comment->delete();
         });
     }
 
@@ -85,16 +75,11 @@ class CommentRepository extends BaseRepository implements CatchExceptionInterfac
     {
 
         return $this->catchException(function () use ($dto) {
-            $comment = Comment::find($dto->id);
-            if ($comment) {
-                $comment->update(
-                    $dto->toArray(),
-                );
 
-                return $comment;
-            } else {
-                throw new ModelNotFoundException('Comment not found');
-            }
+            $comment = Comment::find($dto->id);
+            return $comment->update(
+                $dto->toArray(),
+            );
         });
     }
 
@@ -102,10 +87,8 @@ class CommentRepository extends BaseRepository implements CatchExceptionInterfac
     {
         try {
             return $operation();
-        } catch (QueryException $e) {
-            throw new CommentRepositoryException('Error in comment repository', previous: $e);
         } catch (Throwable $e) {
-            throw new CommentRepositoryException('Error in comment repository', previous: $e);
+            throw new CommentRepositoryException('Error in ' . $this::class, previous: $e);
         }
     }
 }

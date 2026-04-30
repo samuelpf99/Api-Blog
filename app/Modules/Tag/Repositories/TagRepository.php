@@ -14,11 +14,8 @@ use App\Modules\Tag\Dtos\TagGetDto;
 use App\Modules\Tag\Dtos\TagUpdateDto;
 use App\Modules\Tag\Exceptions\TagRepositoryException;
 use Closure;
-use Exception;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
-use Illuminate\Database\QueryException;
 use Throwable;
 
 class TagRepository extends BaseRepository implements CatchExceptionInterface, RepositoryInterface
@@ -54,28 +51,18 @@ class TagRepository extends BaseRepository implements CatchExceptionInterface, R
     {
 
         return $this->catchException(function () use ($dto) {
-            $tag = Tag::create([
+
+            return Tag::create([
                 'name' => $dto->name,
             ]);
-            if (! $tag) {
-                throw new Exception('Error creating tag');
-            }
-
-            return $tag;
         });
     }
 
     public function delete(BaseDto|TagDeleteDto $dto): bool
     {
         return $this->catchException(function () use ($dto) {
-            $tag = Tag::find($dto->id);
-            if ($tag) {
-                $tag->delete();
-
-                return true;
-            } else {
-                throw new TagRepositoryException('Tag not found');
-            }
+            $tag = Tag::findOrFail($dto->id);
+            return $tag->delete();
         });
     }
 
@@ -83,16 +70,10 @@ class TagRepository extends BaseRepository implements CatchExceptionInterface, R
     {
 
         return $this->catchException(function () use ($dto) {
-            $tag = Tag::find($dto->id);
-            if ($tag) {
-                $tag->update(
-                    $dto->toArray(),
-                );
-
-                return $tag;
-            } else {
-                throw new ModelNotFoundException('Tag not found');
-            }
+            $tag = Tag::findOrFail($dto->id);
+            return $tag->update(
+                $dto->toArray(),
+            );
         });
     }
 
@@ -100,10 +81,8 @@ class TagRepository extends BaseRepository implements CatchExceptionInterface, R
     {
         try {
             return $operation();
-        } catch (QueryException $e) {
-            throw new TagRepositoryException('Error in tag repository', previous: $e);
         } catch (Throwable $e) {
-            throw new TagRepositoryException('Error in tag repository', previous: $e);
+            throw new TagRepositoryException('Error in ' . $this::class, previous: $e);
         }
     }
 }

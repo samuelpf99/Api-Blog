@@ -54,28 +54,17 @@ class CategoryRepository extends BaseRepository implements CatchExceptionInterfa
     {
 
         return $this->catchException(function () use ($dto) {
-            $category = Category::create([
+            return Category::create([
                 'name' => $dto->name,
             ]);
-            if (! $category) {
-                throw new Exception('Error creating category');
-            }
-
-            return $category;
         });
     }
 
     public function delete(BaseDto|CategoryDeleteDto $dto): bool
     {
         return $this->catchException(function () use ($dto) {
-            $category = Category::find($dto->id);
-            if ($category) {
-                $category->delete();
-
-                return true;
-            } else {
-                throw new CategoryRepositoryException('Category not found');
-            }
+            $category = Category::findOrFail($dto->id);
+            return $category->delete();
         });
     }
 
@@ -83,16 +72,10 @@ class CategoryRepository extends BaseRepository implements CatchExceptionInterfa
     {
 
         return $this->catchException(function () use ($dto) {
-            $category = Category::find($dto->id);
-            if ($category) {
-                $category->update(
-                    $dto->toArray(),
-                );
-
-                return $category;
-            } else {
-                throw new ModelNotFoundException('Category not found');
-            }
+            $category = Category::findOrFail($dto->id);
+            return $category->update(
+                $dto->toArray(),
+            );
         });
     }
 
@@ -100,10 +83,8 @@ class CategoryRepository extends BaseRepository implements CatchExceptionInterfa
     {
         try {
             return $operation();
-        } catch (QueryException $e) {
-            throw new CategoryRepositoryException('Error in category repository', previous: $e);
         } catch (Throwable $e) {
-            throw new CategoryRepositoryException('Error in category repository', previous: $e);
+            throw new CategoryRepositoryException('Error in ' . $this::class, previous: $e);
         }
     }
 }
