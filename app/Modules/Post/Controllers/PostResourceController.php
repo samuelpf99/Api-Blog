@@ -24,7 +24,7 @@ class PostResourceController extends BaseController
 
         $dto = $request->toDto();
 
-        // $this->checkIfUserCan($request, PostGates::GET, $dto->authorId);
+        // $this->checkIfUserCan($request, PostGates::GET, $dto->_authorId);
         return HttpResponseHelper::success(message: 'Post found successfully', data: $this->postRepository->get($dto));
     }
 
@@ -55,7 +55,7 @@ class PostResourceController extends BaseController
     public function delete(PostDeleteRequest $request)
     {
         $dto = $request->toDto();
-        $this->checkIfUserCan($request, PostGates::DELETE, $dto->authorId);
+        $this->checkIfUserCan($request, PostGates::DELETE, $dto->_authorId);
         $this->postRepository->delete($dto);
 
         return HttpResponseHelper::success(message: 'Post deleted successfully');

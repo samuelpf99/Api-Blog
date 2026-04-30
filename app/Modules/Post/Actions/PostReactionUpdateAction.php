@@ -3,12 +3,10 @@
 namespace App\Modules\Auth\Actions;
 
 use App\Models\PostReaction;
-use App\Modules\Auth\Exceptions\UserLogoutActionException;
 use App\Modules\Post\Dtos\PostUpdateReactionDto;
 use App\Modules\Post\Exceptions\PostReactionUpdateActionException;
 use App\Modules\User\Repositories\UserRepository;
 use Exception;
-use Illuminate\Database\QueryException;
 
 final class PostReactionUpdateAction
 {
@@ -20,7 +18,7 @@ final class PostReactionUpdateAction
             $postReaction = PostReaction::findOrFail($dto->id);
             $updated = $postReaction->update($dto->toArray());
             if (!$updated) {
-                throw new Exception('Error updating the post reaction ' . $dto->id);
+                throw new Exception('Error updating the post reaction ' . $dto->id . 'to ' . $dto->reactionType);
             }
             return $updated;
         } catch (\Throwable $e) {
