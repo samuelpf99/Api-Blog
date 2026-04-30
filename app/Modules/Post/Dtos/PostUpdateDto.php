@@ -2,7 +2,6 @@
 
 namespace App\Modules\Post\Dtos;
 
-
 use App\Modules\Shared\Base\BaseDto;
 
 class PostUpdateDto extends BaseDto
@@ -35,6 +34,6 @@ class PostUpdateDto extends BaseDto
             'author_id' => $this->authorId,
         ];
 
-        return array_filter($data, fn($v) => ! is_null($v));
+        return array_filter($data, fn ($v) => ! is_null($v));
     }
 }

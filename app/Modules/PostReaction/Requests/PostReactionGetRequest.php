@@ -6,7 +6,7 @@ use App\Modules\Post\Dtos\PostGetDto;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
 
-class PostGetRequest extends BaseFormRequest
+class PostReactionGetRequest extends BaseFormRequest
 {
     /**
      * Determine if the post is authorized to make this request.

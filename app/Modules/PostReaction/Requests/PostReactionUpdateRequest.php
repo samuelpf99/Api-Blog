@@ -7,7 +7,7 @@ use App\Modules\Post\Enums\PostReactionType;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
 
-class PostUpdateReactionRequest extends BaseFormRequest
+class PostReactionUpdateRequest extends BaseFormRequest
 {
     /**
      * Determine if the post is authorized to make this request.

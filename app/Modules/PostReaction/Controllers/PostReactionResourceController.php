@@ -2,13 +2,13 @@
 
 namespace App\Modules\PostReaction\Controllers;
 
-use App\Modules\Post\Repositories\PostReactionRepository;
-use App\Modules\Post\Requests\PostCreateRequest;
-use App\Modules\Post\Requests\PostDeleteRequest;
-use App\Modules\Post\Requests\PostGetAllRequest;
-use App\Modules\Post\Requests\PostGetRequest;
-use App\Modules\Post\Requests\PostUpdateRequest;
-use App\Modules\PostReaction\Gates\PostReactionGates;
+use App\Modules\PostReaction\Dtos\PostReactionGetDto;
+use App\Modules\PostReaction\Repositories\PostReactionRepository;
+use App\Modules\PostReaction\Requests\PostReactionCreateRequest;
+use App\Modules\PostReaction\Requests\PostReactionDeleteRequest;
+use App\Modules\PostReaction\Requests\PostReactionGetAllRequest;
+use App\Modules\PostReaction\Requests\PostReactionGetRequest;
+use App\Modules\PostReaction\Requests\PostReactionUpdateRequest;
 use App\Modules\Shared\Base\BaseController;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Http\Response;
@@ -19,7 +19,7 @@ class PostReactionResourceController extends BaseController
 {
     public function __construct(protected PostReactionRepository $postReactionRepository) {}
 
-    public function get(PostGetRequest $request)
+    public function get(PostReactionGetRequest $request)
     {
 
         $dto = $request->toDto();
@@ -28,7 +28,7 @@ class PostReactionResourceController extends BaseController
         return HttpResponseHelper::success(message: 'PostReaction found successfully', data: $this->postReactionRepository->get($dto));
     }
 
-    public function getAll(PostGetAllRequest $request)
+    public function getAll(PostReactionGetAllRequest $request)
     {
 
         $dto = $request->toDto();
@@ -37,7 +37,7 @@ class PostReactionResourceController extends BaseController
         return HttpResponseHelper::success(message: 'PostReaction retrieved successfully', data: $this->postReactionRepository->getAll($dto));
     }
 
-    public function create(PostCreateRequest $request)
+    public function create(PostReactionCreateRequest $request)
     {
         $dto = $request->toDto();
         // $this->checkIfUserCan($request, PostReactionGates::CREATE);
@@ -45,7 +45,7 @@ class PostReactionResourceController extends BaseController
         return HttpResponseHelper::success(message: 'PostReaction created successfully', data: $this->postReactionRepository->create($dto), status: Response::HTTP_CREATED);
     }
 
-    public function update(PostUpdateRequest $request)
+    public function update(PostReactionUpdateRequest $request)
     {
         $dto = $request->toDto();
         // $this->checkIfUserCan($request, PostReactionGates::UPDATE, $dto->authorId);
@@ -53,7 +53,7 @@ class PostReactionResourceController extends BaseController
         return HttpResponseHelper::success(message: 'PostReaction updated successfully', data: $this->postReactionRepository->update($dto));
     }
 
-    public function delete(PostDeleteRequest $request)
+    public function delete(PostReactionDeleteRequest $request)
     {
         $dto = $request->toDto();
         // $this->checkIfUserCan($request, PostReactionGates::DELETE, $dto->_authorId);

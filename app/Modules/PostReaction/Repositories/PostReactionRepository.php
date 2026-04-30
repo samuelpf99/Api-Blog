@@ -3,11 +3,6 @@
 namespace App\Modules\PostReaction\Repositories;
 
 use App\Models\PostReaction;
-use App\Modules\Post\Dtos\PostCreateDto;
-use App\Modules\Post\Dtos\PostDeleteDto;
-use App\Modules\Post\Dtos\PostGetAllDto;
-use App\Modules\Post\Dtos\PostGetDto;
-use App\Modules\Post\Dtos\PostUpdateDto;
 use App\Modules\Post\Exceptions\PostReactionRepositoryException;
 use App\Modules\PostReaction\Dtos\PostReactionCreateDto;
 use App\Modules\PostReaction\Dtos\PostReactionDeleteDto;
@@ -90,7 +85,7 @@ class PostReactionRepository extends BaseRepository implements CatchExceptionInt
         try {
             return $operation();
         } catch (Throwable $e) {
-            throw new PostReactionRepositoryException('Error in ' . $this::class, previous: $e);
+            throw new PostReactionRepositoryException('Error in '.$this::class, previous: $e);
         }
     }
 }

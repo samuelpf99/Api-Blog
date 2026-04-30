@@ -2,7 +2,6 @@
 
 namespace App\Modules\Post\Dtos;
 
-
 use App\Modules\Shared\Base\BaseDto;
 
 class PostGetAllDto extends BaseDto

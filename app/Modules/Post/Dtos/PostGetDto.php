@@ -2,7 +2,6 @@
 
 namespace App\Modules\Post\Dtos;
 
-
 use App\Models\PostReaction;
 use App\Modules\Shared\Base\BaseDto;
 
