@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Modules\Post\Dtos;
+namespace App\Modules\PostReaction\Dtos;
 
-use App\Models\Post;
+use App\Models\PostReaction;
 use App\Modules\Shared\Base\BaseDto;
 
-class PostDeleteDto extends BaseDto
+class PostReactionDeleteDto extends BaseDto
 {
     public function __construct(
         public readonly int $id,
         public ?int $_authorId = null
     ) {
-        $this->_authorId = Post::select('author_id')->findOrFail($this->id)->author_id;
+        $this->_authorId = PostReaction::select('author_id')->findOrFail($this->id)->author_id;
     }
 
     public static function fromArray(array $data): self

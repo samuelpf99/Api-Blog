@@ -1,13 +1,12 @@
 <?php
 
-namespace App\Modules\Post\Requests;
+namespace App\Modules\PostReaction\Requests;
 
-use App\Modules\Post\Dtos\PostUpdateReactionDto;
-use App\Modules\Post\Enums\PostReactionType;
+use App\Modules\Post\Dtos\PostDeleteDto;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
 
-class PostUpdateReactionRequest extends BaseFormRequest
+class PostDeleteRequest extends BaseFormRequest
 {
     /**
      * Determine if the post is authorized to make this request.
@@ -26,23 +25,18 @@ class PostUpdateReactionRequest extends BaseFormRequest
     {
         return [
             'id' => $this->route('id') ?? null,
-            'reaction_type' => $this->json('reaction_type') ?? null,
         ];
     }
 
     public function addToRules(): array
     {
         return [
-            'id' => 'required|integer|exists:post_reactions,id',
-            'reaction_type' => 'required|in:' . implode(',', PostReactionType::arrayNames()),
+            'id' => 'required|integer|exists:posts,id',
         ];
     }
 
-    public function toDto(): PostUpdateReactionDto
+    public function toDto(): PostDeleteDto
     {
-        return new PostUpdateReactionDto(
-            id: $this->validated('id'),
-            reactionType: $this->validated('reaction_type'),
-        );
+        return new PostDeleteDto(id: $this->validated('id'));
     }
 }

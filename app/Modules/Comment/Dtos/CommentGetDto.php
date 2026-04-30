@@ -11,8 +11,8 @@ class CommentGetDto extends BaseDto
         public readonly int $id,
         public readonly array $with,
         public readonly array $counts,
-        public  ?int $_authorId = null,
-        public  ?int $_postId = null
+        public ?int $_authorId = null,
+        public ?int $_postId = null
     ) {
         $comment = Comment::select(['author_id', 'post_id'])->findOrFail($id)->author_id;
         $this->_authorId = $comment->author;

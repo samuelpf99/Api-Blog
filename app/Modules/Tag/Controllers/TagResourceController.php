@@ -41,6 +41,7 @@ class TagResourceController extends BaseController
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, TagGates::CREATE);
+
         return HttpResponseHelper::success(message: 'Tag created successfully', data: $this->tagRepository->create($dto), status: Response::HTTP_CREATED);
     }
 

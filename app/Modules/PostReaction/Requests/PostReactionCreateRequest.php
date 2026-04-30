@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Post\Requests;
+namespace App\Modules\PostReaction\Requests;
 
 use App\Modules\Post\Dtos\PostCreateReactionDto;
 use App\Modules\Post\Enums\PostReactionType;

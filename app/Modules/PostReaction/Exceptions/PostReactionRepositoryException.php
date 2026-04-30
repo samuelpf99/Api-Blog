@@ -6,8 +6,7 @@ use App\Modules\Shared\Contracts\LogExceptionInterface;
 use App\Modules\Shared\Traits\LogExceptionTrait;
 use Exception;
 
-class PostReactionCreateActionException extends Exception implements LogExceptionInterface
+class PostReactionRepositoryException extends Exception implements LogExceptionInterface
 {
     use LogExceptionTrait;
-   
 }

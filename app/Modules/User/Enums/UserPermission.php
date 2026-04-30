@@ -11,33 +11,33 @@ enum UserPermission: string
     case POST_UPDATE_ANY = 'posts.update.any';
     case POST_DELETE_ANY = 'posts.delete.any';
 
-        // Comments
+    // Comments
     case COMMENT_READ_ANY = 'comments.read.any';
     case COMMENT_READ_OWN = 'comments.read.own';
     case COMMENT_CREATE = 'comments.create';
     case COMMENT_UPDATE_ANY = 'comments.update.any';
     case COMMENT_DELETE_ANY = 'comments.delete.any';
 
-        // Users
+    // Users
     case USER_READ_ANY = 'users.read.any';
     case USER_READ_OWN = 'users.read.own';
     case USER_CREATE = 'users.create';
     case USER_UPDATE_ANY = 'users.update.any';
     case USER_DELETE_ANY = 'users.delete.any';
 
-        // Categories
+    // Categories
     case CATEGORY_READ = 'categories.read';
     case CATEGORY_CREATE = 'categories.create';
     case CATEGORY_UPDATE = 'categories.update';
     case CATEGORY_DELETE = 'categories.delete';
 
-        // Tags
+    // Tags
     case TAG_READ = 'tags.read';
     case TAG_CREATE = 'tags.create';
     case TAG_UPDATE = 'tags.update';
     case TAG_DELETE = 'tags.delete';
 
-        // Likes
+    // Likes
     case LIKE_READ_ANY = 'likes.read.any';
     case LIKE_READ_OWN = 'likes.read.own';
     case LIKE_CREATE = 'likes.create';
@@ -77,7 +77,7 @@ enum UserPermission: string
 
     public static function admin(): array
     {
-        return array_map(fn($case) => $case->value, self::cases());
+        return array_map(fn ($case) => $case->value, self::cases());
     }
 
     public static function arrayNames(): array

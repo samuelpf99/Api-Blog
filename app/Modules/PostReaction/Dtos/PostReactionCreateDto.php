@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Modules\Post\Dtos;
+namespace App\Modules\PostReaction\Dtos;
 
 use App\Modules\Shared\Base\BaseDto;
 
-class PostCreateReactionDto extends BaseDto
+class PostReactionCreateDto extends BaseDto
 {
     public function __construct(public readonly int $postId, public readonly int $userId, public readonly string $reactionType) {}
 

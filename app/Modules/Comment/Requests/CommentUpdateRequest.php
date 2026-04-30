@@ -37,8 +37,6 @@ class CommentUpdateRequest extends BaseFormRequest
         ];
     }
 
-
-
     public function toDto(): CommentUpdateDto
     {
 

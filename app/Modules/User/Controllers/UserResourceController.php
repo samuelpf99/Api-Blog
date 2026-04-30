@@ -40,6 +40,7 @@ class UserResourceController extends BaseController
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, UserGates::CREATE);
+
         return HttpResponseHelper::success(message: 'User created successfully', data: $this->userRepository->create($dto), status: Response::HTTP_CREATED);
     }
 

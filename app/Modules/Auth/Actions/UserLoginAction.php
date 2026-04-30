@@ -18,7 +18,7 @@ final class UserLoginAction
             $user = $this->userRepository->getByEmail($dto->email);
 
             if (! $user || ! Hash::check($dto->password, $user->password)) {
-                throw new UserInvalidCredentialsException();
+                throw new UserInvalidCredentialsException;
             }
             $revokePreviousTokens = $user->tokens()->delete();
             $token = $user->createToken('token')->plainTextToken;

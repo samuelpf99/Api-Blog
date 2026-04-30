@@ -30,6 +30,6 @@ class CommentUpdateDto extends BaseDto
             'content' => $this->content,
         ];
 
-        return array_filter($data, fn($v) => ! is_null($v));
+        return array_filter($data, fn ($v) => ! is_null($v));
     }
 }

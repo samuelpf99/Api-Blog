@@ -41,6 +41,7 @@ class PostResourceController extends BaseController
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, PostGates::CREATE);
+
         return HttpResponseHelper::success(message: 'Post created successfully', data: $this->postRepository->create($dto), status: Response::HTTP_CREATED);
     }
 

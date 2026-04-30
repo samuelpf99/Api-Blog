@@ -25,13 +25,10 @@ class TagRepository extends BaseRepository implements CatchExceptionInterface, R
         parent::__construct($model);
     }
 
-    public function get(BaseDto|TagGetDto $dto): ?Model
+    public function get(BaseDto|TagGetDto $dto): ?Tag
     {
         return $this->catchException(function () use ($dto) {
-            $tag = Tag::with($dto->with)->withCount($dto->counts)->find($dto->id);
-            if (! $tag) {
-                throw new TagRepositoryException('Tag not found');
-            }
+            $tag = Tag::with($dto->with)->withCount($dto->counts)->findOrFail($dto->id);
 
             return $tag;
         });
@@ -62,6 +59,7 @@ class TagRepository extends BaseRepository implements CatchExceptionInterface, R
     {
         return $this->catchException(function () use ($dto) {
             $tag = Tag::findOrFail($dto->id);
+
             return $tag->delete();
         });
     }
@@ -71,6 +69,7 @@ class TagRepository extends BaseRepository implements CatchExceptionInterface, R
 
         return $this->catchException(function () use ($dto) {
             $tag = Tag::findOrFail($dto->id);
+
             return $tag->update(
                 $dto->toArray(),
             );
@@ -82,7 +81,7 @@ class TagRepository extends BaseRepository implements CatchExceptionInterface, R
         try {
             return $operation();
         } catch (Throwable $e) {
-            throw new TagRepositoryException('Error in ' . $this::class, previous: $e);
+            throw new TagRepositoryException('Error in '.$this::class, previous: $e);
         }
     }
 }

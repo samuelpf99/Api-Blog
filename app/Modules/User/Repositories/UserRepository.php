@@ -15,7 +15,6 @@ use App\Modules\User\Dtos\UserUpdateDto;
 use App\Modules\User\Exceptions\UserRepositoryException;
 use Closure;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Throwable;
 
 class UserRepository extends BaseRepository implements CatchExceptionInterface, RepositoryInterface
@@ -29,6 +28,7 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
     {
         return $this->catchException(function () use ($email) {
             $user = User::where('email', $email)->first();
+
             return $user;
         });
     }
@@ -36,10 +36,7 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
     public function get(BaseDto|UserGetDto $dto): ?User
     {
         return $this->catchException(function () use ($dto) {
-            $user = User::with($dto->with)->withCount($dto->counts)->find($dto->id);
-            if (! $user) {
-                throw new ModelNotFoundException('User not found');
-            }
+            $user = User::with($dto->with)->withCount($dto->counts)->findOrFail($dto->id);
 
             return $user;
         });
@@ -47,9 +44,8 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
 
     public function getAll(BaseDto|UserGetAllDto $dto): Collection
     {
-       
+
         return $this->catchException(function () use ($dto) {
-             throw new ModelNotFoundException('User not founddd');
             $query = User::query();
             $this->model->filter($query, $dto->filters);
 
@@ -75,6 +71,7 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
     {
         return $this->catchException(function () use ($dto) {
             $user = User::find($dto->id);
+
             return $user->delete();
         });
     }
@@ -96,7 +93,7 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
         try {
             return $operation();
         } catch (Throwable $e) {
-            throw new UserRepositoryException('Error in ' . $this::class, previous: $e);
+            throw new UserRepositoryException('Error in '.$this::class, previous: $e);
         }
     }
 }

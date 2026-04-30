@@ -4,11 +4,12 @@ namespace App\Models;
 
 use App\Modules\Shared\Constants\Operator;
 use App\Modules\Shared\Traits\Filterable;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-
+use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
@@ -17,16 +18,17 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property string $state
  * @property int $author_id
  * @property int|null $category_id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property-read \App\Models\User|null $author
- * @property-read \App\Models\Category|null $category
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Comment> $comments
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property-read User|null $author
+ * @property-read Category|null $category
+ * @property-read Collection<int, Comment> $comments
  * @property-read int|null $comments_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\PostReaction> $reactions
+ * @property-read Collection<int, PostReaction> $reactions
  * @property-read int|null $reactions_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Tag> $tags
+ * @property-read Collection<int, Tag> $tags
  * @property-read int|null $tags_count
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Post newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Post newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Post query()
@@ -38,6 +40,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Post whereState($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Post whereTitle($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Post whereUpdatedAt($value)
+ *
  * @mixin \Eloquent
  * @mixin IdeHelperPost
  */
@@ -49,7 +52,7 @@ class Post extends Model
 
     protected $fillable = ['title', 'content', 'state', 'author_id', 'category_id'];
 
-    public static $relationNames = ['author', 'category', 'comments'];
+    public static array $relationNames = ['author', 'category', 'comments'];
 
     public static array $filters = [
         'title' => Operator::Equal,

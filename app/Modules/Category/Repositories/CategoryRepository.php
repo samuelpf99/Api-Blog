@@ -14,11 +14,8 @@ use App\Modules\Shared\Base\BaseRepository;
 use App\Modules\Shared\Contracts\CatchExceptionInterface;
 use App\Modules\Shared\Contracts\RepositoryInterface;
 use Closure;
-use Exception;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
-use Illuminate\Database\QueryException;
 use Throwable;
 
 class CategoryRepository extends BaseRepository implements CatchExceptionInterface, RepositoryInterface
@@ -28,13 +25,10 @@ class CategoryRepository extends BaseRepository implements CatchExceptionInterfa
         parent::__construct($model);
     }
 
-    public function get(BaseDto|CategoryGetDto $dto): ?Model
+    public function get(BaseDto|CategoryGetDto $dto): ?Category
     {
         return $this->catchException(function () use ($dto) {
-            $category = Category::with($dto->with)->withCount($dto->counts)->find($dto->id);
-            if (! $category) {
-                throw new CategoryRepositoryException('Category not found');
-            }
+            $category = Category::with($dto->with)->withCount($dto->counts)->findOrFail($dto->id);
 
             return $category;
         });
@@ -64,6 +58,7 @@ class CategoryRepository extends BaseRepository implements CatchExceptionInterfa
     {
         return $this->catchException(function () use ($dto) {
             $category = Category::findOrFail($dto->id);
+
             return $category->delete();
         });
     }
@@ -73,6 +68,7 @@ class CategoryRepository extends BaseRepository implements CatchExceptionInterfa
 
         return $this->catchException(function () use ($dto) {
             $category = Category::findOrFail($dto->id);
+
             return $category->update(
                 $dto->toArray(),
             );
@@ -84,7 +80,7 @@ class CategoryRepository extends BaseRepository implements CatchExceptionInterfa
         try {
             return $operation();
         } catch (Throwable $e) {
-            throw new CategoryRepositoryException('Error in ' . $this::class, previous: $e);
+            throw new CategoryRepositoryException('Error in '.$this::class, previous: $e);
         }
     }
 }

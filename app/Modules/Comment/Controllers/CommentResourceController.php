@@ -41,6 +41,7 @@ class CommentResourceController extends BaseController
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, CommentGates::CREATE);
+
         return HttpResponseHelper::success(message: 'Comment created successfully', data: $this->commentRepository->create($dto), status: Response::HTTP_CREATED);
     }
 

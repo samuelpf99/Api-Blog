@@ -14,11 +14,8 @@ use App\Modules\Shared\Base\BaseRepository;
 use App\Modules\Shared\Contracts\CatchExceptionInterface;
 use App\Modules\Shared\Contracts\RepositoryInterface;
 use Closure;
-use Exception;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
-use Illuminate\Database\QueryException;
 use Throwable;
 
 class CommentRepository extends BaseRepository implements CatchExceptionInterface, RepositoryInterface
@@ -31,10 +28,7 @@ class CommentRepository extends BaseRepository implements CatchExceptionInterfac
     public function get(BaseDto|CommentGetDto $dto): ?Model
     {
         return $this->catchException(function () use ($dto) {
-            $comment = Comment::with($dto->with)->withCount($dto->counts)->find($dto->id);
-            if (! $comment) {
-                throw new CommentRepositoryException('Comment not found');
-            }
+            $comment = Comment::with($dto->with)->withCount($dto->counts)->findOrFail($dto->id);
 
             return $comment;
         });
@@ -67,6 +61,7 @@ class CommentRepository extends BaseRepository implements CatchExceptionInterfac
         return $this->catchException(function () use ($dto) {
 
             $comment = Comment::findOrFail($dto->id);
+
             return $comment->delete();
         });
     }
@@ -77,6 +72,7 @@ class CommentRepository extends BaseRepository implements CatchExceptionInterfac
         return $this->catchException(function () use ($dto) {
 
             $comment = Comment::find($dto->id);
+
             return $comment->update(
                 $dto->toArray(),
             );
@@ -88,7 +84,7 @@ class CommentRepository extends BaseRepository implements CatchExceptionInterfac
         try {
             return $operation();
         } catch (Throwable $e) {
-            throw new CommentRepositoryException('Error in ' . $this::class, previous: $e);
+            throw new CommentRepositoryException('Error in '.$this::class, previous: $e);
         }
     }
 }

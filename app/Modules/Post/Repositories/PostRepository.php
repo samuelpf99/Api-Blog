@@ -14,7 +14,6 @@ use App\Modules\Shared\Base\BaseRepository;
 use App\Modules\Shared\Contracts\CatchExceptionInterface;
 use App\Modules\Shared\Contracts\RepositoryInterface;
 use Closure;
-use Exception;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Throwable;
@@ -26,13 +25,10 @@ class PostRepository extends BaseRepository implements CatchExceptionInterface, 
         parent::__construct($model);
     }
 
-    public function get(BaseDto|PostGetDto $dto): ?Model
+    public function get(BaseDto|PostGetDto $dto): ?Post
     {
         return $this->catchException(function () use ($dto) {
-            $post = Post::with($dto->with)->withCount($dto->counts)->find($dto->id);
-            if (! $post) {
-                throw new PostRepositoryException('Post not found');
-            }
+            $post = Post::with($dto->with)->withCount($dto->counts)->findOrFail($dto->id);
 
             return $post;
         });
@@ -67,6 +63,7 @@ class PostRepository extends BaseRepository implements CatchExceptionInterface, 
         return $this->catchException(
             function () use ($dto) {
                 $post = Post::findOrFail($dto->id);
+
                 return $post->delete();
             }
         );
@@ -77,7 +74,8 @@ class PostRepository extends BaseRepository implements CatchExceptionInterface, 
 
         return $this->catchException(function () use ($dto) {
             $post = Post::findOrFail($dto->id);
-            return  $post->update(
+
+            return $post->update(
                 $dto->toArray(),
             );
         });
@@ -88,7 +86,7 @@ class PostRepository extends BaseRepository implements CatchExceptionInterface, 
         try {
             return $operation();
         } catch (Throwable $e) {
-            throw new PostRepositoryException('Error in ' . $this::class, previous: $e);
+            throw new PostRepositoryException('Error in '.$this::class, previous: $e);
         }
     }
 }

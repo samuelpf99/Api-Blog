@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Modules\Post\Dtos;
+namespace App\Modules\PostReaction\Dtos;
 
 use App\Modules\Shared\Base\BaseDto;
 
-class PostGetAllDto extends BaseDto
+class PostReactionGetAllDto extends BaseDto
 {
     public function __construct(
         public readonly array $with,
