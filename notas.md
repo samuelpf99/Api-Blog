@@ -1,4 +1,4 @@
 # tareas #
 
 
-- Anadir repositorio a postReactions
+- Analizar que mas implementar !!!
