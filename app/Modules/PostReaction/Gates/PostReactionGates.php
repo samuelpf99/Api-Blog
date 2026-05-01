@@ -30,18 +30,18 @@ final class PostReactionGates implements LoaderInterface
         });
 
         Gate::define(self::CREATE, function (User $authUser) {
-            return $authUser->hasPermissionTo(UserPermission::POST_CREATE);
+            return $authUser->hasPermissionTo(UserPermission::REACTION_CREATE);
         });
 
         Gate::define(self::UPDATE, function (User $authUser, int $id) {
             return
-                $authUser->hasPermissionTo(UserPermission::POST_UPDATE_ANY) ||
+                $authUser->hasPermissionTo(UserPermission::REACTION_UPDATE_ANY) ||
                 $authUser->id == $id;
         });
 
         Gate::define(self::DELETE, function (User $authUser, int $id) {
             return
-                $authUser->hasPermissionTo(UserPermission::POST_DELETE_ANY) ||
+                $authUser->hasPermissionTo(UserPermission::REACTION_DELETE_ANY) ||
                 $authUser->id == $id;
         });
     }

@@ -3,6 +3,7 @@
 namespace App\Modules\PostReaction\Requests;
 
 use App\Modules\Post\Dtos\PostGetAllDto;
+use App\Modules\PostReaction\Dtos\PostReactionGetAllDto;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
 
@@ -59,9 +60,9 @@ class PostReactionGetAllRequest extends BaseFormRequest
         return $filters;
     }
 
-    public function toDto(): PostGetAllDto
+    public function toDto(): PostReactionGetAllDto
     {
-        return new PostGetAllDto(
+        return new PostReactionGetAllDto(
             with: $this->validated('with'),
             counts: $this->validated('counts'),
             limit: $this->validated('limit'),

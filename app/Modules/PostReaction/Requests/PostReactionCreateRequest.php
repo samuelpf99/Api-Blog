@@ -4,6 +4,7 @@ namespace App\Modules\PostReaction\Requests;
 
 use App\Modules\Post\Dtos\PostCreateReactionDto;
 use App\Modules\Post\Enums\PostReactionType;
+use App\Modules\PostReaction\Dtos\PostReactionCreateDto;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
 
@@ -40,9 +41,9 @@ class PostReactionCreateRequest extends BaseFormRequest
         ];
     }
 
-    public function toDto(): PostCreateReactionDto
+    public function toDto(): PostReactionCreateDto
     {
-        return new PostCreateReactionDto(
+        return new PostReactionCreateDto(
             postId: $this->validated('post_id'),
             userId: $this->validated('user_id'),
             reactionType: $this->validated('reaction_type'),

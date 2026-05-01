@@ -2,11 +2,19 @@
 
 namespace App\Modules\PostReaction\Dtos;
 
+use App\Models\PostReaction;
 use App\Modules\Shared\Base\BaseDto;
 
 class PostReactionUpdateDto extends BaseDto
 {
-    public function __construct(public readonly int $id, public readonly string $reactionType) {}
+    public function __construct(
+        public readonly int $id,
+        public readonly string $reactionType,
+        public ?int $_authorId = null
+    ) {
+
+        $this->_authorId = PostReaction::select('author_id')->findOrFail($this->id)->author_id;
+    }
 
     public static function fromArray(array $data): self
     {

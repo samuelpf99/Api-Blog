@@ -2,7 +2,7 @@
 
 namespace App\Modules\PostReaction\Controllers;
 
-use App\Modules\PostReaction\Dtos\PostReactionGetDto;
+use App\Modules\PostReaction\Gates\PostReactionGates;
 use App\Modules\PostReaction\Repositories\PostReactionRepository;
 use App\Modules\PostReaction\Requests\PostReactionCreateRequest;
 use App\Modules\PostReaction\Requests\PostReactionDeleteRequest;
@@ -24,7 +24,7 @@ class PostReactionResourceController extends BaseController
 
         $dto = $request->toDto();
 
-        // $this->checkIfUserCan($request, PostReactionGates::GET, $dto->_authorId);
+        $this->checkIfUserCan($request, PostReactionGates::GET, $dto->_authorId);
         return HttpResponseHelper::success(message: 'PostReaction found successfully', data: $this->postReactionRepository->get($dto));
     }
 
@@ -33,14 +33,14 @@ class PostReactionResourceController extends BaseController
 
         $dto = $request->toDto();
 
-        // $this->checkIfUserCan($request, PostReactionGates::GET_ALL);
+        $this->checkIfUserCan($request, PostReactionGates::GET_ALL);
         return HttpResponseHelper::success(message: 'PostReaction retrieved successfully', data: $this->postReactionRepository->getAll($dto));
     }
 
     public function create(PostReactionCreateRequest $request)
     {
         $dto = $request->toDto();
-        // $this->checkIfUserCan($request, PostReactionGates::CREATE);
+        $this->checkIfUserCan($request, PostReactionGates::CREATE);
 
         return HttpResponseHelper::success(message: 'PostReaction created successfully', data: $this->postReactionRepository->create($dto), status: Response::HTTP_CREATED);
     }
@@ -48,7 +48,7 @@ class PostReactionResourceController extends BaseController
     public function update(PostReactionUpdateRequest $request)
     {
         $dto = $request->toDto();
-        // $this->checkIfUserCan($request, PostReactionGates::UPDATE, $dto->authorId);
+        $this->checkIfUserCan($request, PostReactionGates::UPDATE, $dto->id);
 
         return HttpResponseHelper::success(message: 'PostReaction updated successfully', data: $this->postReactionRepository->update($dto));
     }
@@ -56,7 +56,7 @@ class PostReactionResourceController extends BaseController
     public function delete(PostReactionDeleteRequest $request)
     {
         $dto = $request->toDto();
-        // $this->checkIfUserCan($request, PostReactionGates::DELETE, $dto->_authorId);
+        $this->checkIfUserCan($request, PostReactionGates::DELETE, $dto->_authorId);
         $this->postReactionRepository->delete($dto);
 
         return HttpResponseHelper::success(message: 'PostReaction deleted successfully');

@@ -3,6 +3,7 @@
 namespace App\Modules\PostReaction\Requests;
 
 use App\Modules\Post\Dtos\PostGetDto;
+use App\Modules\PostReaction\Dtos\PostReactionGetDto;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
 
@@ -31,9 +32,9 @@ class PostReactionGetRequest extends BaseFormRequest
         return ['id' => 'required|integer|exists:post_reactions,id'];
     }
 
-    public function toDto(): PostGetDto
+    public function toDto(): PostReactionGetDto
     {
-        return new PostGetDto(
+        return new PostReactionGetDto(
             id: $this->validated('id'),
             with: $this->validated('with'),
             counts: $this->validated('counts'),

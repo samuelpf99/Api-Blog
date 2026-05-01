@@ -4,6 +4,7 @@ namespace App\Modules\PostReaction\Requests;
 
 use App\Modules\Post\Dtos\PostUpdateReactionDto;
 use App\Modules\Post\Enums\PostReactionType;
+use App\Modules\PostReaction\Dtos\PostReactionUpdateDto;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
 
@@ -34,13 +35,13 @@ class PostReactionUpdateRequest extends BaseFormRequest
     {
         return [
             'id' => 'required|integer|exists:post_reactions,id',
-            'reaction_type' => 'required|in:'.implode(',', PostReactionType::arrayNames()),
+            'reaction_type' => 'required|in:' . implode(',', PostReactionType::arrayNames()),
         ];
     }
 
-    public function toDto(): PostUpdateReactionDto
+    public function toDto(): PostReactionUpdateDto
     {
-        return new PostUpdateReactionDto(
+        return new PostReactionUpdateDto(
             id: $this->validated('id'),
             reactionType: $this->validated('reaction_type'),
         );
