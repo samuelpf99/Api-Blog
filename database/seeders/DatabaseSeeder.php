@@ -22,7 +22,7 @@ class DatabaseSeeder extends Seeder
         $author = Role::firstOrCreate(['name' =>  UserRole::Author]);
         $admin = Role::firstOrCreate(['name' => UserRole::Admin]);
 
-        foreach (UserPermission::all() as $value) {
+        foreach (UserPermission::arrayNames() as $value) {
             Permission::firstOrCreate(['name' => $value]);
         }
 

@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 
-#[Middleware('auth:sanctum', except: ['login'])]
+// #[Middleware('auth:sanctum', except: ['login'])]
 class AuthController extends BaseController
 {
     public function __construct(
@@ -33,7 +33,7 @@ class AuthController extends BaseController
         return HttpResponseHelper::success(message: 'User registered successfully', status: Response::HTTP_CREATED);
     }
 
-    public function login(UserLoginRequest $request)
+    public function login( UserLoginRequest $request)
     {
         $dto = $request->toDto();
         $result = $this->userLoginAction->execute($dto);

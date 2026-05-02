@@ -2,6 +2,7 @@
 
 namespace App\Modules\Post\Dtos;
 
+use App\Models\Post;
 use App\Modules\Shared\Base\BaseDto;
 
 class PostUpdateDto extends BaseDto
@@ -11,8 +12,13 @@ class PostUpdateDto extends BaseDto
         public readonly ?string $title,
         public readonly ?string $content,
         public readonly ?string $state,
-        public readonly ?string $authorId
-    ) {}
+        public readonly ?int $authorId,
+        public readonly ?int $categoryId,
+        public readonly ?array $tags,
+        public ?int $_authorId = null
+    ) {
+        $this->_authorId = Post::select('author_id')->findOrFail($this->id)->author_id;
+    }
 
     public static function fromArray(array $data): self
     {
@@ -22,6 +28,8 @@ class PostUpdateDto extends BaseDto
             content: $data['content'] ?? null,
             state: $data['state'] ?? null,
             authorId: $data['author_id'] ?? null,
+            categoryId: $data['category_id'] ?? null,
+            tags: $data['tags'] ?? null
         );
     }
 
@@ -32,8 +40,10 @@ class PostUpdateDto extends BaseDto
             'content' => $this->content,
             'state' => $this->state,
             'author_id' => $this->authorId,
+            'category_id' => $this->categoryId,
+            'tags' => $this->tags
         ];
 
-        return array_filter($data, fn ($v) => ! is_null($v));
+        return array_filter($data, fn($v) => ! is_null($v));
     }
 }

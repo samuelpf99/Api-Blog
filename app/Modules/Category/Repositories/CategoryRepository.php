@@ -63,7 +63,7 @@ class CategoryRepository extends BaseRepository implements CatchExceptionInterfa
         });
     }
 
-    public function update(BaseDto|CategoryUpdateDto $dto): Model
+    public function update(BaseDto|CategoryUpdateDto $dto): bool
     {
 
         return $this->catchException(function () use ($dto) {

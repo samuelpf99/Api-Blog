@@ -76,7 +76,7 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
         });
     }
 
-    public function update(BaseDto|UserUpdateDto $dto): User
+    public function update(BaseDto|UserUpdateDto $dto): bool
     {
 
         return $this->catchException(function () use ($dto) {

@@ -66,7 +66,7 @@ class CommentRepository extends BaseRepository implements CatchExceptionInterfac
         });
     }
 
-    public function update(BaseDto|CommentUpdateDto $dto): Model
+    public function update(BaseDto|CommentUpdateDto $dto): bool
     {
 
         return $this->catchException(function () use ($dto) {

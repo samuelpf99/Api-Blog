@@ -1,6 +1,6 @@
 <?php
 
-use App\Modules\Post\Enums\PostReactionType;
+use App\Modules\PostReaction\Enums\PostReactionType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;

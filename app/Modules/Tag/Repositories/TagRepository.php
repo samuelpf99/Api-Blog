@@ -64,7 +64,7 @@ class TagRepository extends BaseRepository implements CatchExceptionInterface, R
         });
     }
 
-    public function update(BaseDto|TagUpdateDto $dto): Model
+    public function update(BaseDto|TagUpdateDto $dto): bool
     {
 
         return $this->catchException(function () use ($dto) {

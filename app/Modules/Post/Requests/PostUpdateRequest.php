@@ -31,6 +31,8 @@ class PostUpdateRequest extends BaseFormRequest
             'content' => $this->input('content') ?? null,
             'state' => $this->input('state') ?? null,
             'author_id' => $this->input('author_id') ?? null,
+            'category_id' => $this->input('category_id') ?? null,
+            'tags' => $this->input('tags') ?? null
         ];
     }
 
@@ -42,6 +44,9 @@ class PostUpdateRequest extends BaseFormRequest
             'content' => 'nullable|string',
             'state' => 'nullable|string|max:10',
             'author_id' => 'nullable|integer|exists:users,id',
+            'category_id' => 'nullable|integer|exists:categories,id',
+            'tags' => 'nullable|array',
+            'tags.*' => 'exists:tags,id'
         ];
     }
 
@@ -52,9 +57,13 @@ class PostUpdateRequest extends BaseFormRequest
                 ! $this->filled('title') &&
                 ! $this->filled('content') &&
                 ! $this->filled('state') &&
-                ! $this->filled('author_id')
+                ! $this->filled('author_id') &&
+                ! $this->filled('category_id') &&
+                ! $this->filled('tags')
+
+
             ) {
-                $validator->errors()->add('fields', 'You have to send at least: title, content, state or author_id.');
+                $validator->errors()->add('fields', 'You have to send at least: title, content, state, tags, category_id or author_id.');
             }
         });
     }
@@ -68,6 +77,8 @@ class PostUpdateRequest extends BaseFormRequest
             content: $this->validated('content'),
             state: $this->validated('state'),
             authorId: $this->validated('author_id'),
+            categoryId: $this->validated('category_id'),
+            tags: $this->validated('tags'),
         );
     }
 }

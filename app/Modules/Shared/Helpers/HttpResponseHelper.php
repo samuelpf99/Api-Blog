@@ -8,7 +8,7 @@ use Illuminate\Http\JsonResponse;
 
 class HttpResponseHelper
 {
-    public static function success(?string $message = null, Model|array|Collection|null $data = null, int $status = 200): JsonResponse
+    public static function success(?string $message = null, Model|array|Collection|null|bool $data = null, int $status = 200): JsonResponse
     {
 
         return response()->json(['success' => true, 'message' => $message, 'data' => $data], $status);

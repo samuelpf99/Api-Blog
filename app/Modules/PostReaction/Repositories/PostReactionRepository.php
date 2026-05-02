@@ -68,7 +68,7 @@ class PostReactionRepository extends BaseRepository implements CatchExceptionInt
         );
     }
 
-    public function update(BaseDto|PostReactionUpdateDto $dto): Model
+    public function update(BaseDto|PostReactionUpdateDto $dto): bool
     {
 
         return $this->catchException(function () use ($dto) {

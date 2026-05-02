@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Post\Enums;
+namespace App\Modules\PostReaction\Enums;
 
 enum PostReactionType: string
 {

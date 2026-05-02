@@ -7,6 +7,7 @@ use App\Modules\Post\Dtos\PostCreateDto;
 use App\Modules\Post\Dtos\PostDeleteDto;
 use App\Modules\Post\Dtos\PostGetAllDto;
 use App\Modules\Post\Dtos\PostGetDto;
+use App\Modules\Post\Dtos\PostTagsDto;
 use App\Modules\Post\Dtos\PostUpdateDto;
 use App\Modules\Post\Exceptions\PostRepositoryException;
 use App\Modules\Shared\Base\BaseDto;
@@ -14,11 +15,12 @@ use App\Modules\Shared\Base\BaseRepository;
 use App\Modules\Shared\Contracts\CatchExceptionInterface;
 use App\Modules\Shared\Contracts\RepositoryInterface;
 use Closure;
+use DB;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Throwable;
 
-class PostRepository extends BaseRepository implements CatchExceptionInterface, RepositoryInterface
+final class PostRepository extends BaseRepository implements CatchExceptionInterface, RepositoryInterface
 {
     public function __construct(Post $model)
     {
@@ -29,7 +31,6 @@ class PostRepository extends BaseRepository implements CatchExceptionInterface, 
     {
         return $this->catchException(function () use ($dto) {
             $post = Post::with($dto->with)->withCount($dto->counts)->findOrFail($dto->id);
-
             return $post;
         });
     }
@@ -48,13 +49,18 @@ class PostRepository extends BaseRepository implements CatchExceptionInterface, 
     {
 
         return $this->catchException(function () use ($dto) {
+            return DB::transaction(function () use ($dto) {
+                $post = Post::create([
+                    'title' => $dto->title,
+                    'content' => $dto->content,
+                    'state' => $dto->state,
+                    'author_id' => $dto->authorId,
+                    'category_id' => $dto->categoryId
+                ]);
 
-            return Post::create([
-                'title' => $dto->title,
-                'content' => $dto->content,
-                'state' => $dto->state,
-                'author_id' => $dto->authorId,
-            ]);
+                $this->addTags($post, $dto->tags);
+                return $post;
+            });
         });
     }
 
@@ -69,16 +75,40 @@ class PostRepository extends BaseRepository implements CatchExceptionInterface, 
         );
     }
 
-    public function update(BaseDto|PostUpdateDto $dto): Model
+    public function update(BaseDto|PostUpdateDto $dto): bool
     {
 
         return $this->catchException(function () use ($dto) {
-            $post = Post::findOrFail($dto->id);
-
-            return $post->update(
-                $dto->toArray(),
-            );
+            return DB::transaction(function () use ($dto) {
+                $post = Post::findOrFail($dto->id);
+                $this->updateTags($post, $dto->tags);
+                return $post->update(
+                    $dto->toArray(),
+                );
+            });
         });
+    }
+
+    protected function addTags(Post $post, array $tags)
+    {
+        if (is_null($tags)) {
+            return;
+        }
+        $post->tags()->attach($tags);
+    }
+    protected function deleteTags(Post $post, array $tags)
+    {
+        if (is_null($tags)) {
+            return;
+        }
+        return $post->tags()->detach($tags);
+    }
+    protected function updateTags(Post $post, array $tags)
+    {
+        if (is_null($tags)) {
+            return;
+        }
+        return $post->tags()->sync($tags);
     }
 
     public function catchException(Closure $operation)
@@ -86,7 +116,7 @@ class PostRepository extends BaseRepository implements CatchExceptionInterface, 
         try {
             return $operation();
         } catch (Throwable $e) {
-            throw new PostRepositoryException('Error in '.$this::class, previous: $e);
+            throw new PostRepositoryException('Error in ' . $this::class, previous: $e);
         }
     }
 }

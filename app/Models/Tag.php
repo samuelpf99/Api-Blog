@@ -40,6 +40,8 @@ class Tag extends Model
 
     public static array $filters = [
         'name' => Operator::Equal,
+        'created_at' => Operator::Equal,
+        'updated_at' => Operator::Equal
     ];
 
     public function posts(): BelongsToMany

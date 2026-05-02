@@ -28,6 +28,8 @@ class PostCreateRequest extends BaseFormRequest
             'content' => $this->json('content') ?? null,
             'state' => $this->json('state') ?? null,
             'author_id' => $this->json('author_id') ?? null,
+            'category_id' => $this->json('category_id') ?? null,
+            'tags' => $this->input('tags') ?? null
         ];
     }
 
@@ -38,6 +40,9 @@ class PostCreateRequest extends BaseFormRequest
             'content' => 'required|string',
             'state' => 'required|string|max:10',
             'author_id' => 'required|integer|exists:users,id',
+            'category_id' => 'nullable|integer|exists:categories,id',
+            'tags' => 'nullable|array',
+            'tags.*' => 'exists:tags,id'
         ];
     }
 
@@ -48,6 +53,8 @@ class PostCreateRequest extends BaseFormRequest
             content: $this->validated('content'),
             state: $this->validated('state'),
             authorId: $this->validated('author_id'),
+            categoryId: $this->validated('category_id'),
+            tags: $this->validated('tags'),
         );
     }
 }

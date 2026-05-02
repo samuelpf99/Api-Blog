@@ -14,7 +14,7 @@ interface RepositoryInterface
 
     public function create(BaseDto $dto): ?Model;
 
-    public function update(BaseDto $dto): Model;
+    public function update(BaseDto $dto): bool;
 
     public function delete(BaseDto $dto): bool;
 }
