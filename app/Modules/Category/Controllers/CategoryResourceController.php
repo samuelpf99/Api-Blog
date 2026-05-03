@@ -48,6 +48,7 @@ class CategoryResourceController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, CategoryGates::UPDATE);
         $this->categoryRepository->update($dto);
+
         return HttpResponseHelper::success(message: 'Category updated successfully');
     }
 

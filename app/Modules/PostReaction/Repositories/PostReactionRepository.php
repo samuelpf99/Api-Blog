@@ -15,7 +15,6 @@ use App\Modules\Shared\Contracts\CatchExceptionInterface;
 use App\Modules\Shared\Contracts\RepositoryInterface;
 use Closure;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 use Throwable;
 
 class PostReactionRepository extends BaseRepository implements CatchExceptionInterface, RepositoryInterface
@@ -62,6 +61,7 @@ class PostReactionRepository extends BaseRepository implements CatchExceptionInt
         return $this->catchException(
             function () use ($dto) {
                 $post = PostReaction::findOrFail($dto->id);
+
                 return $post->delete();
             }
         );
@@ -84,7 +84,7 @@ class PostReactionRepository extends BaseRepository implements CatchExceptionInt
         try {
             return $operation();
         } catch (Throwable $e) {
-            throw new PostReactionRepositoryException('Error in ' . $this::class, previous: $e);
+            throw new PostReactionRepositoryException('Error in '.$this::class, previous: $e);
         }
     }
 }

@@ -50,6 +50,7 @@ class PostResourceController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, PostGates::UPDATE, $dto->_authorId);
         $this->postRepository->update($dto);
+
         return HttpResponseHelper::success(message: 'Post updated successfully');
     }
 

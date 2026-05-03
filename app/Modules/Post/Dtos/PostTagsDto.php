@@ -29,7 +29,7 @@ class PostTagsDto extends BaseDto
     {
         return [
             'id' => $this->id,
-            'tags' => $this->tags
+            'tags' => $this->tags,
         ];
     }
 }

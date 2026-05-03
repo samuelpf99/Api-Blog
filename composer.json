@@ -18,6 +18,7 @@
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^3.7",
         "fakerphp/faker": "^1.23",
+        "larastan/larastan": "^3.9",
         "laravel/pail": "^1.2.2",
         "laravel/pint": "^1.29",
         "laravel/sail": "^1.41",
@@ -40,7 +41,7 @@
         }
     },
     "scripts": {
-        "analyze": "vendor/bin/phpstan analyse --memory-limit 500M app --level=1",
+        "analyse": "vendor/bin/phpstan analyse --memory-limit 500M app --level=1",
         "format": "./vendor/bin/pint app",
         "setup": [
             "composer install",

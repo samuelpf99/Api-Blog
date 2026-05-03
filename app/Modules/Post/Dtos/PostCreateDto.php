@@ -35,7 +35,7 @@ class PostCreateDto extends BaseDto
             'state' => $this->state,
             'author_id' => $this->authorId,
             'category_id' => $this->categoryId,
-            'tags' => $this->tags
+            'tags' => $this->tags,
         ];
     }
 }

@@ -29,7 +29,7 @@ class PostCreateRequest extends BaseFormRequest
             'state' => $this->json('state') ?? null,
             'author_id' => $this->json('author_id') ?? null,
             'category_id' => $this->json('category_id') ?? null,
-            'tags' => $this->input('tags') ?? null
+            'tags' => $this->input('tags') ?? null,
         ];
     }
 
@@ -42,7 +42,7 @@ class PostCreateRequest extends BaseFormRequest
             'author_id' => 'required|integer|exists:users,id',
             'category_id' => 'nullable|integer|exists:categories,id',
             'tags' => 'nullable|array',
-            'tags.*' => 'exists:tags,id'
+            'tags.*' => 'exists:tags,id',
         ];
     }
 

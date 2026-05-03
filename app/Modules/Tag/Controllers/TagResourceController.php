@@ -50,6 +50,7 @@ class TagResourceController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, TagGates::UPDATE);
         $this->tagRepository->update($dto);
+
         return HttpResponseHelper::success(message: 'Tag updated successfully');
     }
 

@@ -41,9 +41,9 @@ class PostUpdateDto extends BaseDto
             'state' => $this->state,
             'author_id' => $this->authorId,
             'category_id' => $this->categoryId,
-            'tags' => $this->tags
+            'tags' => $this->tags,
         ];
 
-        return array_filter($data, fn($v) => ! is_null($v));
+        return array_filter($data, fn ($v) => ! is_null($v));
     }
 }

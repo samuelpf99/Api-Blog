@@ -50,6 +50,7 @@ class CommentResourceController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, CommentGates::UPDATE, $dto->_authorId);
         $this->commentRepository->update($dto);
+
         return HttpResponseHelper::success(message: 'Comment updated successfully');
     }
 

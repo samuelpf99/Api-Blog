@@ -15,7 +15,6 @@ use App\Modules\Tag\Dtos\TagUpdateDto;
 use App\Modules\Tag\Exceptions\TagRepositoryException;
 use Closure;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 use Throwable;
 
 class TagRepository extends BaseRepository implements CatchExceptionInterface, RepositoryInterface

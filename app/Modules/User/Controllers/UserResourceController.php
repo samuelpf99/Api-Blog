@@ -49,6 +49,7 @@ class UserResourceController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, UserGates::UPDATE, $dto->id);
         $this->userRepository->update($dto);
+
         return HttpResponseHelper::success(message: 'User updated successfully');
     }
 

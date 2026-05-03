@@ -7,7 +7,6 @@ use App\Modules\Post\Dtos\PostCreateDto;
 use App\Modules\Post\Dtos\PostDeleteDto;
 use App\Modules\Post\Dtos\PostGetAllDto;
 use App\Modules\Post\Dtos\PostGetDto;
-use App\Modules\Post\Dtos\PostTagsDto;
 use App\Modules\Post\Dtos\PostUpdateDto;
 use App\Modules\Post\Exceptions\PostRepositoryException;
 use App\Modules\Shared\Base\BaseDto;
@@ -17,7 +16,6 @@ use App\Modules\Shared\Contracts\RepositoryInterface;
 use Closure;
 use DB;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 use Throwable;
 
 final class PostRepository extends BaseRepository implements CatchExceptionInterface, RepositoryInterface
@@ -31,6 +29,7 @@ final class PostRepository extends BaseRepository implements CatchExceptionInter
     {
         return $this->catchException(function () use ($dto) {
             $post = Post::with($dto->with)->withCount($dto->counts)->findOrFail($dto->id);
+
             return $post;
         });
     }
@@ -55,10 +54,11 @@ final class PostRepository extends BaseRepository implements CatchExceptionInter
                     'content' => $dto->content,
                     'state' => $dto->state,
                     'author_id' => $dto->authorId,
-                    'category_id' => $dto->categoryId
+                    'category_id' => $dto->categoryId,
                 ]);
 
                 $this->addTags($post, $dto->tags);
+
                 return $post;
             });
         });
@@ -69,6 +69,7 @@ final class PostRepository extends BaseRepository implements CatchExceptionInter
         return $this->catchException(
             function () use ($dto) {
                 $post = Post::findOrFail($dto->id);
+
                 return $post->delete();
             }
         );
@@ -84,6 +85,7 @@ final class PostRepository extends BaseRepository implements CatchExceptionInter
                     $dto->toArray(),
                 );
                 $this->updateTags($post, $dto->tags);
+
                 return $updated;
             });
         });
@@ -96,18 +98,22 @@ final class PostRepository extends BaseRepository implements CatchExceptionInter
         }
         $post->tags()->attachOrFail($tags);
     }
+
     protected function deleteTags(Post $post, array $tags)
     {
         if (is_null($tags)) {
             return;
         }
+
         return $post->tags()->detachOrFail($tags);
     }
+
     protected function updateTags(Post $post, array $tags)
     {
         if (is_null($tags)) {
             return;
         }
+
         return $post->tags()->syncOrFail($tags);
     }
 
@@ -116,7 +122,7 @@ final class PostRepository extends BaseRepository implements CatchExceptionInter
         try {
             return $operation();
         } catch (Throwable $e) {
-            throw new PostRepositoryException('Error in ' . $this::class, previous: $e);
+            throw new PostRepositoryException('Error in '.$this::class, previous: $e);
         }
     }
 }

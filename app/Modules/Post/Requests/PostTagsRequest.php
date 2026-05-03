@@ -25,7 +25,7 @@ class PostGetRequest extends BaseFormRequest
     {
         return [
             'id' => $this->route('id') ?? null,
-            'tags' => $this->json('tags') ?? null
+            'tags' => $this->json('tags') ?? null,
         ];
     }
 
@@ -34,7 +34,7 @@ class PostGetRequest extends BaseFormRequest
         return [
             'id' => 'required|integer|exists:posts,id',
             'tags' => 'required|array',
-            'tags.*' => 'exists:tags,id'
+            'tags.*' => 'exists:tags,id',
         ];
     }
 

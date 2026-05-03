@@ -34,7 +34,7 @@ class PostReactionUpdateRequest extends BaseFormRequest
     {
         return [
             'id' => 'required|integer|exists:post_reactions,id',
-            'reaction_type' => 'required|in:' . implode(',', PostReactionType::arrayNames()),
+            'reaction_type' => 'required|in:'.implode(',', PostReactionType::arrayNames()),
         ];
     }
 

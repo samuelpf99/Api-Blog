@@ -33,7 +33,7 @@ class AuthController extends BaseController
         return HttpResponseHelper::success(message: 'User registered successfully', status: Response::HTTP_CREATED);
     }
 
-    public function login( UserLoginRequest $request)
+    public function login(UserLoginRequest $request)
     {
         $dto = $request->toDto();
         $result = $this->userLoginAction->execute($dto);

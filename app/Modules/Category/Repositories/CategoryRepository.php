@@ -15,7 +15,6 @@ use App\Modules\Shared\Contracts\CatchExceptionInterface;
 use App\Modules\Shared\Contracts\RepositoryInterface;
 use Closure;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 use Throwable;
 
 class CategoryRepository extends BaseRepository implements CatchExceptionInterface, RepositoryInterface

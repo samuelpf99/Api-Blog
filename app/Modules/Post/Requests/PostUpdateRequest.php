@@ -32,7 +32,7 @@ class PostUpdateRequest extends BaseFormRequest
             'state' => $this->input('state') ?? null,
             'author_id' => $this->input('author_id') ?? null,
             'category_id' => $this->input('category_id') ?? null,
-            'tags' => $this->input('tags') ?? null
+            'tags' => $this->input('tags') ?? null,
         ];
     }
 
@@ -46,7 +46,7 @@ class PostUpdateRequest extends BaseFormRequest
             'author_id' => 'nullable|integer|exists:users,id',
             'category_id' => 'nullable|integer|exists:categories,id',
             'tags' => 'nullable|array',
-            'tags.*' => 'exists:tags,id'
+            'tags.*' => 'exists:tags,id',
         ];
     }
 
@@ -60,7 +60,6 @@ class PostUpdateRequest extends BaseFormRequest
                 ! $this->filled('author_id') &&
                 ! $this->filled('category_id') &&
                 ! $this->filled('tags')
-
 
             ) {
                 $validator->errors()->add('fields', 'You have to send at least: title, content, state, tags, category_id or author_id.');
