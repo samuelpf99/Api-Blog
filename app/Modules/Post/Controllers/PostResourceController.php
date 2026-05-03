@@ -49,8 +49,8 @@ class PostResourceController extends BaseController
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, PostGates::UPDATE, $dto->_authorId);
-
-        return HttpResponseHelper::success(message: 'Post updated successfully', data: $this->postRepository->update($dto));
+        $this->postRepository->update($dto);
+        return HttpResponseHelper::success(message: 'Post updated successfully');
     }
 
     public function delete(PostDeleteRequest $request)

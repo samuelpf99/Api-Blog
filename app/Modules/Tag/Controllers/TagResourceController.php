@@ -49,8 +49,8 @@ class TagResourceController extends BaseController
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, TagGates::UPDATE);
-
-        return HttpResponseHelper::success(message: 'Tag updated successfully', data: $this->tagRepository->update($dto));
+        $this->tagRepository->update($dto);
+        return HttpResponseHelper::success(message: 'Tag updated successfully');
     }
 
     public function delete(TagDeleteRequest $request)

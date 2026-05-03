@@ -47,8 +47,8 @@ class CategoryResourceController extends BaseController
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, CategoryGates::UPDATE);
-
-        return HttpResponseHelper::success(message: 'Category updated successfully', data: $this->categoryRepository->update($dto));
+        $this->categoryRepository->update($dto);
+        return HttpResponseHelper::success(message: 'Category updated successfully');
     }
 
     public function delete(CategoryDeleteRequest $request)

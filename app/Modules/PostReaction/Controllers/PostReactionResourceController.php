@@ -48,9 +48,9 @@ class PostReactionResourceController extends BaseController
     public function update(PostReactionUpdateRequest $request)
     {
         $dto = $request->toDto();
-        $this->checkIfUserCan($request, PostReactionGates::UPDATE, $dto->id);
-
-        return HttpResponseHelper::success(message: 'PostReaction updated successfully', data: $this->postReactionRepository->update($dto));
+        $this->checkIfUserCan($request, PostReactionGates::UPDATE, $dto->_authorId);
+        $this->postReactionRepository->update($dto);
+        return HttpResponseHelper::success(message: 'PostReaction updated successfully');
     }
 
     public function delete(PostReactionDeleteRequest $request)

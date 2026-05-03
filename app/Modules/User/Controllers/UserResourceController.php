@@ -48,8 +48,8 @@ class UserResourceController extends BaseController
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, UserGates::UPDATE, $dto->id);
-
-        return HttpResponseHelper::success(message: 'User updated successfully', data: $this->userRepository->update($dto));
+        $this->userRepository->update($dto);
+        return HttpResponseHelper::success(message: 'User updated successfully');
     }
 
     public function delete(UserDeleteRequest $request)
