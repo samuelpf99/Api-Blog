@@ -62,7 +62,6 @@ class PostReactionRepository extends BaseRepository implements CatchExceptionInt
         return $this->catchException(
             function () use ($dto) {
                 $post = PostReaction::findOrFail($dto->id);
-
                 return $post->delete();
             }
         );
@@ -85,7 +84,7 @@ class PostReactionRepository extends BaseRepository implements CatchExceptionInt
         try {
             return $operation();
         } catch (Throwable $e) {
-            throw new PostReactionRepositoryException('Error in '.$this::class, previous: $e);
+            throw new PostReactionRepositoryException('Error in ' . $this::class, previous: $e);
         }
     }
 }

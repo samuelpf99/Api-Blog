@@ -70,7 +70,7 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
     public function delete(BaseDto|UserDeleteDto $dto): bool
     {
         return $this->catchException(function () use ($dto) {
-            $user = User::find($dto->id);
+            $user = User::findOrFail($dto->id);
 
             return $user->delete();
         });

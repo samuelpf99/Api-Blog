@@ -2,7 +2,6 @@
 
 namespace App\Modules\PostReaction\Requests;
 
-use App\Modules\Post\Dtos\PostGetDto;
 use App\Modules\PostReaction\Dtos\PostReactionGetDto;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;

@@ -3,6 +3,7 @@
 namespace App\Modules\PostReaction\Requests;
 
 use App\Modules\Post\Dtos\PostDeleteDto;
+use App\Modules\PostReaction\Dtos\PostReactionDeleteDto;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
 
@@ -35,8 +36,8 @@ class PostReactionDeleteRequest extends BaseFormRequest
         ];
     }
 
-    public function toDto(): PostDeleteDto
+    public function toDto(): PostReactionDeleteDto
     {
-        return new PostDeleteDto(id: $this->validated('id'));
+        return new PostReactionDeleteDto(id: $this->validated('id'));
     }
 }

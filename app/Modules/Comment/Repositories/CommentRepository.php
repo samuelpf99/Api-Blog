@@ -15,7 +15,6 @@ use App\Modules\Shared\Contracts\CatchExceptionInterface;
 use App\Modules\Shared\Contracts\RepositoryInterface;
 use Closure;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 use Throwable;
 
 class CommentRepository extends BaseRepository implements CatchExceptionInterface, RepositoryInterface
@@ -71,7 +70,7 @@ class CommentRepository extends BaseRepository implements CatchExceptionInterfac
 
         return $this->catchException(function () use ($dto) {
 
-            $comment = Comment::find($dto->id);
+            $comment = Comment::findOrFail($dto->id);
 
             return $comment->update(
                 $dto->toArray(),

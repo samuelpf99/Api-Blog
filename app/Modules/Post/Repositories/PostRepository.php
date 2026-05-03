@@ -69,7 +69,6 @@ final class PostRepository extends BaseRepository implements CatchExceptionInter
         return $this->catchException(
             function () use ($dto) {
                 $post = Post::findOrFail($dto->id);
-
                 return $post->delete();
             }
         );
@@ -81,10 +80,11 @@ final class PostRepository extends BaseRepository implements CatchExceptionInter
         return $this->catchException(function () use ($dto) {
             return DB::transaction(function () use ($dto) {
                 $post = Post::findOrFail($dto->id);
-                $this->updateTags($post, $dto->tags);
-                return $post->update(
+                $updated = $post->update(
                     $dto->toArray(),
                 );
+                $this->updateTags($post, $dto->tags);
+                return $updated;
             });
         });
     }
@@ -94,21 +94,21 @@ final class PostRepository extends BaseRepository implements CatchExceptionInter
         if (is_null($tags)) {
             return;
         }
-        $post->tags()->attach($tags);
+        $post->tags()->attachOrFail($tags);
     }
     protected function deleteTags(Post $post, array $tags)
     {
         if (is_null($tags)) {
             return;
         }
-        return $post->tags()->detach($tags);
+        return $post->tags()->detachOrFail($tags);
     }
     protected function updateTags(Post $post, array $tags)
     {
         if (is_null($tags)) {
             return;
         }
-        return $post->tags()->sync($tags);
+        return $post->tags()->syncOrFail($tags);
     }
 
     public function catchException(Closure $operation)

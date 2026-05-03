@@ -2,9 +2,8 @@
 
 namespace App\Modules\PostReaction\Requests;
 
-use App\Modules\Post\Dtos\PostUpdateReactionDto;
-use App\Modules\Post\Enums\PostReactionType;
 use App\Modules\PostReaction\Dtos\PostReactionUpdateDto;
+use App\Modules\PostReaction\Enums\PostReactionType;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
 
