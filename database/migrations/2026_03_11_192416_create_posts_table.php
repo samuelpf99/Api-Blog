@@ -15,6 +15,7 @@ return new class extends Migration
         Schema::create('posts', function (Blueprint $table) {
             $table->id();
             $table->string('title');
+            $table->string('slug');
             $table->text('content');
             $table->enum('state', PostState::arrayNames());
             $table->foreignId('author_id')->constrained('users')->nullOnDelete();
