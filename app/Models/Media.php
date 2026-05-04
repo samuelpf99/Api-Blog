@@ -48,7 +48,7 @@ class Media extends Model
 {
     use Filterable;
 
-    protected $table = 'posts';
+    protected $table = 'media';
 
     protected $fillable = ['filename', 'path', 'mimetype', 'size', 'owner_id'];
 

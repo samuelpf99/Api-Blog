@@ -48,19 +48,15 @@ final class MediaRepository extends BaseRepository implements CatchExceptionInte
     {
 
         return $this->catchException(function () use ($dto) {
-            return DB::transaction(function () use ($dto) {
-                $media = Media::create([
-                    'title' => $dto->title,
-                    'content' => $dto->content,
-                    'state' => $dto->state,
-                    'author_id' => $dto->authorId,
-                    'category_id' => $dto->categoryId,
-                ]);
 
-                $this->addTags($media, $dto->tags);
-
-                return $media;
-            });
+            $media = Media::create([
+                'filename' => $dto->filename,
+                'path' => $dto->path,
+                'mimetype' => $dto->mimetype,
+                'size' => $dto->size,
+                'owner_id' => $dto->ownerId,
+            ]);
+            return $media;
         });
     }
 
@@ -79,42 +75,12 @@ final class MediaRepository extends BaseRepository implements CatchExceptionInte
     {
 
         return $this->catchException(function () use ($dto) {
-            return DB::transaction(function () use ($dto) {
-                $media = Media::findOrFail($dto->id);
-                $updated = $media->update(
-                    $dto->toArray(),
-                );
-                $this->updateTags($media, $dto->tags);
-
-                return $updated;
-            });
+            $media = Media::findOrFail($dto->id);
+            $updated = $media->update(
+                $dto->toArray(),
+            );
+            return $updated;
         });
-    }
-
-    protected function addTags(Media $media, array $tags)
-    {
-        if (is_null($tags)) {
-            return;
-        }
-        $media->tags()->attachOrFail($tags);
-    }
-
-    protected function deleteTags(Media $media, array $tags)
-    {
-        if (is_null($tags)) {
-            return;
-        }
-
-        return $media->tags()->detachOrFail($tags);
-    }
-
-    protected function updateTags(Media $media, array $tags)
-    {
-        if (is_null($tags)) {
-            return;
-        }
-
-        return $media->tags()->syncOrFail($tags);
     }
 
     public function catchException(Closure $operation)
@@ -122,7 +88,7 @@ final class MediaRepository extends BaseRepository implements CatchExceptionInte
         try {
             return $operation();
         } catch (Throwable $e) {
-            throw new MediaRepositoryException('Error in '.$this::class, previous: $e);
+            throw new MediaRepositoryException('Error in ' . $this::class, previous: $e);
         }
     }
 }

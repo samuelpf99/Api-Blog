@@ -3,6 +3,7 @@
 use App\Modules\Auth\Routes\AuthRoutes;
 use App\Modules\Category\Routes\CategoryResourceRoutes;
 use App\Modules\Comment\Routes\CommentResourceRoutes;
+use App\Modules\Media\Routes\MediaResourceRoutes;
 use App\Modules\Post\Routes\PostResourceRoutes;
 use App\Modules\PostReaction\Routes\PostReactionResourceRoutes;
 use App\Modules\Tag\Routes\TagResourceRoutes;
@@ -14,5 +15,6 @@ PostReactionResourceRoutes::load();
 CommentResourceRoutes::load();
 CategoryResourceRoutes::load();
 TagResourceRoutes::load();
+MediaResourceRoutes::load();
 
 AuthRoutes::load();

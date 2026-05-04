@@ -40,7 +40,7 @@ class MediaResourceController extends BaseController
     public function create(MediaCreateRequest $request)
     {
         $dto = $request->toDto();
-        $this->checkIfUserCan($request, MediaGates::CREATE);
+        // $this->checkIfUserCan($request, MediaGates::CREATE);
 
         return HttpResponseHelper::success(message: 'Media created successfully', data: $this->mediaRepository->create($dto), status: Response::HTTP_CREATED);
     }
@@ -48,7 +48,7 @@ class MediaResourceController extends BaseController
     public function update(MediaUpdateRequest $request)
     {
         $dto = $request->toDto();
-        $this->checkIfUserCan($request, MediaGates::UPDATE, $dto->_authorId);
+        // $this->checkIfUserCan($request, MediaGates::UPDATE, $dto->_authorId);
         $this->mediaRepository->update($dto);
 
         return HttpResponseHelper::success(message: 'Media updated successfully');
@@ -57,7 +57,7 @@ class MediaResourceController extends BaseController
     public function delete(MediaDeleteRequest $request)
     {
         $dto = $request->toDto();
-        $this->checkIfUserCan($request, MediaGates::DELETE, $dto->_authorId);
+        // $this->checkIfUserCan($request, MediaGates::DELETE, $dto->_authorId);
         $this->mediaRepository->delete($dto);
 
         return HttpResponseHelper::success(message: 'Media deleted successfully');

@@ -7,35 +7,34 @@ use App\Modules\Shared\Base\BaseDto;
 class MediaCreateDto extends BaseDto
 {
     public function __construct(
-        public readonly string $title,
-        public readonly string $content,
-        public readonly string $state,
-        public readonly int $authorId,
-        public readonly int $categoryId,
-        public readonly array $tags
+        public readonly string $filename,
+        public readonly string $path,
+        public readonly string $mimetype,
+        public readonly string $size,
+        public readonly int $ownerId,
     ) {}
 
     public static function fromArray(array $data): self
     {
         return new self(
-            title: $data['title'],
-            content: $data['content'],
-            state: $data['state'],
-            authorId: $data['author_id'],
-            categoryId: $data['category_id'],
-            tags: $data['tags']
+            filename: $data['filename'],
+            path: $data['path'],
+            mimetype: $data['mimetype'],
+            size: $data['size'],
+            ownerId: $data['owner_id'],
+
         );
     }
 
     public function toArray(): array
     {
         return [
-            'title' => $this->title,
-            'content' => $this->content,
-            'state' => $this->state,
-            'author_id' => $this->authorId,
-            'category_id' => $this->categoryId,
-            'tags' => $this->tags,
+            'filename' => $this->filename,
+            'path' => $this->path,
+            'mimetype' => $this->mimetype,
+            'size' => $this->size,
+            'owner_id' => $this->ownerId,
+
         ];
     }
 }

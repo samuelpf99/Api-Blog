@@ -24,37 +24,34 @@ class MediaCreateRequest extends BaseFormRequest
     public function addToValidationData(): array
     {
         return [
-            'title' => $this->json('title') ?? null,
-            'content' => $this->json('content') ?? null,
-            'state' => $this->json('state') ?? null,
-            'author_id' => $this->json('author_id') ?? null,
-            'category_id' => $this->json('category_id') ?? null,
-            'tags' => $this->input('tags') ?? null,
+            'filename' => $this->json('filename') ?? null,
+            'path' => $this->json('path') ?? null,
+            'mimetype' => $this->json('mimetype') ?? null,
+            'size' => $this->json('size') ?? null,
+            'owner_id' => $this->json('owner_id') ?? null,
+
         ];
     }
 
     public function addToRules(): array
     {
         return [
-            'title' => 'required|string',
-            'content' => 'required|string',
-            'state' => 'required|string|max:10',
-            'author_id' => 'required|integer|exists:users,id',
-            'category_id' => 'nullable|integer|exists:categories,id',
-            'tags' => 'nullable|array',
-            'tags.*' => 'exists:tags,id',
+            'filename' => 'required|string',
+            'path' => 'required|string',
+            'mimetype' => 'required|string',
+            'size' => 'required|string',
+            'owner_id' => 'required|integer|exists:users,id',
         ];
     }
 
     public function toDto(): MediaCreateDto
     {
         return new MediaCreateDto(
-            title: $this->validated('title'),
-            content: $this->validated('content'),
-            state: $this->validated('state'),
-            authorId: $this->validated('author_id'),
-            categoryId: $this->validated('category_id'),
-            tags: $this->validated('tags'),
+            filename: $this->validated('filename'),
+            path: $this->validated('path'),
+            mimetype: $this->validated('mimetype'),
+            size: $this->validated('size'),
+            ownerId: $this->validated('owner_id'),
         );
     }
 }

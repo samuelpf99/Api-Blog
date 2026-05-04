@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Modules\Auth\Gates\AuthGates;
 use App\Modules\Category\Gates\CategoryGates;
 use App\Modules\Comment\Gates\CommentGates;
+use App\Modules\Media\Gates\MediaGates;
 use App\Modules\Post\Gates\PostGates;
 use App\Modules\PostReaction\Gates\PostReactionGates;
 use App\Modules\Tag\Gates\TagGates;
@@ -26,7 +27,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-
         UserGates::load();
         PostGates::load();
         PostReactionGates::load();
@@ -34,5 +34,6 @@ class AppServiceProvider extends ServiceProvider
         TagGates::load();
         CommentGates::load();
         AuthGates::load();
+        MediaGates::load();
     }
 }
