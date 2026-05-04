@@ -31,7 +31,7 @@ class MediaDeleteRequest extends BaseFormRequest
     public function addToRules(): array
     {
         return [
-            'id' => 'required|integer|exists:medias,id',
+            'id' => 'required|integer|exists:media,id',
         ];
     }
 

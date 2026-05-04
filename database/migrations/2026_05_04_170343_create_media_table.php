@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('media', function (Blueprint $table) {
             $table->id();
-            $table->string('filename');
-            $table->string('path');
+            $table->string('filename')->unique();
+            $table->string('path')->unique();
             $table->string('mimetype');
             $table->string('size');
             $table->foreignId('owner_id')->constrained('users', 'id');

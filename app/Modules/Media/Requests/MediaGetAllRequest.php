@@ -27,10 +27,11 @@ class MediaGetAllRequest extends BaseFormRequest
     {
         return [
             'filters' => [
-                'title' => $this->query('title', null),
-                'content' => $this->query('content', null),
-                'state' => $this->query('state', null),
-                'author_id' => $this->query('author_id', null),
+                'filename' => $this->query('filename', null),
+                'path' => $this->query('path', null),
+                'mimetype' => $this->query('mimetype', null),
+                'size' => $this->query('size', null),
+                'owner_id' => $this->query('owner_id', null),
                 'created_at' => $this->query('created_at', null),
                 'updated_at' => $this->query('updated_at', null),
             ],
@@ -40,16 +41,17 @@ class MediaGetAllRequest extends BaseFormRequest
     public function addToRules(): array
     {
         return [
-            'filters.title' => 'string|nullable',
-            'filters.content' => 'string|nullable',
-            'filters.state' => 'string|nullable',
-            'filters.author_id' => 'string|nullable',
+            'filters.filename' => 'string|nullable',
+            'filters.path' => 'string|nullable',
+            'filters.mimetype' => 'string|nullable',
+            'filters.size' => 'string|nullable',
+            'filters.owner_id' => 'integer|nullable',
             'filters.created_at' => 'date|nullable',
             'filters.updated_at' => 'date|nullable',
         ];
     }
 
-    public function cleanNullFilters($filters)
+    public function cleanNullFilters(array $filters)
     {
         foreach ($filters as $name => $value) {
             if ($value !== null) {

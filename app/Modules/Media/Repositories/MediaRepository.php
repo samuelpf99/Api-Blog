@@ -29,7 +29,6 @@ final class MediaRepository extends BaseRepository implements CatchExceptionInte
     {
         return $this->catchException(function () use ($dto) {
             $media = Media::with($dto->with)->withCount($dto->counts)->findOrFail($dto->id);
-
             return $media;
         });
     }

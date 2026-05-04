@@ -9,9 +9,9 @@ class MediaDeleteDto extends BaseDto
 {
     public function __construct(
         public readonly int $id,
-        public ?int $_authorId = null
+        public ?int $_ownerId = null
     ) {
-        $this->_authorId = Media::select('author_id')->findOrFail($this->id)->author_id;
+        $this->_ownerId = Media::select('owner_id')->findOrFail($this->id)->owner_id;
     }
 
     public static function fromArray(array $data): self

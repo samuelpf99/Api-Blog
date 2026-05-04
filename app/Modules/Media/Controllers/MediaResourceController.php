@@ -14,7 +14,7 @@ use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 
-#[Middleware('auth:sanctum', except: ['get', 'getAll'])]
+// #[Middleware('auth:sanctum', except: ['get', 'getAll'])]
 class MediaResourceController extends BaseController
 {
     public function __construct(protected MediaRepository $mediaRepository) {}

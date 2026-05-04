@@ -11,9 +11,9 @@ class MediaGetDto extends BaseDto
         public readonly int $id,
         public readonly array $with,
         public readonly array $counts,
-        public ?int $_authorId = null
+        public ?int $_ownerId = null
     ) {
-        $this->_authorId = Media::select('author_id')->findOrFail($this->id)->author_id;
+        $this->_ownerId = Media::select('owner_id')->findOrFail($this->id)->author_id;
     }
 
     public static function fromArray(array $data): self

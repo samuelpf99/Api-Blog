@@ -9,41 +9,35 @@ class MediaUpdateDto extends BaseDto
 {
     public function __construct(
         public readonly int $id,
-        public readonly ?string $title,
-        public readonly ?string $content,
-        public readonly ?string $state,
-        public readonly ?int $authorId,
-        public readonly ?int $categoryId,
-        public readonly ?array $tags,
-        public ?int $_authorId = null
+        public readonly ?string $filename = null,
+        public readonly ?string $path = null,
+        public readonly ?string $mimetype = null,
+        public readonly ?string $size = null,
+        public ?int $_ownerId = null,
     ) {
-        $this->_authorId = Media::select('author_id')->findOrFail($this->id)->author_id;
+        $this->_ownerId = Media::select('owner_id')->findOrFail($this->id)->owner_id;
     }
 
     public static function fromArray(array $data): self
     {
         return new self(
             id: $data['id'],
-            title: $data['title'] ?? null,
-            content: $data['content'] ?? null,
-            state: $data['state'] ?? null,
-            authorId: $data['author_id'] ?? null,
-            categoryId: $data['category_id'] ?? null,
-            tags: $data['tags'] ?? null
+            filename: $data['filename'] ?? null,
+            path: $data['path'] ?? null,
+            mimetype: $data['mimetype'] ?? null,
+            size: $data['size'] ?? null,
         );
     }
 
     public function toArray(): array
     {
         $data = [
-            'title' => $this->title,
-            'content' => $this->content,
-            'state' => $this->state,
-            'author_id' => $this->authorId,
-            'category_id' => $this->categoryId,
-            'tags' => $this->tags,
+            'filename' => $this->filename,
+            'path' => $this->path,
+            'mimetype' => $this->mimetype,
+            'size' => $this->size,
         ];
 
-        return array_filter($data, fn ($v) => ! is_null($v));
+        return array_filter($data, fn($v) => ! is_null($v));
     }
 }
