@@ -27,7 +27,7 @@ class MediaUpdateRequest extends BaseFormRequest
     {
         return [
             'id' => $this->route('id') ?? null,
-            'filename' => $this->input('filename') ?? null,
+            'filename' => $this->json('filename') ?? null,
         ];
     }
 

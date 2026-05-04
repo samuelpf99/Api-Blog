@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('mimetype');
             $table->string('size');
             $table->foreignId('owner_id')->constrained('users', 'id');
+            $table->enum('uploaded', ['uploading,error,uploaded']);
             $table->timestamps();
         });
     }

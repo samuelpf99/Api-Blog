@@ -9,11 +9,8 @@ class MediaUpdateDto extends BaseDto
 {
     public function __construct(
         public readonly int $id,
-        public readonly ?string $filename = null,
-        public readonly ?string $path = null,
-        public readonly ?string $mimetype = null,
-        public readonly ?string $size = null,
-        public ?int $_ownerId = null,
+        public readonly string $filename,
+        public ?int $_ownerId = null
     ) {
         $this->_ownerId = Media::select('owner_id')->findOrFail($this->id)->owner_id;
     }
@@ -22,22 +19,14 @@ class MediaUpdateDto extends BaseDto
     {
         return new self(
             id: $data['id'],
-            filename: $data['filename'] ?? null,
-            path: $data['path'] ?? null,
-            mimetype: $data['mimetype'] ?? null,
-            size: $data['size'] ?? null,
+            filename: $data['filename'],
         );
     }
 
     public function toArray(): array
     {
-        $data = [
+        return [
             'filename' => $this->filename,
-            'path' => $this->path,
-            'mimetype' => $this->mimetype,
-            'size' => $this->size,
         ];
-
-        return array_filter($data, fn($v) => ! is_null($v));
     }
 }
