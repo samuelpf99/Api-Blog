@@ -2,7 +2,7 @@
 
 namespace App\Modules\Post\Dtos;
 
-use App\Models\PostReaction;
+use App\Models\Post;
 use App\Modules\Shared\Base\BaseDto;
 
 class PostGetDto extends BaseDto
@@ -13,7 +13,7 @@ class PostGetDto extends BaseDto
         public readonly array $counts,
         public ?int $_authorId = null
     ) {
-        $this->_authorId = PostReaction::select('author_id')->findOrFail($this->id)->author_id;
+        $this->_authorId = Post::select('author_id')->findOrFail($this->id)->author_id;
     }
 
     public static function fromArray(array $data): self

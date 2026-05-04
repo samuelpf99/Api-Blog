@@ -1,4 +1,6 @@
 # tareas #
 
 
-- Analizar que mas implementar !!!
+media
+
+crear
