@@ -9,5 +9,7 @@ final class MediaCreateAction
 
     public function __construct(protected Filesystem $fileSystem) {}
 
-    public function execute() {}
+    public function execute() {
+        
+    }
 }

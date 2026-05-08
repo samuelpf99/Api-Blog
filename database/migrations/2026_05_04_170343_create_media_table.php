@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Media\Enums\MediaState;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -18,7 +19,7 @@ return new class extends Migration
             $table->string('mimetype');
             $table->string('size');
             $table->foreignId('owner_id')->constrained('users', 'id');
-            $table->enum('uploaded', ['uploading,error,uploaded']);
+            $table->enum('state', MediaState::arrayNames());
             $table->timestamps();
         });
     }
