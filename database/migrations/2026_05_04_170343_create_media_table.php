@@ -14,7 +14,8 @@ return new class extends Migration
     {
         Schema::create('media', function (Blueprint $table) {
             $table->id();
-            $table->string('filename');
+            $table->string('filename')->unique();
+            $table->string('filename_stored');
             $table->string('url');
             $table->string('mimetype');
             $table->string('extension');

@@ -5,11 +5,11 @@ namespace App\Modules\Media\Dtos;
 use App\Modules\Shared\Base\BaseDto;
 use Auth;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class MediaCreateDto extends BaseDto
 {
-    public string $filenameStored;
+    public readonly string $filenameStored;
     public readonly string $mimetype;
     public readonly string $extension;
     public readonly int|false $size;
@@ -22,7 +22,8 @@ class MediaCreateDto extends BaseDto
         public string $filename
     ) {
         $this->extension = $file->extension();
-        $this->filename = $filename ? $filename . '.' . $this->extension : $this->file->getFilename();
+        $original =  $filename  ?? pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
+        $this->filename = Str::slug($original);
         $this->filenameStored = $file->hashName();
         $this->mimetype = $file->getMimeType();
         $this->size = $file->getSize();
@@ -45,6 +46,7 @@ class MediaCreateDto extends BaseDto
     {
         return [
             'filename' => $this->filename,
+            'filename_stored' => $this->filenameStored,
             'mimetype' => $this->mimetype,
             'extension' => $this->extension,
             'size' => $this->size,

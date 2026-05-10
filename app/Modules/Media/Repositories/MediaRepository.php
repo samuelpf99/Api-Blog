@@ -49,6 +49,7 @@ final class MediaRepository extends BaseRepository implements CatchExceptionInte
 
             $media = Media::create([
                 'filename' => $dto->filename,
+                'filename_stored' => $dto->filenameStored,
                 'url' => $dto->url,
                 'mimetype' => $dto->mimetype,
                 'extension' => $dto->extension,
