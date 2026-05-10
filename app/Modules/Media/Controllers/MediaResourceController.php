@@ -3,6 +3,7 @@
 namespace App\Modules\Media\Controllers;
 
 use App\Modules\Media\Action\MediaCreateAction;
+use App\Modules\Media\Action\MediaDeleteAction;
 use App\Modules\Media\Gates\MediaGates;
 use App\Modules\Media\Repositories\MediaRepository;
 use App\Modules\Media\Requests\MediaCreateRequest;
@@ -18,7 +19,11 @@ use Illuminate\Routing\Attributes\Controllers\Middleware;
 // #[Middleware('auth:sanctum', except: ['get', 'getAll'])]
 class MediaResourceController extends BaseController
 {
-    public function __construct(protected MediaRepository $mediaRepository, protected MediaCreateAction $mediaCreateAction) {}
+    public function __construct(
+        protected MediaRepository $mediaRepository,
+        protected MediaCreateAction $mediaCreateAction,
+        protected MediaDeleteAction $mediaDeleteAction
+    ) {}
 
     public function get(MediaGetRequest $request)
     {
@@ -59,7 +64,7 @@ class MediaResourceController extends BaseController
     {
         $dto = $request->toDto();
         // $this->checkIfUserCan($request, MediaGates::DELETE, $dto->_authorId);
-        $this->mediaRepository->delete($dto);
+        $this->mediaDeleteAction->execute($dto);
 
         return HttpResponseHelper::success(message: 'Media deleted successfully');
     }
