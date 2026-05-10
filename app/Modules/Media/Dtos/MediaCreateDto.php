@@ -22,7 +22,7 @@ class MediaCreateDto extends BaseDto
         public string $filename
     ) {
         $this->extension = $file->extension();
-        $this->filename = $filename . '.' . $this->extension ?? $this->file->getFilename();
+        $this->filename = $filename ? $filename . '.' . $this->extension : $this->file->getFilename();
         $this->filenameStored = $file->hashName();
         $this->mimetype = $file->getMimeType();
         $this->size = $file->getSize();

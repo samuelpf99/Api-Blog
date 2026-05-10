@@ -37,16 +37,16 @@ class FileSystemService implements CatchExceptionInterface
             throw new FileSystemServiceException('The file could not be stored, check you have the permissions to read and write');
         });
     }
-    // public function destroy(string $fileName, string $folder)
-    // {
-    //     return $this->catchException(function () use ($fileName) {
-    //         $deleted = $this->storage::disk('public')->delete('files/' . $fileName);
-    //         if ($deleted) {
-    //             return true;
-    //         }
-    //         throw new Exception('The file could not be deleted, check you have the permissions to read and write');
-    //     });
-    // }
+    public function destroy(string $filename, string $folder = 'uploads', string $disk = 'public'): true
+    {
+        return $this->catchException(function () use ($disk, $filename, $folder) {
+            $deleted = $this->storage::disk($disk)->delete("$folder/" . $filename);
+            if ($deleted) {
+                return true;
+            }
+            throw new FileSystemServiceException('The file could not be deleted, check you have the permissions to read and write');
+        });
+    }
     // public function genDownloadUrl(string $fileName)
     // {
     //     return $this->catchException(function () use ($fileName) {

@@ -78,7 +78,7 @@ final class MediaRepository extends BaseRepository implements CatchExceptionInte
         return $this->catchException(function () use ($dto) {
             $media = Media::findOrFail($dto->id);
             $updated = $media->update(
-                $dto->toArray(),
+                ['filename' => $dto->filename . '.' . $media->extension],
             );
             return $updated;
         });

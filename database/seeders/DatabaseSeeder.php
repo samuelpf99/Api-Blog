@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\User;
 use App\Modules\User\Enums\UserPermission;
 use App\Modules\User\Enums\UserRole;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -29,5 +30,13 @@ class DatabaseSeeder extends Seeder
         $reader->syncPermissions(UserPermission::reader());
         $author->syncPermissions(UserPermission::author());
         $admin->syncPermissions(UserPermission::admin());
+
+        $adminUser = User::factory()->create(['name' => 'admin', 'email' => 'admin@example.com', 'password' => 'admin123']);
+        $readerUser =  User::factory()->create(['name' => 'reader', 'email' => 'reader@example.com', 'password' => 'reader123']);
+        $authorUser = User::factory()->create(['name' => 'author', 'email' => 'author@example.com', 'password' => 'author123']);
+
+        $adminUser->assignRole($admin->name);
+        $readerUser->assignRole($reader->name);
+        $authorUser->assignRole($author->name);
     }
 }
