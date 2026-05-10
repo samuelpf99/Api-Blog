@@ -50,15 +50,17 @@ class Media extends Model
 
     protected $table = 'media';
 
-    protected $fillable = ['filename', 'path', 'mimetype', 'size', 'owner_id'];
+    protected $fillable = ['filename', 'url', 'mimetype', 'extension', 'size', 'dimension', 'owner_id'];
 
     public static array $relationNames = [];
 
     public static array $filters = [
         'filename' => Operator::Equal,
-        'path' => Operator::Equal,
+        'url' => Operator::Equal,
         'mimetype' => Operator::Equal,
+        'extension' => Operator::Equal,
         'size' => Operator::Equal,
+        'dimension' => Operator::Equal,
         'owner_id' => Operator::Equal,
         'created_at' => Operator::Equal,
         'updated_at' => Operator::Equal,

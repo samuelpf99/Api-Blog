@@ -15,11 +15,13 @@ return new class extends Migration
         Schema::create('media', function (Blueprint $table) {
             $table->id();
             $table->string('filename')->unique();
-            $table->string('path')->unique();
+            $table->string('url')->unique();
             $table->string('mimetype');
+            $table->string('extension');
             $table->string('size');
+            $table->string('dimension');
             $table->foreignId('owner_id')->constrained('users', 'id');
-            $table->enum('state', MediaState::arrayNames());
+            // $table->enum('state', MediaState::arrayNames());
             $table->timestamps();
         });
     }

@@ -24,11 +24,9 @@ class MediaCreateRequest extends BaseFormRequest
     public function addToValidationData(): array
     {
         return [
-            'filename' => $this->json('filename') ?? null,
-            'path' => $this->json('path') ?? null,
-            'mimetype' => $this->json('mimetype') ?? null,
-            'size' => $this->json('size') ?? null,
-            'owner_id' => $this->json('owner_id') ?? null,
+
+            'file' => $this->file('file') ?? null,
+            'filename' => $this->input('filename') ?? null,
 
         ];
     }
@@ -36,22 +34,16 @@ class MediaCreateRequest extends BaseFormRequest
     public function addToRules(): array
     {
         return [
-            'filename' => 'required|string',
-            'path' => 'required|string',
-            'mimetype' => 'required|string',
-            'size' => 'required|string',
-            'owner_id' => 'required|integer|exists:users,id',
+            'file' => 'required|file|mimes:jpg,png,pdf|max:2048',
+            'filename' => 'nullable|string|max:255|unique:media,filename'
         ];
     }
 
     public function toDto(): MediaCreateDto
     {
         return new MediaCreateDto(
-            filename: $this->validated('filename'),
-            path: $this->validated('path'),
-            mimetype: $this->validated('mimetype'),
-            size: $this->validated('size'),
-            ownerId: $this->validated('owner_id'),
+            file: $this->validated('file'),
+            filename: $this->validated('filename')
         );
     }
 }

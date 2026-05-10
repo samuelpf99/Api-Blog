@@ -27,7 +27,7 @@ class AuthController extends BaseController
     {
 
         $dto = $request->toDto();
-        $this->checkIfUserCan($request, AuthGates::REGISTER);
+        // $this->checkIfUserCan($request, AuthGates::REGISTER);
         $result = $this->userRegisterAction->execute($dto);
 
         return HttpResponseHelper::success(message: 'User registered successfully', status: Response::HTTP_CREATED);

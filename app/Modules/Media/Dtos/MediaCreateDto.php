@@ -3,25 +3,40 @@
 namespace App\Modules\Media\Dtos;
 
 use App\Modules\Shared\Base\BaseDto;
+use Auth;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 class MediaCreateDto extends BaseDto
 {
+    public string $filenameStored;
+    public readonly string $mimetype;
+    public readonly string $extension;
+    public readonly int|false $size;
+    public readonly string $dimension;
+    public readonly int|null $ownerId;
+    public string $url;
+
     public function __construct(
-        public readonly string $filename,
-        public readonly string $path,
-        public readonly string $mimetype,
-        public readonly string $size,
-        public readonly int $ownerId,
-    ) {}
+        public readonly UploadedFile $file,
+        public string $filename
+    ) {
+        $this->extension = $file->extension();
+        $this->filename = $filename . '.' . $this->extension ?? $this->file->getFilename();
+        $this->filenameStored = $file->hashName();
+        $this->mimetype = $file->getMimeType();
+        $this->size = $file->getSize();
+        $this->dimension = json_encode($file->dimensions());
+        $this->ownerId = Auth::id();
+        $this->url = asset('storage/uploads/' . $this->filenameStored);
+    }
 
     public static function fromArray(array $data): self
     {
         return new self(
-            filename: $data['filename'],
-            path: $data['path'],
-            mimetype: $data['mimetype'],
-            size: $data['size'],
-            ownerId: $data['owner_id'],
+            file: $data['file'],
+            filename: $data['filename']
+
 
         );
     }
@@ -30,10 +45,12 @@ class MediaCreateDto extends BaseDto
     {
         return [
             'filename' => $this->filename,
-            'path' => $this->path,
             'mimetype' => $this->mimetype,
+            'extension' => $this->extension,
             'size' => $this->size,
+            'dimension' => $this->dimension,
             'owner_id' => $this->ownerId,
+            'url' => $this->url,
 
         ];
     }

@@ -2,6 +2,7 @@
 
 namespace App\Modules\Media\Controllers;
 
+use App\Modules\Media\Action\MediaCreateAction;
 use App\Modules\Media\Gates\MediaGates;
 use App\Modules\Media\Repositories\MediaRepository;
 use App\Modules\Media\Requests\MediaCreateRequest;
@@ -17,7 +18,7 @@ use Illuminate\Routing\Attributes\Controllers\Middleware;
 // #[Middleware('auth:sanctum', except: ['get', 'getAll'])]
 class MediaResourceController extends BaseController
 {
-    public function __construct(protected MediaRepository $mediaRepository) {}
+    public function __construct(protected MediaRepository $mediaRepository, protected MediaCreateAction $mediaCreateAction) {}
 
     public function get(MediaGetRequest $request)
     {
@@ -42,7 +43,7 @@ class MediaResourceController extends BaseController
         $dto = $request->toDto();
         // $this->checkIfUserCan($request, MediaGates::CREATE);
 
-        return HttpResponseHelper::success(message: 'Media created successfully', data: $this->mediaRepository->create($dto), status: Response::HTTP_CREATED);
+        return HttpResponseHelper::success(message: 'Media created successfully', data: $this->mediaCreateAction->execute($dto), status: Response::HTTP_CREATED);
     }
 
     public function update(MediaUpdateRequest $request)
