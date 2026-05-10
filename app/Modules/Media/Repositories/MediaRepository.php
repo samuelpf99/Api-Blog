@@ -14,7 +14,6 @@ use App\Modules\Shared\Base\BaseRepository;
 use App\Modules\Shared\Contracts\CatchExceptionInterface;
 use App\Modules\Shared\Contracts\RepositoryInterface;
 use Closure;
-use DB;
 use Illuminate\Database\Eloquent\Collection;
 use Throwable;
 
@@ -61,13 +60,13 @@ final class MediaRepository extends BaseRepository implements CatchExceptionInte
         });
     }
 
-    public function delete(BaseDto|MediaDeleteDto $dto): bool
+    public function delete(BaseDto|MediaDeleteDto $dto): Media
     {
         return $this->catchException(
             function () use ($dto) {
                 $media = Media::findOrFail($dto->id);
-
-                return $media->delete();
+                $media->delete();
+                return $media;
             }
         );
     }
@@ -78,7 +77,7 @@ final class MediaRepository extends BaseRepository implements CatchExceptionInte
         return $this->catchException(function () use ($dto) {
             $media = Media::findOrFail($dto->id);
             $updated = $media->update(
-                ['filename' => $dto->filename . '.' . $media->extension],
+                $dto->toArray()
             );
             return $updated;
         });

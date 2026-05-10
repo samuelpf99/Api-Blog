@@ -71,4 +71,8 @@ class Media extends Model
     {
         return $this->hasOne(User::class, 'id', 'owner_id');
     }
+    public function getFilenameWithExtAttribute(): string
+    {
+        return "{$this->filename}.{$this->extension}";
+    }
 }

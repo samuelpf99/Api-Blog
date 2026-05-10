@@ -14,7 +14,9 @@ final class MediaDeleteAction
 
     public function execute(MediaDeleteDto $dto)
     {
-        $this->mediaRepository->delete($dto);
-        return  $this->fileSystemService->destroy(filename: $dto->filename);
+        $mediaDeleted = $this->mediaRepository->delete($dto);
+        if ($mediaDeleted) {
+            return $this->fileSystemService->destroy(filename: $mediaDeleted->filename);
+        }
     }
 }
