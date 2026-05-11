@@ -8,5 +8,4 @@ uploading, error, uploaded
 4 - no ocurrio un error se actualiza como uploaded y se devuelve un mensaje al usuario
 
 [] La validacion de unique en el MediaCreateRequest no esta funcionando
-[] Anadir un midleware que coloque el role guest a los usuarios no autenticados
 [] Anadir el modulo de roles y permisos (en duda)
