@@ -23,25 +23,29 @@ final class MediaGates implements LoaderInterface
     {
         Gate::define(self::GET_ALL, function (User $authUser) {
             return true;
+            // $authUser->hasPermissionTo(UserPermission::MEDIA_READ_ANY) ||
+            // $authUser->id == $id;
         });
 
         Gate::define(self::GET, function (User $authUser, int $id) {
-            return true;
+            return
+                $authUser->hasPermissionTo(UserPermission::MEDIA_READ_ANY) ||
+                $authUser->id == $id;
         });
 
         Gate::define(self::CREATE, function (User $authUser) {
-            return $authUser->hasPermissionTo(UserPermission::POST_CREATE);
+            return $authUser->hasPermissionTo(UserPermission::MEDIA_CREATE);
         });
 
         Gate::define(self::UPDATE, function (User $authUser, int $id) {
             return
-                $authUser->hasPermissionTo(UserPermission::POST_UPDATE_ANY) ||
+                $authUser->hasPermissionTo(UserPermission::MEDIA_UPDATE_ANY) ||
                 $authUser->id == $id;
         });
 
         Gate::define(self::DELETE, function (User $authUser, int $id) {
             return
-                $authUser->hasPermissionTo(UserPermission::POST_DELETE_ANY) ||
+                $authUser->hasPermissionTo(UserPermission::MEDIA_DELETE_ANY) ||
                 $authUser->id == $id;
         });
     }

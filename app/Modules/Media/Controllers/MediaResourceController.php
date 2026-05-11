@@ -16,7 +16,7 @@ use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 
-// #[Middleware('auth:sanctum', except: ['get', 'getAll'])]
+#[Middleware('auth:sanctum', except: ['get', 'getAll'])]
 class MediaResourceController extends BaseController
 {
     public function __construct(
@@ -30,7 +30,7 @@ class MediaResourceController extends BaseController
 
         $dto = $request->toDto();
 
-        // $this->checkIfUserCan($request, MediaGates::GET, $dto->_authorId);
+        // $this->checkIfUserCan($request, MediaGates::GET, $dto->_ownerId);
         return HttpResponseHelper::success(message: 'Media found successfully', data: $this->mediaRepository->get($dto));
     }
 
@@ -46,7 +46,7 @@ class MediaResourceController extends BaseController
     public function create(MediaCreateRequest $request)
     {
         $dto = $request->toDto();
-        // $this->checkIfUserCan($request, MediaGates::CREATE);
+        $this->checkIfUserCan($request, MediaGates::CREATE);
 
         return HttpResponseHelper::success(message: 'Media created successfully', data: $this->mediaCreateAction->execute($dto), status: Response::HTTP_CREATED);
     }
@@ -54,7 +54,7 @@ class MediaResourceController extends BaseController
     public function update(MediaUpdateRequest $request)
     {
         $dto = $request->toDto();
-        // $this->checkIfUserCan($request, MediaGates::UPDATE, $dto->_authorId);
+        $this->checkIfUserCan($request, MediaGates::UPDATE, $dto->_ownerId);
         $this->mediaRepository->update($dto);
 
         return HttpResponseHelper::success(message: 'Media updated successfully');
@@ -63,7 +63,7 @@ class MediaResourceController extends BaseController
     public function delete(MediaDeleteRequest $request)
     {
         $dto = $request->toDto();
-        // $this->checkIfUserCan($request, MediaGates::DELETE, $dto->_authorId);
+        $this->checkIfUserCan($request, MediaGates::DELETE, $dto->_ownerId);
         $this->mediaDeleteAction->execute($dto);
 
         return HttpResponseHelper::success(message: 'Media deleted successfully');

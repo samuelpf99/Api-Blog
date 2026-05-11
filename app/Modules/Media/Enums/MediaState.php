@@ -5,9 +5,9 @@ namespace App\Modules\Media\Enums;
 enum MediaState: string
 {
 
-    case Uploading = 'uploading';
-    case Error = 'error';
-    case Uploaded = 'uploaded';
+    case UPLOADING = 'uploading';
+    case ERROR = 'error';
+    case UPLOADED = 'uploaded';
 
     public static function arrayNames()
     {

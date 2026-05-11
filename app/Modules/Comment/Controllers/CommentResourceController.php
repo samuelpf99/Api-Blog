@@ -14,7 +14,7 @@ use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 
-#[Middleware('auth:sanctum')]
+#[Middleware('auth:sanctum', except: ['get', 'getAll'])]
 class CommentResourceController extends BaseController
 {
     public function __construct(protected CommentRepository $commentRepository) {}
@@ -23,7 +23,7 @@ class CommentResourceController extends BaseController
     {
 
         $dto = $request->toDto();
-        $this->checkIfUserCan($request, CommentGates::GET, $dto->_authorId);
+        // $this->checkIfUserCan($request, CommentGates::GET, $dto->_authorId);
 
         return HttpResponseHelper::success(message: 'Comment found successfully', data: $this->commentRepository->get($dto));
     }
@@ -32,7 +32,7 @@ class CommentResourceController extends BaseController
     {
 
         $dto = $request->toDto();
-        $this->checkIfUserCan($request, CommentGates::GET_ALL);
+        // $this->checkIfUserCan($request, CommentGates::GET_ALL);
 
         return HttpResponseHelper::success(message: 'Comments retrieved successfully', data: $this->commentRepository->getAll($dto));
     }

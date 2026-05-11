@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 
-// #[Middleware('auth:sanctum', except: ['login'])]
+#[Middleware('auth:sanctum', except: ['login', 'registerMember'])]
 class AuthController extends BaseController
 {
     public function __construct(
@@ -27,7 +27,15 @@ class AuthController extends BaseController
     {
 
         $dto = $request->toDto();
-        // $this->checkIfUserCan($request, AuthGates::REGISTER);
+        $this->checkIfUserCan($request, AuthGates::REGISTER);
+        $result = $this->userRegisterAction->execute($dto);
+
+        return HttpResponseHelper::success(message: 'User registered successfully', status: Response::HTTP_CREATED);
+    }
+    public function registerMember(UserRegisterRequest $request)
+    {
+
+        $dto = $request->toDto();
         $result = $this->userRegisterAction->execute($dto);
 
         return HttpResponseHelper::success(message: 'User registered successfully', status: Response::HTTP_CREATED);

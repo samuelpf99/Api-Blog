@@ -45,15 +45,32 @@ enum UserPermission: string
     case REACTION_UPDATE_ANY = 'reactions.update.any';
     case REACTION_DELETE_ANY = 'reactions.delete.any';
 
-    public static function reader(): array
+    public static function guest(): array
     {
 
         return [
             self::POST_READ_ANY->value,
+            self::MEDIA_READ_ANY->value,
             self::CATEGORY_READ->value,
             self::TAG_READ->value,
             self::COMMENT_READ_ANY->value,
             self::REACTION_READ_ANY->value,
+        ];
+    }
+
+    public static function member(): array
+    {
+
+        return [
+            self::POST_READ_ANY->value,
+            self::MEDIA_READ_ANY->value,
+            self::CATEGORY_READ->value,
+            self::TAG_READ->value,
+            self::COMMENT_READ_ANY->value,
+            self::COMMENT_CREATE->value,
+            self::REACTION_READ_ANY->value,
+            self::REACTION_CREATE->value,
+            
         ];
     }
 
@@ -63,12 +80,9 @@ enum UserPermission: string
             self::POST_READ_ANY->value,
             self::POST_CREATE->value,
             self::CATEGORY_READ->value,
-            self::CATEGORY_CREATE->value,
-            self::CATEGORY_DELETE->value,
-            self::CATEGORY_UPDATE->value,
+            self::MEDIA_READ_ANY->value,
+            self::MEDIA_CREATE->value,
             self::TAG_READ->value,
-            self::TAG_CREATE,
-            self::TAG_DELETE,
             self::COMMENT_CREATE->value,
             self::COMMENT_READ_ANY->value,
             self::REACTION_CREATE->value,

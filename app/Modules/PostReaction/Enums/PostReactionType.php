@@ -4,8 +4,8 @@ namespace App\Modules\PostReaction\Enums;
 
 enum PostReactionType: string
 {
-    case Like = 'like';
-    case Love = 'love';
+    case LIKE = 'like';
+    case LOVE = 'love';
     case HAHA = 'haha';
 
     public static function arrayNames()

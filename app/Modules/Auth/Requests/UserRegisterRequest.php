@@ -50,7 +50,7 @@ class UserRegisterRequest extends BaseFormRequest
             email: $this->validated('email'),
             password: $this->validated('password'),
             role: $this->validated('role'),
-            state: UserState::Active->value,
+            state: UserState::ACTIVE->value,
         );
     }
 }

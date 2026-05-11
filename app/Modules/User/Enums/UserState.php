@@ -4,9 +4,9 @@ namespace App\Modules\User\Enums;
 
 enum UserState: string
 {
-    case Active = 'active';
-    case Inactive = 'inactive';
-    case Banned = 'banned';
+    case ACTIVE = 'active';
+    case INACTIVE = 'inactive';
+    case BANNED = 'banned';
 
     public static function arrayNames()
     {

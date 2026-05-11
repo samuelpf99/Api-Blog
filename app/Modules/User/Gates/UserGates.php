@@ -23,7 +23,7 @@ final class UserGates implements LoaderInterface
     public static function load()
     {
         Gate::define(self::GET_ALL, function (User $authUser) {
-            return $authUser->hasRole(UserRole::Admin);
+            return $authUser->hasRole(UserRole::ADMIN);
         });
 
         Gate::define(self::GET, function (User $authUser, int $id) {

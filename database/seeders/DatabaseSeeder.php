@@ -19,24 +19,28 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $reader = Role::firstOrCreate(['name' =>  UserRole::Reader]);
-        $author = Role::firstOrCreate(['name' =>  UserRole::Author]);
-        $admin = Role::firstOrCreate(['name' => UserRole::Admin]);
+        $guest = Role::firstOrCreate(['name' =>  UserRole::GUEST]);
+        $member = Role::firstOrCreate(['name' =>  UserRole::MEMBER]);
+        $author = Role::firstOrCreate(['name' =>  UserRole::AUTHOR]);
+        $admin = Role::firstOrCreate(['name' => UserRole::ADMIN]);
 
         foreach (UserPermission::arrayNames() as $value) {
             Permission::firstOrCreate(['name' => $value]);
         }
 
-        $reader->syncPermissions(UserPermission::reader());
+        $guest->syncPermissions(UserPermission::guest());
+        $member->syncPermissions(UserPermission::member());
         $author->syncPermissions(UserPermission::author());
         $admin->syncPermissions(UserPermission::admin());
 
-        $adminUser = User::factory()->create(['name' => 'admin', 'email' => 'admin@example.com', 'password' => 'admin123']);
-        $readerUser =  User::factory()->create(['name' => 'reader', 'email' => 'reader@example.com', 'password' => 'reader123']);
+        $guestUser = User::factory()->create(['name' => 'guest', 'email' => 'guest@example.com', 'password' => 'guest123']);
+        $memberUser =  User::factory()->create(['name' => 'member', 'email' => 'member@example.com', 'password' => 'member123']);
         $authorUser = User::factory()->create(['name' => 'author', 'email' => 'author@example.com', 'password' => 'author123']);
+        $adminUser = User::factory()->create(['name' => 'admin', 'email' => 'admin@example.com', 'password' => 'admin123']);
 
         $adminUser->assignRole($admin->name);
-        $readerUser->assignRole($reader->name);
+        $memberUser->assignRole($member->name);
+        $guestUser->assignRole($guest->name);
         $authorUser->assignRole($author->name);
     }
 }

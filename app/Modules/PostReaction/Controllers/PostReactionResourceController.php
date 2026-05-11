@@ -24,7 +24,7 @@ class PostReactionResourceController extends BaseController
 
         $dto = $request->toDto();
 
-        $this->checkIfUserCan($request, PostReactionGates::GET, $dto->_authorId);
+        // $this->checkIfUserCan($request, PostReactionGates::GET, $dto->_authorId);
 
         return HttpResponseHelper::success(message: 'PostReaction found successfully', data: $this->postReactionRepository->get($dto));
     }
@@ -34,7 +34,7 @@ class PostReactionResourceController extends BaseController
 
         $dto = $request->toDto();
 
-        $this->checkIfUserCan($request, PostReactionGates::GET_ALL);
+        // $this->checkIfUserCan($request, PostReactionGates::GET_ALL);
 
         return HttpResponseHelper::success(message: 'PostReaction retrieved successfully', data: $this->postReactionRepository->getAll($dto));
     }

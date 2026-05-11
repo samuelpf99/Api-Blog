@@ -10,7 +10,8 @@ class AuthRoutes implements LoaderInterface
 {
     public static function load()
     {
-        Route::post('/register', [AuthController::class, 'register']);
+        Route::post('/create_user', [AuthController::class, 'register']);
+        Route::post('/register', [AuthController::class, 'registerMember']);
         Route::post('/login', [AuthController::class, 'login']);
         Route::get('/logout', [AuthController::class, 'logout']);
     }
