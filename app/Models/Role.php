@@ -1,0 +1,17 @@
+<?php
+
+namespace App\Models;
+
+use App\Modules\Shared\Constants\Operator;
+use App\Modules\Shared\Traits\Filterable;
+use Spatie\Permission\Models\Role as SpatieRole;
+
+class Role extends SpatieRole
+{
+    use Filterable;
+    public static array $filters = [
+        'name' => Operator::Equal,
+        'created_at' => Operator::Equal,
+        'updated_at' => Operator::Equal,
+    ];
+}

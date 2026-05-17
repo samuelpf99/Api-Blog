@@ -22,6 +22,15 @@ enum UserPermission: string
     case USER_UPDATE_ANY = 'users.update.any';
     case USER_DELETE_ANY = 'users.delete.any';
 
+        // Permissions
+    case PERMISSION_READ = 'permissions.read';
+
+        //Roles
+    case ROLE_READ = 'role.read';
+    case ROLE_CREATE = 'role.create';
+    case ROLE_UPDATE = 'role.update.any';
+    case ROLE_DELETE = 'role.delete.any';
+
         //Media
     case MEDIA_READ_ANY = 'media.read.any';
     case MEDIA_CREATE = 'media.create';
@@ -70,7 +79,7 @@ enum UserPermission: string
             self::COMMENT_CREATE->value,
             self::REACTION_READ_ANY->value,
             self::REACTION_CREATE->value,
-            
+
         ];
     }
 
