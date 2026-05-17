@@ -2231,13 +2231,14 @@ namespace PHPSTORM_META {
 
             registerArgumentsSet('auth', 
 'user-get-all','user-get','user-create','user-update','user-delete',
-'post-get-all','post-get','post-create','post-update','post-delete',
-'post_reaction-get-all','post_reaction-get','post_reaction-create','post_reaction-update','post_reaction-delete',
-'category-get-all','category-get','category-create','category-update','category-delete',
-'tag-get-all','tag-get','tag-create','tag-update','tag-delete',
-'comment-get-all','comment-get','comment-create','comment-update','comment-delete',
-'register','media-get-all','media-get','media-create','media-update',
-'media-delete',);
+'permission-get-all','permission-get','role-get-all','role-get','role-create',
+'role-update','role-delete','post-get-all','post-get','post-create',
+'post-update','post-delete','post_reaction-get-all','post_reaction-get','post_reaction-create',
+'post_reaction-update','post_reaction-delete','category-get-all','category-get','category-create',
+'category-update','category-delete','tag-get-all','tag-get','tag-create',
+'tag-update','tag-delete','comment-get-all','comment-get','comment-create',
+'comment-update','comment-delete','register','media-get-all','media-get',
+'media-create','media-update','media-delete',);
         registerArgumentsSet('configs', 
 'cors.paths','cors.allowed_methods','cors.allowed_origins','cors.allowed_origins_patterns','cors.allowed_headers',
 'cors.exposed_headers','cors.max_age','cors.supports_credentials','hashing.driver','hashing.bcrypt.rounds',
@@ -2337,7 +2338,8 @@ namespace PHPSTORM_META {
 'cache.headers','can','guest','password.confirm','precognitive',
 'signed','throttle','verified',);
         registerArgumentsSet('routes', 
-'sanctum.csrf-cookie','storage.local','storage.local.upload',);
+'sanctum.csrf-cookie','storage.local',
+'storage.local.upload',);
         registerArgumentsSet('views', 
 'welcome','laravel-exceptions::401','laravel-exceptions::402','laravel-exceptions::403','laravel-exceptions::404',
 'laravel-exceptions::419','laravel-exceptions::429','laravel-exceptions::500','laravel-exceptions::503','laravel-exceptions::layout',
