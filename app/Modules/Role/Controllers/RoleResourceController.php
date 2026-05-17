@@ -14,7 +14,7 @@ use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 
-#[Middleware('auth:sanctum', except: ['get', 'getAll'])]
+#[Middleware('auth:sanctum')]
 class RoleResourceController extends BaseController
 {
     public function __construct(protected RoleRepository $roleRepository) {}
@@ -32,7 +32,7 @@ class RoleResourceController extends BaseController
         $dto = $request->toDto();
 
         $this->checkIfUserCan($request, RoleGates::GET_ALL);
-        return HttpResponseHelper::success(message: 'Categories retrieved successfully', data: $this->roleRepository->getAll($dto));
+        return HttpResponseHelper::success(message: 'Roles retrieved successfully', data: $this->roleRepository->getAll($dto));
     }
 
     public function create(RoleCreateRequest $request)

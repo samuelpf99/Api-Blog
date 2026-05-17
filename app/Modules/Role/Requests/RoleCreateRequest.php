@@ -4,6 +4,7 @@ namespace App\Modules\Role\Requests;
 
 use App\Modules\Role\Dtos\RoleCreateDto;
 use App\Modules\Shared\Base\BaseFormRequest;
+use App\Modules\User\Enums\UserPermission;
 use Illuminate\Contracts\Validation\ValidationRule;
 
 class RoleCreateRequest extends BaseFormRequest
@@ -25,13 +26,16 @@ class RoleCreateRequest extends BaseFormRequest
     {
         return [
             'name' => $this->json('name') ?? null,
+            'permissions' => $this->json('permissions') ?? [],
         ];
     }
 
     public function addToRules(): array
     {
         return [
-            'name' => 'required|string|unique:categories,name',
+            'name' => 'required|string|unique:roles,name',
+            'permissions' => 'required|array',
+            'permissions.*' => 'required|in:' . implode(',', UserPermission::arrayNames()),
         ];
     }
 
@@ -39,6 +43,7 @@ class RoleCreateRequest extends BaseFormRequest
     {
         return new RoleCreateDto(
             name: $this->validated('name'),
+            permissions: $this->validated('permissions')
         );
     }
 }
