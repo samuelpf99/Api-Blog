@@ -31,7 +31,7 @@ class RoleDeleteRequest extends BaseFormRequest
     public function addToRules(): array
     {
         return [
-            'id' => 'required|integer|exists:categories,id',
+            'id' => 'required|integer|exists:roles,id',
         ];
     }
 

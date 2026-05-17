@@ -19,7 +19,10 @@ class RoleGetDto extends BaseDto
 
     public function toArray(): array
     {
-        return ['id' => $this->id,
-            'with' => $this->with, 'counts' => $this->counts];
+        return [
+            'id' => $this->id,
+            'with' => $this->with,
+            'counts' => $this->counts
+        ];
     }
 }

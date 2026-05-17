@@ -8,21 +8,21 @@ class RoleUpdateDto extends BaseDto
 {
     public function __construct(
         public readonly int $id,
-        public readonly string $name,
+        public readonly array $permissions,
     ) {}
 
     public static function fromArray(array $data): self
     {
         return new self(
             id: $data['id'],
-            name: $data['name'],
+            permissions: $data['permissions'],
         );
     }
 
     public function toArray(): array
     {
         return [
-            'name' => $this->name,
+            'permissions' => $this->permissions,
         ];
     }
 }

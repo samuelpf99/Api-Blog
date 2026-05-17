@@ -28,7 +28,7 @@ class RoleGetRequest extends BaseFormRequest
 
     public function addToRules(): array
     {
-        return ['id' => 'required|integer|exists:categories,id'];
+        return ['id' => 'required|integer|exists:roles,id'];
     }
 
     public function toDto(): RoleGetDto

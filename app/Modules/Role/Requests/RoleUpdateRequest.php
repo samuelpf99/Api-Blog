@@ -4,6 +4,7 @@ namespace App\Modules\Role\Requests;
 
 use App\Modules\Role\Dtos\RoleUpdateDto;
 use App\Modules\Shared\Base\BaseFormRequest;
+use App\Modules\User\Enums\UserPermission;
 use Illuminate\Contracts\Validation\ValidationRule;
 
 class RoleUpdateRequest extends BaseFormRequest
@@ -25,7 +26,7 @@ class RoleUpdateRequest extends BaseFormRequest
     {
         return [
             'id' => $this->route('id') ?? null,
-            'name' => $this->input('name') ?? null,
+            'permissions' => $this->input('permissions') ?? [],
         ];
     }
 
@@ -33,7 +34,8 @@ class RoleUpdateRequest extends BaseFormRequest
     {
         return [
             'id' => 'required|integer|exists:roles,id',
-            'name' => 'string',
+            'permissions' => 'required|array',
+            'permissions.*' => 'required|in:' . implode(',', UserPermission::arrayNames()),
 
         ];
     }
@@ -43,7 +45,7 @@ class RoleUpdateRequest extends BaseFormRequest
 
         return new RoleUpdateDto(
             id: $this->validated('id'),
-            name: $this->validated('name'),
+            permissions: $this->validated('permissions'),
         );
     }
 }

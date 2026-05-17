@@ -2,6 +2,8 @@
 
 namespace App\Modules\Role\Controllers;
 
+use App\Modules\Role\Actions\RoleCreateAction;
+use App\Modules\Role\Actions\RoleUpdateAction;
 use App\Modules\Role\Gates\RoleGates;
 use App\Modules\Role\Repositories\RoleRepository;
 use App\Modules\Role\Requests\RoleCreateRequest;
@@ -17,7 +19,7 @@ use Illuminate\Routing\Attributes\Controllers\Middleware;
 #[Middleware('auth:sanctum')]
 class RoleResourceController extends BaseController
 {
-    public function __construct(protected RoleRepository $roleRepository) {}
+    public function __construct(protected RoleRepository $roleRepository, protected RoleCreateAction $roleCreateAction, protected RoleUpdateAction $roleUpdateAction) {}
 
     public function get(RoleGetRequest $request)
     {
@@ -40,14 +42,14 @@ class RoleResourceController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, RoleGates::CREATE);
 
-        return HttpResponseHelper::success(message: 'Role created successfully', data: $this->roleRepository->create($dto), status: Response::HTTP_CREATED);
+        return HttpResponseHelper::success(message: 'Role created successfully', data: $this->roleCreateAction->execute($dto), status: Response::HTTP_CREATED);
     }
 
     public function update(RoleUpdateRequest $request)
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, RoleGates::UPDATE);
-        $this->roleRepository->update($dto);
+        $this->roleUpdateAction->execute($dto);
 
         return HttpResponseHelper::success(message: 'Role updated successfully');
     }
