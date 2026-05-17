@@ -18,7 +18,6 @@ final class RoleCreateAction
         try {
             return DB::transaction(function () use ($dto) {
                 $role = $this->roleRepository->create($dto);
-                Log::info('Role: ' . $role);
                 $role->syncPermissions($dto->permissions);
                 return $role;
             });
