@@ -5,7 +5,6 @@ namespace App\Modules\Media\Requests;
 use App\Modules\Media\Dtos\MediaUpdateDto;
 use App\Modules\Shared\Base\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Validation\Validator;
 use phpDocumentor\Reflection\Types\This;
 
 class MediaUpdateRequest extends BaseFormRequest
@@ -34,7 +33,7 @@ class MediaUpdateRequest extends BaseFormRequest
     public function addToRules(): array
     {
         return [
-            'id' => 'required|integer|exists:medias,id',
+            'id' => 'required|integer|exists:media,id',
             'filename' => 'required|string',
         ];
     }

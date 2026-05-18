@@ -35,7 +35,7 @@ class RoleCreateRequest extends BaseFormRequest
         return [
             'name' => 'required|string|unique:roles,name',
             'permissions' => 'required|array',
-            'permissions.*' => 'required|in:' . implode(',', UserPermission::arrayNames()),
+            'permissions.*' => 'required|in:'.implode(',', UserPermission::arrayNames()),
         ];
     }
 

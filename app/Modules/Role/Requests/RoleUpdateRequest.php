@@ -35,7 +35,7 @@ class RoleUpdateRequest extends BaseFormRequest
         return [
             'id' => 'required|integer|exists:roles,id',
             'permissions' => 'required|array',
-            'permissions.*' => 'required|in:' . implode(',', UserPermission::arrayNames()),
+            'permissions.*' => 'required|in:'.implode(',', UserPermission::arrayNames()),
 
         ];
     }

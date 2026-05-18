@@ -8,12 +8,12 @@ use App\Modules\Shared\Services\FileSystemService;
 
 final class MediaCreateAction
 {
-
-    public function __construct(protected FileSystemService $fileSystemService, protected  MediaRepository $mediaRepository) {}
+    public function __construct(protected FileSystemService $fileSystemService, protected MediaRepository $mediaRepository) {}
 
     public function execute(MediaCreateDto $dto)
     {
         $this->fileSystemService->saveToDisk(file: $dto->file, name: $dto->filenameStored);
+
         return $this->mediaRepository->create($dto);
     }
 }

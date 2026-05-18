@@ -32,6 +32,7 @@ class AuthController extends BaseController
 
         return HttpResponseHelper::success(message: 'User registered successfully', status: Response::HTTP_CREATED);
     }
+
     public function registerMember(UserRegisterRequest $request)
     {
 

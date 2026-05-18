@@ -26,6 +26,7 @@ class RoleResourceController extends BaseController
         $dto = $request->toDto();
 
         $this->checkIfUserCan($request, RoleGates::GET);
+
         return HttpResponseHelper::success(message: 'Role found successfully', data: $this->roleRepository->get($dto));
     }
 
@@ -34,6 +35,7 @@ class RoleResourceController extends BaseController
         $dto = $request->toDto();
 
         $this->checkIfUserCan($request, RoleGates::GET_ALL);
+
         return HttpResponseHelper::success(message: 'Roles retrieved successfully', data: $this->roleRepository->getAll($dto));
     }
 

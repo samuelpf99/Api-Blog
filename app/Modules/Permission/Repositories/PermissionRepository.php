@@ -2,6 +2,7 @@
 
 namespace App\Modules\Permission\Repositories;
 
+use App\Models\Permission;
 use App\Modules\Permission\Dtos\PermissionGetAllDto;
 use App\Modules\Permission\Dtos\PermissionGetDto;
 use App\Modules\Permission\Exceptions\PermissionRepositoryException;
@@ -10,7 +11,6 @@ use App\Modules\Shared\Base\BaseRepository;
 use App\Modules\Shared\Contracts\CatchExceptionInterface;
 use Closure;
 use Illuminate\Database\Eloquent\Collection;
-use App\Models\Permission;
 use Throwable;
 
 class PermissionRepository extends BaseRepository implements CatchExceptionInterface
@@ -44,7 +44,7 @@ class PermissionRepository extends BaseRepository implements CatchExceptionInter
         try {
             return $operation();
         } catch (Throwable $e) {
-            throw new PermissionRepositoryException('Error in ' . $this::class, previous: $e);
+            throw new PermissionRepositoryException('Error in '.$this::class, previous: $e);
         }
     }
 }

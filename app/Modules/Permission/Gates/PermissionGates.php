@@ -13,7 +13,6 @@ final class PermissionGates implements LoaderInterface
 
     const GET = 'permission-get';
 
-
     public static function load()
     {
         Gate::define(self::GET_ALL, function (User $authUser) {

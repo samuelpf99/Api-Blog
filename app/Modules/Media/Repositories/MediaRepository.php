@@ -28,6 +28,7 @@ final class MediaRepository extends BaseRepository implements CatchExceptionInte
     {
         return $this->catchException(function () use ($dto) {
             $media = Media::with($dto->with)->withCount($dto->counts)->findOrFail($dto->id);
+
             return $media;
         });
     }
@@ -57,6 +58,7 @@ final class MediaRepository extends BaseRepository implements CatchExceptionInte
                 'dimension' => $dto->dimension,
                 'owner_id' => $dto->ownerId,
             ]);
+
             return $media;
         });
     }
@@ -67,6 +69,7 @@ final class MediaRepository extends BaseRepository implements CatchExceptionInte
             function () use ($dto) {
                 $media = Media::findOrFail($dto->id);
                 $media->delete();
+
                 return $media;
             }
         );
@@ -78,8 +81,9 @@ final class MediaRepository extends BaseRepository implements CatchExceptionInte
         return $this->catchException(function () use ($dto) {
             $media = Media::findOrFail($dto->id);
             $updated = $media->update(
-                ['filename' => $dto->filename . '.' . $media->extension]
+                ['filename' => $dto->filename.'.'.$media->extension]
             );
+
             return $updated;
         });
     }
@@ -89,7 +93,7 @@ final class MediaRepository extends BaseRepository implements CatchExceptionInte
         try {
             return $operation();
         } catch (Throwable $e) {
-            throw new MediaRepositoryException('Error in ' . $this::class, previous: $e);
+            throw new MediaRepositoryException('Error in '.$this::class, previous: $e);
         }
     }
 }

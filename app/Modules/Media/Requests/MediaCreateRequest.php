@@ -4,7 +4,6 @@ namespace App\Modules\Media\Requests;
 
 use App\Modules\Media\Dtos\MediaCreateDto;
 use App\Modules\Shared\Base\BaseFormRequest;
-use Illuminate\Contracts\Validation\ValidationRule;
 
 class MediaCreateRequest extends BaseFormRequest
 {
@@ -16,11 +15,6 @@ class MediaCreateRequest extends BaseFormRequest
         return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function addToValidationData(): array
     {
         return [
@@ -35,7 +29,7 @@ class MediaCreateRequest extends BaseFormRequest
     {
         return [
             'file' => 'required|file|mimes:jpg,png,pdf|max:2048',
-            'filename' => 'nullable|string|max:255|unique:medias,filename',
+            'filename' => 'nullable|string|max:255|unique:media,filename',
         ];
     }
 

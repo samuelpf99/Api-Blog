@@ -2237,8 +2237,8 @@ namespace PHPSTORM_META {
 'post_reaction-update','post_reaction-delete','category-get-all','category-get','category-create',
 'category-update','category-delete','tag-get-all','tag-get','tag-create',
 'tag-update','tag-delete','comment-get-all','comment-get','comment-create',
-'comment-update','comment-delete','register','media-get-all','media-get',
-'media-create','media-update','media-delete',);
+'comment-update','comment-delete','register','medias-get-all','medias-get',
+'medias-create','medias-update','medias-delete',);
         registerArgumentsSet('configs', 
 'cors.paths','cors.allowed_methods','cors.allowed_origins','cors.allowed_origins_patterns','cors.allowed_headers',
 'cors.exposed_headers','cors.max_age','cors.supports_credentials','hashing.driver','hashing.bcrypt.rounds',

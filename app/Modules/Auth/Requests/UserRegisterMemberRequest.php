@@ -2,7 +2,6 @@
 
 namespace App\Modules\Auth\Requests;
 
-use App\Modules\Auth\Dtos\UserRegisterDto;
 use App\Modules\Auth\Dtos\UserRegisterMemberDto;
 use App\Modules\Shared\Base\BaseFormRequest;
 use App\Modules\User\Enums\UserRole;

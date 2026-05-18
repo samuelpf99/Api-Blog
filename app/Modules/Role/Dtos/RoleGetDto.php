@@ -22,7 +22,7 @@ class RoleGetDto extends BaseDto
         return [
             'id' => $this->id,
             'with' => $this->with,
-            'counts' => $this->counts
+            'counts' => $this->counts,
         ];
     }
 }

@@ -9,6 +9,7 @@ use Spatie\Permission\Models\Permission as SpatiePermission;
 class Permission extends SpatiePermission
 {
     use Filterable;
+
     public static array $filters = [
         'name' => Operator::Equal,
         'created_at' => Operator::Equal,

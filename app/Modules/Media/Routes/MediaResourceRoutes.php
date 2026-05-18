@@ -10,10 +10,10 @@ class MediaResourceRoutes implements LoaderInterface
 {
     public static function load()
     {
-        Route::get('/medias/{id}', [MediaResourceController::class, 'get']);
-        Route::get('/medias', [MediaResourceController::class, 'getAll']);
-        Route::post('/medias', [MediaResourceController::class, 'create']);
-        Route::put('/medias/{id}', [MediaResourceController::class, 'update']);
-        Route::delete('/medias/{id}', [MediaResourceController::class, 'delete']);
+        Route::get('/media/{id}', [MediaResourceController::class, 'get']);
+        Route::get('/media', [MediaResourceController::class, 'getAll']);
+        Route::post('/media', [MediaResourceController::class, 'create']);
+        Route::put('/media/{id}', [MediaResourceController::class, 'update']);
+        Route::delete('/media/{id}', [MediaResourceController::class, 'delete']);
     }
 }

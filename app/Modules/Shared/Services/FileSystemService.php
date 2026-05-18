@@ -24,7 +24,8 @@ class FileSystemService implements CatchExceptionInterface
 
         $this->storage = new Storage;
     }
-    public function saveToDisk(UploadedFile $file, string|null $name = null, string $folder = 'uploads', string $disk = 'public'): true
+
+    public function saveToDisk(UploadedFile $file, ?string $name = null, string $folder = 'uploads', string $disk = 'public'): true
     {
 
         return $this->catchException(function () use ($file, $name, $folder, $disk) {
@@ -37,10 +38,11 @@ class FileSystemService implements CatchExceptionInterface
             throw new FileSystemServiceException('The file could not be stored, check you have the permissions to read and write');
         });
     }
+
     public function destroy(string $filename, string $folder = 'uploads', string $disk = 'public'): true
     {
         return $this->catchException(function () use ($disk, $filename, $folder) {
-            $deleted = $this->storage::disk($disk)->delete("$folder/" . $filename);
+            $deleted = $this->storage::disk($disk)->delete("$folder/".$filename);
             if ($deleted) {
                 return true;
             }
@@ -87,7 +89,7 @@ class FileSystemService implements CatchExceptionInterface
         } catch (Exception $e) {
             throw $e;
         } catch (\Throwable $e) {
-            throw new Exception($e . FileSystemService::class);
+            throw new Exception($e.FileSystemService::class);
         }
     }
 }

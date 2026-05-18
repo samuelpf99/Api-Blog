@@ -7,18 +7,18 @@ use App\Modules\Role\Dtos\RoleCreateDto;
 use App\Modules\Role\Exceptions\RoleCreateActionException;
 use App\Modules\Role\Repositories\RoleRepository;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 
 final class RoleCreateAction
 {
-
     public function __construct(protected RoleRepository $roleRepository) {}
+
     public function execute(RoleCreateDto $dto): Role
     {
         try {
             return DB::transaction(function () use ($dto) {
                 $role = $this->roleRepository->create($dto);
                 $role->syncPermissions($dto->permissions);
+
                 return $role;
             });
         } catch (\Throwable $e) {

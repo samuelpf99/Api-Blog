@@ -5,30 +5,35 @@ namespace App\Modules\Media\Dtos;
 use App\Modules\Shared\Base\BaseDto;
 use Auth;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Str;
 
 class MediaCreateDto extends BaseDto
 {
     public readonly string $filenameStored;
+
     public readonly string $mimetype;
+
     public readonly string $extension;
+
     public readonly int|false $size;
+
     public readonly string $dimension;
-    public readonly int|null $ownerId;
+
+    public readonly ?int $ownerId;
+
     public string $url;
 
     public function __construct(
         public readonly UploadedFile $file,
-        public string|null $filename = null
+        public ?string $filename = null
     ) {
         $this->extension = $file->extension();
-        $this->filename = $filename ?  $filename . '.' . $this->extension : $file->getClientOriginalName();
+        $this->filename = $filename ? $filename.'.'.$this->extension : $file->getClientOriginalName();
         $this->filenameStored = $file->hashName();
         $this->mimetype = $file->getMimeType();
         $this->size = $file->getSize();
         $this->dimension = json_encode($file->dimensions());
         $this->ownerId = Auth::id();
-        $this->url = asset('storage/uploads/' . $this->filenameStored);
+        $this->url = asset('storage/uploads/'.$this->filenameStored);
     }
 
     public static function fromArray(array $data): self
@@ -36,7 +41,6 @@ class MediaCreateDto extends BaseDto
         return new self(
             file: $data['file'],
             filename: $data['filename']
-
 
         );
     }

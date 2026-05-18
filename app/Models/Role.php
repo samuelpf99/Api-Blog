@@ -9,6 +9,7 @@ use Spatie\Permission\Models\Role as SpatieRole;
 class Role extends SpatieRole
 {
     use Filterable;
+
     public static array $filters = [
         'name' => Operator::Equal,
         'created_at' => Operator::Equal,
