@@ -48,7 +48,7 @@ class Media extends Model
 {
     use Filterable;
 
-    protected $table = 'media';
+    protected $table = 'medias';
 
     protected $fillable = ['filename', 'filename_stored', 'url', 'mimetype', 'extension', 'size', 'dimension', 'owner_id'];
 
@@ -71,9 +71,5 @@ class Media extends Model
     public function owner(): HasOne
     {
         return $this->hasOne(User::class, 'id', 'owner_id');
-    }
-    public function getFilenameWithExtAttribute(): string
-    {
-        return "{$this->filename}.{$this->extension}";
     }
 }

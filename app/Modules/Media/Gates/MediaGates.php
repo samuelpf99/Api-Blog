@@ -9,15 +9,15 @@ use Illuminate\Support\Facades\Gate;
 
 final class MediaGates implements LoaderInterface
 {
-    const GET_ALL = 'media-get-all';
+    const GET_ALL = 'medias-get-all';
 
-    const GET = 'media-get';
+    const GET = 'medias-get';
 
-    const CREATE = 'media-create';
+    const CREATE = 'medias-create';
 
-    const UPDATE = 'media-update';
+    const UPDATE = 'medias-update';
 
-    const DELETE = 'media-delete';
+    const DELETE = 'medias-delete';
 
     public static function load()
     {

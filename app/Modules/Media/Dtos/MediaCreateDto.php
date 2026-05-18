@@ -19,11 +19,10 @@ class MediaCreateDto extends BaseDto
 
     public function __construct(
         public readonly UploadedFile $file,
-        public string $filename
+        public string|null $filename = null
     ) {
         $this->extension = $file->extension();
-        $original =  $filename  ?? pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
-        $this->filename = Str::slug($original);
+        $this->filename = $filename ?  $filename . '.' . $this->extension : $file->getClientOriginalName();
         $this->filenameStored = $file->hashName();
         $this->mimetype = $file->getMimeType();
         $this->size = $file->getSize();

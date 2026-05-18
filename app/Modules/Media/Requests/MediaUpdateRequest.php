@@ -34,7 +34,7 @@ class MediaUpdateRequest extends BaseFormRequest
     public function addToRules(): array
     {
         return [
-            'id' => 'required|integer|exists:media,id',
+            'id' => 'required|integer|exists:medias,id',
             'filename' => 'required|string',
         ];
     }

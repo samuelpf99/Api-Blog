@@ -4,5 +4,4 @@
 [x] Anadir el modulo de roles y permisos (en duda)
 
 parches
-
 - elimine el repositoryInterface de permissionRepository

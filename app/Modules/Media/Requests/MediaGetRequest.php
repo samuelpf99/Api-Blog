@@ -28,7 +28,7 @@ class MediaGetRequest extends BaseFormRequest
 
     public function addToRules(): array
     {
-        return ['id' => 'required|integer|exists:media,id'];
+        return ['id' => 'required|integer|exists:medias,id'];
     }
 
     public function toDto(): MediaGetDto
