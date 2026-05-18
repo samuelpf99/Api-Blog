@@ -21,7 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {})
     ->withExceptions(function (Exceptions $exceptions): void {
 
-        // $exceptions->dontReport([RouteNotFoundException::class]);
+        // $exceptions->dontReport([Exception::class]);
         $exceptions->render(function (LogExceptionInterface $e, Request $request) {
 
             if ($e instanceof LogExceptionInterface && $e instanceof Exception) {

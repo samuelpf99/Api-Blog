@@ -29,7 +29,7 @@ class MediaCreateRequest extends BaseFormRequest
     {
         return [
             'file' => 'required|file|mimes:jpg,png,pdf|max:2048',
-            'filename' => 'nullable|string|max:255|unique:media,filename',
+            'filename' => ['nullable', 'string', 'max:255', 'unique:media'],
         ];
     }
 

@@ -12,6 +12,7 @@ trait LogExceptionTrait
         $class = get_class($this);
         $stackTrace = $this->getPrevious()?->getTraceAsString() ?? 'No previous trace';
         $trace = $this->getTrace();
+        $traceHasString = $this->getTraceAsString();
         $originClass = $trace[0]['class'] ?? 'UnknownClass';
         $originMethod = $trace[0]['function'] ?? 'UnknownMethod';
 
@@ -22,6 +23,7 @@ Context Exception: $class
 Thrown in: {$originClass}::{$originMethod}()
 File: $file
 Line: $line
+Trace: {$traceHasString}
 
 Caused by:
 Message: $previousMessage
