@@ -42,7 +42,7 @@
     },
     "scripts": {
         "reload": " php artisan migrate && php artisan db:seed",
-        "analyse": "vendor/bin/phpstan analyse --memory-limit 500M app --level=1",
+        "analyse": "vendor/bin/phpstan analyse --memory-limit 500M app ",
         "format": "./vendor/bin/pint app",
         "gen": [
             "@php artisan ide-helper:generate",

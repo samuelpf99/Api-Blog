@@ -8,6 +8,7 @@ parameters:
         - app/
 
     
-    level: 10
+    level: 9
+
     
 
