@@ -2,10 +2,10 @@
 
 namespace App\Modules\Permission\Repositories;
 
-use App\Models\Permission;
 use App\Modules\Permission\Dtos\PermissionGetAllDto;
 use App\Modules\Permission\Dtos\PermissionGetDto;
 use App\Modules\Permission\Exceptions\PermissionRepositoryException;
+use App\Modules\Permission\Models\Permission;
 use App\Modules\Shared\Base\BaseDto;
 use App\Modules\Shared\Base\BaseRepository;
 use App\Modules\Shared\Contracts\CatchExceptionInterface;

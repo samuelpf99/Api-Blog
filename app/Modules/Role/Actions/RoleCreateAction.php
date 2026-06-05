@@ -2,9 +2,9 @@
 
 namespace App\Modules\Role\Actions;
 
-use App\Models\Role;
 use App\Modules\Role\Dtos\RoleCreateDto;
 use App\Modules\Role\Exceptions\RoleCreateActionException;
+use App\Modules\Role\Models\Role;
 use App\Modules\Role\Repositories\RoleRepository;
 use Illuminate\Support\Facades\DB;
 

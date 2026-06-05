@@ -2,7 +2,7 @@
 
 namespace App\Modules\Media\Dtos;
 
-use App\Models\Media;
+use App\Modules\Media\Models\Media;
 use App\Modules\Shared\Base\BaseDto;
 
 class MediaGetDto extends BaseDto

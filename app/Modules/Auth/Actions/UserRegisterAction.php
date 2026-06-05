@@ -2,9 +2,9 @@
 
 namespace App\Modules\Auth\Actions;
 
-use App\Models\User;
 use App\Modules\Auth\Dtos\UserRegisterDto;
 use App\Modules\Auth\Exceptions\UserRegisterActionException;
+use App\Modules\User\Models\User;
 use App\Modules\User\Repositories\UserRepository;
 use Illuminate\Support\Facades\DB;
 

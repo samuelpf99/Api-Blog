@@ -2,7 +2,7 @@
 
 namespace App\Modules\Comment\Dtos;
 
-use App\Models\Comment;
+use App\Modules\Comment\Models\Comment;
 use App\Modules\Shared\Base\BaseDto;
 
 class CommentGetDto extends BaseDto

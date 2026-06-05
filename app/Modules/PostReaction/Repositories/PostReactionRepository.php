@@ -2,13 +2,13 @@
 
 namespace App\Modules\PostReaction\Repositories;
 
-use App\Models\PostReaction;
 use App\Modules\Post\Exceptions\PostReactionRepositoryException;
 use App\Modules\PostReaction\Dtos\PostReactionCreateDto;
 use App\Modules\PostReaction\Dtos\PostReactionDeleteDto;
 use App\Modules\PostReaction\Dtos\PostReactionGetAllDto;
 use App\Modules\PostReaction\Dtos\PostReactionGetDto;
 use App\Modules\PostReaction\Dtos\PostReactionUpdateDto;
+use App\Modules\PostReaction\Models\PostReaction;
 use App\Modules\Shared\Base\BaseDto;
 use App\Modules\Shared\Base\BaseRepository;
 use App\Modules\Shared\Contracts\CatchExceptionInterface;

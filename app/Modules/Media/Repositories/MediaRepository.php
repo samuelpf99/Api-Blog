@@ -2,13 +2,13 @@
 
 namespace App\Modules\Media\Repositories;
 
-use App\Models\Media;
 use App\Modules\Media\Dtos\MediaCreateDto;
 use App\Modules\Media\Dtos\MediaDeleteDto;
 use App\Modules\Media\Dtos\MediaGetAllDto;
 use App\Modules\Media\Dtos\MediaGetDto;
 use App\Modules\Media\Dtos\MediaUpdateDto;
 use App\Modules\Media\Exceptions\MediaRepositoryException;
+use App\Modules\Media\Models\Media;
 use App\Modules\Shared\Base\BaseDto;
 use App\Modules\Shared\Base\BaseRepository;
 use App\Modules\Shared\Contracts\CatchExceptionInterface;

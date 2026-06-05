@@ -2,7 +2,6 @@
 
 namespace App\Modules\User\Repositories;
 
-use App\Models\User;
 use App\Modules\Shared\Base\BaseDto;
 use App\Modules\Shared\Base\BaseRepository;
 use App\Modules\Shared\Contracts\CatchExceptionInterface;
@@ -13,6 +12,7 @@ use App\Modules\User\Dtos\UserGetAllDto;
 use App\Modules\User\Dtos\UserGetDto;
 use App\Modules\User\Dtos\UserUpdateDto;
 use App\Modules\User\Exceptions\UserRepositoryException;
+use App\Modules\User\Models\User;
 use Closure;
 use Illuminate\Database\Eloquent\Collection;
 use Throwable;

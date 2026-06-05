@@ -2,13 +2,13 @@
 
 namespace App\Modules\Post\Repositories;
 
-use App\Models\Post;
 use App\Modules\Post\Dtos\PostCreateDto;
 use App\Modules\Post\Dtos\PostDeleteDto;
 use App\Modules\Post\Dtos\PostGetAllDto;
 use App\Modules\Post\Dtos\PostGetDto;
 use App\Modules\Post\Dtos\PostUpdateDto;
 use App\Modules\Post\Exceptions\PostRepositoryException;
+use App\Modules\Post\Models\Post;
 use App\Modules\Shared\Base\BaseDto;
 use App\Modules\Shared\Base\BaseRepository;
 use App\Modules\Shared\Contracts\CatchExceptionInterface;

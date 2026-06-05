@@ -2,7 +2,6 @@
 
 namespace App\Modules\Tag\Repositories;
 
-use App\Models\Tag;
 use App\Modules\Shared\Base\BaseDto;
 use App\Modules\Shared\Base\BaseRepository;
 use App\Modules\Shared\Contracts\CatchExceptionInterface;
@@ -13,6 +12,7 @@ use App\Modules\Tag\Dtos\TagGetAllDto;
 use App\Modules\Tag\Dtos\TagGetDto;
 use App\Modules\Tag\Dtos\TagUpdateDto;
 use App\Modules\Tag\Exceptions\TagRepositoryException;
+use App\Modules\Tag\Models\Tag;
 use Closure;
 use Illuminate\Database\Eloquent\Collection;
 use Throwable;

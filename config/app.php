@@ -123,4 +123,6 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    'role_check' => (bool) env('AUTH_ROLE_CHECK', false),
+
 ];

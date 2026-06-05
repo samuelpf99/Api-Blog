@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Models;
+namespace App\Modules\Role\Models;
 
 use App\Modules\Shared\Constants\Operator;
 use App\Modules\Shared\Traits\Filterable;
-use Spatie\Permission\Models\Permission as SpatiePermission;
+use Spatie\Permission\Models\Role as SpatieRole;
 
-class Permission extends SpatiePermission
+class Role extends SpatieRole
 {
     use Filterable;
 

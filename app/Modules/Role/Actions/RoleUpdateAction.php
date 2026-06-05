@@ -2,10 +2,10 @@
 
 namespace App\Modules\Role\Actions;
 
-use App\Models\Role;
 use App\Modules\Role\Dtos\RoleGetDto;
 use App\Modules\Role\Dtos\RoleUpdateDto;
 use App\Modules\Role\Exceptions\RoleUpdateActionException;
+use App\Modules\Role\Models\Role;
 use App\Modules\Role\Repositories\RoleRepository;
 use Illuminate\Support\Facades\DB;
 

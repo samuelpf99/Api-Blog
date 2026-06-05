@@ -1,17 +1,18 @@
 <?php
 
-namespace App\Models;
+namespace App\Modules\Category\Models;
 
+use App\Modules\Post\Models\Post;
 use App\Modules\Shared\Constants\Operator;
 use App\Modules\Shared\Traits\Filterable;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Tag extends Model
+class Category extends Model
 {
     use Filterable;
 
-    protected $table = 'tags';
+    protected $table = 'categories';
 
     protected $fillable = ['name'];
 
@@ -19,12 +20,10 @@ class Tag extends Model
 
     public static array $filters = [
         'name' => Operator::Equal,
-        'created_at' => Operator::Equal,
-        'updated_at' => Operator::Equal,
     ];
 
-    public function posts(): BelongsToMany
+    public function post(): HasMany
     {
-        return $this->belongsToMany(Post::class);
+        return $this->hasMany(Post::class, 'category_id', 'id');
     }
 }

@@ -2,13 +2,13 @@
 
 namespace App\Modules\Category\Repositories;
 
-use App\Models\Category;
 use App\Modules\Category\Dtos\CategoryCreateDto;
 use App\Modules\Category\Dtos\CategoryDeleteDto;
 use App\Modules\Category\Dtos\CategoryGetAllDto;
 use App\Modules\Category\Dtos\CategoryGetDto;
 use App\Modules\Category\Dtos\CategoryUpdateDto;
 use App\Modules\Category\Exceptions\CategoryRepositoryException;
+use App\Modules\Category\Models\Category;
 use App\Modules\Shared\Base\BaseDto;
 use App\Modules\Shared\Base\BaseRepository;
 use App\Modules\Shared\Contracts\CatchExceptionInterface;

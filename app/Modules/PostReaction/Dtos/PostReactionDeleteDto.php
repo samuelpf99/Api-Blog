@@ -2,7 +2,7 @@
 
 namespace App\Modules\PostReaction\Dtos;
 
-use App\Models\PostReaction;
+use App\Modules\PostReaction\Models\PostReaction;
 use App\Modules\Shared\Base\BaseDto;
 
 class PostReactionDeleteDto extends BaseDto

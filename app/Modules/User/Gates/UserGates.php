@@ -2,10 +2,10 @@
 
 namespace App\Modules\User\Gates;
 
-use App\Models\User;
 use App\Modules\Shared\Contracts\LoaderInterface;
 use App\Modules\User\Enums\UserPermission;
 use App\Modules\User\Enums\UserRole;
+use App\Modules\User\Models\User;
 use Illuminate\Support\Facades\Gate;
 
 final class UserGates implements LoaderInterface

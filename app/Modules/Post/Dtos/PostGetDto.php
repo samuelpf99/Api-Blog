@@ -2,7 +2,7 @@
 
 namespace App\Modules\Post\Dtos;
 
-use App\Models\Post;
+use App\Modules\Post\Models\Post;
 use App\Modules\Shared\Base\BaseDto;
 
 class PostGetDto extends BaseDto

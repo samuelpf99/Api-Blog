@@ -2,13 +2,13 @@
 
 namespace App\Modules\Role\Repositories;
 
-use App\Models\Role;
 use App\Modules\Role\Dtos\RoleCreateDto;
 use App\Modules\Role\Dtos\RoleDeleteDto;
 use App\Modules\Role\Dtos\RoleGetAllDto;
 use App\Modules\Role\Dtos\RoleGetDto;
 use App\Modules\Role\Dtos\RoleUpdateDto;
 use App\Modules\Role\Exceptions\RoleRepositoryException;
+use App\Modules\Role\Models\Role;
 use App\Modules\Shared\Base\BaseDto;
 use App\Modules\Shared\Base\BaseRepository;
 use App\Modules\Shared\Contracts\CatchExceptionInterface;
