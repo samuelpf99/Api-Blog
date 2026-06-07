@@ -9,6 +9,7 @@ use App\Modules\Comment\Requests\CommentDeleteRequest;
 use App\Modules\Comment\Requests\CommentGetAllRequest;
 use App\Modules\Comment\Requests\CommentGetRequest;
 use App\Modules\Comment\Requests\CommentUpdateRequest;
+use App\Modules\Comment\Resources\CommentResource;
 use App\Modules\Shared\Base\BaseController;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Http\Response;
@@ -24,8 +25,7 @@ class CommentResourceController extends BaseController
 
         $dto = $request->toDto();
         // $this->checkIfUserCan($request, CommentGates::GET, $dto->_authorId);
-
-        return HttpResponseHelper::success(message: 'Comment found successfully', data: $this->commentRepository->get($dto));
+        return new CommentResource($this->commentRepository->get($dto));
     }
 
     public function getAll(CommentGetAllRequest $request)
@@ -33,16 +33,15 @@ class CommentResourceController extends BaseController
 
         $dto = $request->toDto();
         // $this->checkIfUserCan($request, CommentGates::GET_ALL);
-
-        return HttpResponseHelper::success(message: 'Comments retrieved successfully', data: $this->commentRepository->getAll($dto));
+        return CommentResource::collection($this->commentRepository->getAll($dto));
     }
 
     public function create(CommentCreateRequest $request)
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, CommentGates::CREATE);
-
-        return HttpResponseHelper::success(message: 'Comment created successfully', data: $this->commentRepository->create($dto), status: Response::HTTP_CREATED);
+        $this->commentRepository->create($dto);
+        return response(status: Response::HTTP_CREATED);
     }
 
     public function update(CommentUpdateRequest $request)
@@ -50,17 +49,12 @@ class CommentResourceController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, CommentGates::UPDATE, $dto->_authorId);
         $this->commentRepository->update($dto);
-
-        return HttpResponseHelper::success(message: 'Comment updated successfully');
     }
 
     public function delete(CommentDeleteRequest $request)
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, CommentGates::DELETE, $dto->_authorId);
-
         $this->commentRepository->delete($dto);
-
-        return HttpResponseHelper::success(message: 'Comment deleted successfully');
     }
 }

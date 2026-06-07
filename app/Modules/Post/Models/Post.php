@@ -4,16 +4,19 @@ namespace App\Modules\Post\Models;
 
 use App\Modules\Category\Models\Category;
 use App\Modules\Comment\Models\Comment;
+use App\Modules\Post\Resources\PostResource;
 use App\Modules\PostReaction\Models\PostReaction;
 use App\Modules\Shared\Constants\Operator;
 use App\Modules\Shared\Traits\Filterable;
 use App\Modules\Tag\Models\Tag;
 use App\Modules\User\Models\User;
+use Illuminate\Database\Eloquent\Attributes\UseResource;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
+#[UseResource(PostResource::class)]
 class Post extends Model
 {
     use Filterable;

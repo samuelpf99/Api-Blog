@@ -11,6 +11,7 @@ use App\Modules\User\Requests\UserDeleteRequest;
 use App\Modules\User\Requests\UserGetAllRequest;
 use App\Modules\User\Requests\UserGetRequest;
 use App\Modules\User\Requests\UserUpdateRequest;
+use App\Modules\User\Resources\UserResource;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 
@@ -23,8 +24,7 @@ class UserResourceController extends BaseController
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, UserGates::GET, $dto->id);
-
-        return HttpResponseHelper::success(message: 'User found successfully', data: $this->userRepository->get($dto));
+        return new UserResource($this->userRepository->get($dto));
     }
 
     public function getAll(UserGetAllRequest $request)
@@ -32,16 +32,15 @@ class UserResourceController extends BaseController
 
         $dto = $request->toDto();
         $this->checkIfUserCan($request, UserGates::GET_ALL);
-
-        return HttpResponseHelper::success(message: 'Users retrieved successfully', data: $this->userRepository->getAll($dto));
+        return UserResource::collection($this->userRepository->getAll($dto));
     }
 
     public function create(UserCreateRequest $request)
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, UserGates::CREATE);
-
-        return HttpResponseHelper::success(message: 'User created successfully', data: $this->userRepository->create($dto), status: Response::HTTP_CREATED);
+        $this->userRepository->create($dto);
+        return response(status: Response::HTTP_CREATED);
     }
 
     public function update(UserUpdateRequest $request)
@@ -49,8 +48,6 @@ class UserResourceController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, UserGates::UPDATE, $dto->id);
         $this->userRepository->update($dto);
-
-        return HttpResponseHelper::success(message: 'User updated successfully');
     }
 
     public function delete(UserDeleteRequest $request)
@@ -58,7 +55,5 @@ class UserResourceController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, UserGates::DELETE, $dto->id);
         $this->userRepository->delete($dto);
-
-        return HttpResponseHelper::success(message: 'User deleted successfully');
     }
 }

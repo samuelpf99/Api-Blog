@@ -11,6 +11,7 @@ use App\Modules\Media\Requests\MediaDeleteRequest;
 use App\Modules\Media\Requests\MediaGetAllRequest;
 use App\Modules\Media\Requests\MediaGetRequest;
 use App\Modules\Media\Requests\MediaUpdateRequest;
+use App\Modules\Media\Resources\MediaResource;
 use App\Modules\Shared\Base\BaseController;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Http\Response;
@@ -31,7 +32,7 @@ class MediaResourceController extends BaseController
         $dto = $request->toDto();
 
         // $this->checkIfUserCan($request, MediaGates::GET, $dto->_ownerId);
-        return HttpResponseHelper::success(message: 'Media found successfully', data: $this->mediaRepository->get($dto));
+        return new MediaResource($this->mediaRepository->get($dto));
     }
 
     public function getAll(MediaGetAllRequest $request)
@@ -40,15 +41,15 @@ class MediaResourceController extends BaseController
         $dto = $request->toDto();
 
         // $this->checkIfUserCan($request, MediaGates::GET_ALL);
-        return HttpResponseHelper::success(message: 'Medias retrieved successfully', data: $this->mediaRepository->getAll($dto));
+        return MediaResource::collection($this->mediaRepository->getAll($dto));
     }
 
     public function create(MediaCreateRequest $request)
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, MediaGates::CREATE);
-
-        return HttpResponseHelper::success(message: 'Media created successfully', data: $this->mediaCreateAction->execute($dto), status: Response::HTTP_CREATED);
+        $this->mediaCreateAction->execute($dto);
+        return response(status: Response::HTTP_CREATED);
     }
 
     public function update(MediaUpdateRequest $request)
@@ -56,8 +57,6 @@ class MediaResourceController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, MediaGates::UPDATE, $dto->_ownerId);
         $this->mediaRepository->update($dto);
-
-        return HttpResponseHelper::success(message: 'Media updated successfully');
     }
 
     public function delete(MediaDeleteRequest $request)
@@ -65,7 +64,5 @@ class MediaResourceController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, MediaGates::DELETE, $dto->_ownerId);
         $this->mediaDeleteAction->execute($dto);
-
-        return HttpResponseHelper::success(message: 'Media deleted successfully');
     }
 }

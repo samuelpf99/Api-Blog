@@ -2,10 +2,12 @@
 
 namespace App\Modules\Comment\Models;
 
+use App\Modules\Comment\Resources\CommentResource;
 use App\Modules\Post\Models\Post;
 use App\Modules\Shared\Constants\Operator;
 use App\Modules\Shared\Traits\Filterable;
 use App\Modules\User\Models\User;
+use Illuminate\Database\Eloquent\Attributes\UseResource;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
@@ -33,6 +35,8 @@ use Illuminate\Support\Carbon;
  * @mixin \Eloquent
  * @mixin IdeHelperComment
  */
+
+#[UseResource(CommentResource::class)]
 class Comment extends Model
 {
     use Filterable;

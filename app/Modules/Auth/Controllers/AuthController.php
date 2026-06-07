@@ -29,8 +29,7 @@ class AuthController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, AuthGates::REGISTER);
         $result = $this->userRegisterAction->execute($dto);
-
-        return HttpResponseHelper::success(message: 'User registered successfully', status: Response::HTTP_CREATED);
+        return response(status: Response::HTTP_CREATED);
     }
 
     public function registerMember(UserRegisterRequest $request)
@@ -38,22 +37,18 @@ class AuthController extends BaseController
 
         $dto = $request->toDto();
         $result = $this->userRegisterAction->execute($dto);
-
-        return HttpResponseHelper::success(message: 'User registered successfully', status: Response::HTTP_CREATED);
+        return response(status: Response::HTTP_CREATED);
     }
 
     public function login(UserLoginRequest $request)
     {
         $dto = $request->toDto();
         $result = $this->userLoginAction->execute($dto);
-
-        return HttpResponseHelper::success(message: 'User logged success', data: $result);
     }
 
     public function logout(Request $request)
     {
         $this->userLogoutAction->execute($request);
 
-        return HttpResponseHelper::success(message: 'User logged out successfully');
     }
 }

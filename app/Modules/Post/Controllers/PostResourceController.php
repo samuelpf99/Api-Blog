@@ -9,6 +9,7 @@ use App\Modules\Post\Requests\PostDeleteRequest;
 use App\Modules\Post\Requests\PostGetAllRequest;
 use App\Modules\Post\Requests\PostGetRequest;
 use App\Modules\Post\Requests\PostUpdateRequest;
+use App\Modules\Post\Resources\PostResource;
 use App\Modules\Shared\Base\BaseController;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Http\Response;
@@ -23,18 +24,16 @@ class PostResourceController extends BaseController
     {
 
         $dto = $request->toDto();
-
         // $this->checkIfUserCan($request, PostGates::GET, $dto->_authorId);
-        return HttpResponseHelper::success(message: 'Post found successfully', data: $this->postRepository->get($dto));
+        return  new PostResource($this->postRepository->get($dto));
     }
 
     public function getAll(PostGetAllRequest $request)
     {
 
         $dto = $request->toDto();
-
         // $this->checkIfUserCan($request, PostGates::GET_ALL);
-        return HttpResponseHelper::success(message: 'Posts retrieved successfully', data: $this->postRepository->getAll($dto));
+        return PostResource::collection($this->postRepository->getAll($dto));
     }
 
     public function create(PostCreateRequest $request)
@@ -42,7 +41,8 @@ class PostResourceController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, PostGates::CREATE);
 
-        return HttpResponseHelper::success(message: 'Post created successfully', data: $this->postRepository->create($dto), status: Response::HTTP_CREATED);
+        $this->postRepository->create($dto);
+        return response(status: Response::HTTP_CREATED);
     }
 
     public function update(PostUpdateRequest $request)
@@ -50,8 +50,6 @@ class PostResourceController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, PostGates::UPDATE, $dto->_authorId);
         $this->postRepository->update($dto);
-
-        return HttpResponseHelper::success(message: 'Post updated successfully');
     }
 
     public function delete(PostDeleteRequest $request)
@@ -59,7 +57,5 @@ class PostResourceController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, PostGates::DELETE, $dto->_authorId);
         $this->postRepository->delete($dto);
-
-        return HttpResponseHelper::success(message: 'Post deleted successfully');
     }
 }

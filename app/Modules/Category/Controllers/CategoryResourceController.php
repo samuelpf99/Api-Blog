@@ -9,6 +9,7 @@ use App\Modules\Category\Requests\CategoryDeleteRequest;
 use App\Modules\Category\Requests\CategoryGetAllRequest;
 use App\Modules\Category\Requests\CategoryGetRequest;
 use App\Modules\Category\Requests\CategoryUpdateRequest;
+use App\Modules\Category\Resources\CategoryResource;
 use App\Modules\Shared\Base\BaseController;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Http\Response;
@@ -22,9 +23,8 @@ class CategoryResourceController extends BaseController
     public function get(CategoryGetRequest $request)
     {
         $dto = $request->toDto();
-
         // $this->checkIfUserCan($request, CategoryGates::GET);
-        return HttpResponseHelper::success(message: 'Category found successfully', data: $this->categoryRepository->get($dto));
+        return new CategoryResource($this->categoryRepository->get($dto));
     }
 
     public function getAll(CategoryGetAllRequest $request)
@@ -32,15 +32,15 @@ class CategoryResourceController extends BaseController
         $dto = $request->toDto();
 
         // $this->checkIfUserCan($request, CategoryGates::GET_ALL);
-        return HttpResponseHelper::success(message: 'Categories retrieved successfully', data: $this->categoryRepository->getAll($dto));
+        return CategoryResource::collection($this->categoryRepository->getAll($dto));
     }
 
     public function create(CategoryCreateRequest $request)
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, CategoryGates::CREATE);
-
-        return HttpResponseHelper::success(message: 'Category created successfully', data: $this->categoryRepository->create($dto), status: Response::HTTP_CREATED);
+        $this->categoryRepository->create($dto);
+        response(status: Response::HTTP_CREATED);
     }
 
     public function update(CategoryUpdateRequest $request)
@@ -48,8 +48,6 @@ class CategoryResourceController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, CategoryGates::UPDATE);
         $this->categoryRepository->update($dto);
-
-        return HttpResponseHelper::success(message: 'Category updated successfully');
     }
 
     public function delete(CategoryDeleteRequest $request)
@@ -57,7 +55,5 @@ class CategoryResourceController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, CategoryGates::DELETE);
         $this->categoryRepository->delete($dto);
-
-        return HttpResponseHelper::success(message: 'Category deleted successfully');
     }
 }

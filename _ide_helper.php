@@ -2463,7 +2463,7 @@ namespace Illuminate\Support\Facades {
         /**
          * Get the currently authenticated user.
          *
-         * @return \App\Models\User|null
+         * @return \App\Modules\User\Models\User|null
          * @static
          */
         public static function user()
@@ -2501,7 +2501,7 @@ namespace Illuminate\Support\Facades {
         /**
          * Determine if the current user is authenticated. If not, throw an exception.
          *
-         * @return \App\Models\User
+         * @return \App\Modules\User\Models\User
          * @throws \Illuminate\Auth\AuthenticationException
          * @static
          */

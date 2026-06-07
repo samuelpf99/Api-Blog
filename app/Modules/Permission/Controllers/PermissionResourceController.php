@@ -6,6 +6,7 @@ use App\Modules\Permission\Gates\PermissionGates;
 use App\Modules\Permission\Repositories\PermissionRepository;
 use App\Modules\Permission\Requests\PermissionGetAllRequest;
 use App\Modules\Permission\Requests\PermissionGetRequest;
+use App\Modules\PostReaction\Resources\PermissionResource;
 use App\Modules\Shared\Base\BaseController;
 use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
@@ -18,18 +19,14 @@ class PermissionResourceController extends BaseController
     public function get(PermissionGetRequest $request)
     {
         $dto = $request->toDto();
-
         $this->checkIfUserCan($request, PermissionGates::GET);
-
-        return HttpResponseHelper::success(message: 'Permission found successfully', data: $this->permissionRepository->get($dto));
+        return new PermissionResource($this->permissionRepository->get($dto));
     }
 
     public function getAll(PermissionGetAllRequest $request)
     {
         $dto = $request->toDto();
-
         $this->checkIfUserCan($request, PermissionGates::GET_ALL);
-
-        return HttpResponseHelper::success(message: 'Categories retrieved successfully', data: $this->permissionRepository->getAll($dto));
+        return PermissionResource::collection($this->permissionRepository->getAll($dto));
     }
 }

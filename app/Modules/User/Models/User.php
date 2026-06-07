@@ -6,8 +6,10 @@ use App\Modules\Comment\Models\Comment;
 use App\Modules\Post\Models\Post;
 use App\Modules\Shared\Constants\Operator;
 use App\Modules\Shared\Traits\Filterable;
+use App\Modules\User\Resources\UserResource;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Attributes\UseResource;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -16,6 +18,7 @@ use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
 #[UseFactory(UserFactory::class)]
+#[UseResource(UserResource::class)]
 class User extends Authenticatable
 {
     use Filterable, HasApiTokens, HasFactory, HasRoles, Notifiable;

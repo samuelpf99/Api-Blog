@@ -22,6 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions): void {
 
         // $exceptions->dontReport([Exception::class]);
+        $exceptions->shouldRenderJsonWhen(fn(Request $request, Throwable $e): bool => ($request->is('api/*') || $request->expectsJson()));
         $exceptions->render(function (LogExceptionInterface $e, Request $request) {
 
             if ($e instanceof LogExceptionInterface && $e instanceof Exception) {
@@ -40,9 +41,9 @@ return Application::configure(basePath: dirname(__DIR__))
             }
         });
 
-        $exceptions->render(function (RouteNotFoundException $e, Request $request) {
-            if (str_contains($e->getMessage(), 'login')) {
-                return HttpResponseHelper::error(message: 'User not authenticated', status: 403);
-            }
-        });
+        // $exceptions->render(function (RouteNotFoundException $e, Request $request) {
+        //     if (str_contains($e->getMessage(), 'login')) {
+        //         return HttpResponseHelper::error(message: 'User not authenticated', status: 403);
+        //     }
+        // });
     })->create();
