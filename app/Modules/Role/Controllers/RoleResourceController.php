@@ -2,6 +2,7 @@
 
 namespace App\Modules\Role\Controllers;
 
+use App\Modules\PostReaction\Resources\RoleResource;
 use App\Modules\Role\Actions\RoleCreateAction;
 use App\Modules\Role\Actions\RoleUpdateAction;
 use App\Modules\Role\Gates\RoleGates;
@@ -26,8 +27,7 @@ class RoleResourceController extends BaseController
         $dto = $request->toDto();
 
         $this->checkIfUserCan($request, RoleGates::GET);
-
-        return HttpResponseHelper::success(message: 'Role found successfully', data: $this->roleRepository->get($dto));
+        return new RoleResource($this->roleRepository->get($dto));
     }
 
     public function getAll(RoleGetAllRequest $request)
@@ -36,15 +36,14 @@ class RoleResourceController extends BaseController
 
         $this->checkIfUserCan($request, RoleGates::GET_ALL);
 
-        return HttpResponseHelper::success(message: 'Roles retrieved successfully', data: $this->roleRepository->getAll($dto));
+        return RoleResource::collection($this->roleRepository->getAll($dto));
     }
 
     public function create(RoleCreateRequest $request)
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, RoleGates::CREATE);
-
-        return HttpResponseHelper::success(message: 'Role created successfully', data: $this->roleCreateAction->execute($dto), status: Response::HTTP_CREATED);
+        return response(content: new RoleResource($this->roleCreateAction->execute($dto)), status: Response::HTTP_CREATED);
     }
 
     public function update(RoleUpdateRequest $request)
@@ -52,8 +51,6 @@ class RoleResourceController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, RoleGates::UPDATE);
         $this->roleUpdateAction->execute($dto);
-
-        return HttpResponseHelper::success(message: 'Role updated successfully');
     }
 
     public function delete(RoleDeleteRequest $request)
@@ -61,7 +58,5 @@ class RoleResourceController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, RoleGates::DELETE);
         $this->roleRepository->delete($dto);
-
-        return HttpResponseHelper::success(message: 'Role deleted successfully');
     }
 }

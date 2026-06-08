@@ -39,8 +39,7 @@ class CategoryResourceController extends BaseController
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, CategoryGates::CREATE);
-        $this->categoryRepository->create($dto);
-        response(status: Response::HTTP_CREATED);
+        response(content: new CategoryResource($this->categoryRepository->create($dto)), status: Response::HTTP_CREATED);
     }
 
     public function update(CategoryUpdateRequest $request)

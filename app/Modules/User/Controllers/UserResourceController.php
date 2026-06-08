@@ -40,7 +40,7 @@ class UserResourceController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, UserGates::CREATE);
         $this->userRepository->create($dto);
-        return response(status: Response::HTTP_CREATED);
+        return response(new UserResource($this->userRepository->create($dto)), status: Response::HTTP_CREATED);
     }
 
     public function update(UserUpdateRequest $request)

@@ -11,6 +11,7 @@ use App\Modules\Tag\Requests\TagDeleteRequest;
 use App\Modules\Tag\Requests\TagGetAllRequest;
 use App\Modules\Tag\Requests\TagGetRequest;
 use App\Modules\Tag\Requests\TagUpdateRequest;
+use App\Modules\Tag\Resources\TagResource;
 use App\Modules\User\Resources\UserResource;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
@@ -25,7 +26,7 @@ class TagResourceController extends BaseController
 
         $dto = $request->toDto();
         // $this->checkIfUserCan($request, TagGates::GET);
-        return new UserResource($this->tagRepository->get($dto));
+        return new TagResource($this->tagRepository->get($dto));
     }
 
     public function getAll(TagGetAllRequest $request)
@@ -33,15 +34,14 @@ class TagResourceController extends BaseController
 
         $dto = $request->toDto();
         // $this->checkIfUserCan($request, TagGates::GET_ALL);
-        return UserResource::collection($this->tagRepository->getAll($dto));
+        return TagResource::collection($this->tagRepository->getAll($dto));
     }
 
     public function create(TagCreateRequest $request)
     {
         $dto = $request->toDto();
-        $this->checkIfUserCan($request, TagGates::CREATE);
-        $this->tagRepository->create($dto);
-        response(status: Response::HTTP_CREATED);
+        $this->checkIfUserCan($request, TagGates::CREATE);;
+        return response(content: new TagResource($this->tagRepository->create($dto)), status: Response::HTTP_CREATED);
     }
 
     public function update(TagUpdateRequest $request)

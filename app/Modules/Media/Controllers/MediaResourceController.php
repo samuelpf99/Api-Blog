@@ -48,8 +48,7 @@ class MediaResourceController extends BaseController
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, MediaGates::CREATE);
-        $this->mediaCreateAction->execute($dto);
-        return response(status: Response::HTTP_CREATED);
+        return response(content: new MediaResource($this->mediaCreateAction->execute($dto)), status: Response::HTTP_CREATED);
     }
 
     public function update(MediaUpdateRequest $request)

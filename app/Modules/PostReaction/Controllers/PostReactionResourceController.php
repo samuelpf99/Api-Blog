@@ -40,8 +40,8 @@ class PostReactionResourceController extends BaseController
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, PostReactionGates::CREATE);
-        $this->postReactionRepository->create($dto);
-        return response(status: Response::HTTP_CREATED);
+
+        return response(content: new PostReactionResource($this->postReactionRepository->create($dto)), status: Response::HTTP_CREATED);
     }
 
     public function update(PostReactionUpdateRequest $request)

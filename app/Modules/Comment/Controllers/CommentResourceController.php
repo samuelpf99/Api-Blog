@@ -40,8 +40,8 @@ class CommentResourceController extends BaseController
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, CommentGates::CREATE);
-        $this->commentRepository->create($dto);
-        return response(status: Response::HTTP_CREATED);
+
+        return response(content: new CommentResource($this->commentRepository->create($dto)), status: Response::HTTP_CREATED);
     }
 
     public function update(CommentUpdateRequest $request)
