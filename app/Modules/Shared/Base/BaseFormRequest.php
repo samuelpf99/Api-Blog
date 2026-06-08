@@ -7,6 +7,7 @@ use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Http\Response;
 
 abstract class BaseFormRequest extends FormRequest
 {
@@ -82,7 +83,7 @@ abstract class BaseFormRequest extends FormRequest
 
     public function failedValidation(Validator $validator)
     {
-        throw new HttpResponseException(HttpResponseHelper::error(message: 'The given data was invalid.', errors: $validator->errors()->toArray(), status: 422));
+        throw new HttpResponseException(HttpResponseHelper::error(message: 'The given data was invalid.', errors: $validator->errors()->toArray(), status: Response::HTTP_UNPROCESSABLE_ENTITY));
     }
 
     abstract public function toDto(): BaseDto;

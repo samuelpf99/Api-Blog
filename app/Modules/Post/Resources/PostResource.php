@@ -15,7 +15,7 @@ class PostResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            // 'title' => $this->title,
+            'title' => $this->title,
             'content' => $this->content,
             'state' => $this->state,
             'author_id' => $this->author_id,

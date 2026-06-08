@@ -40,8 +40,4 @@ class UserGetRequest extends BaseFormRequest
         );
     }
 
-    public function messages()
-    {
-        return ['id' => 'User not found'];
-    }
 }

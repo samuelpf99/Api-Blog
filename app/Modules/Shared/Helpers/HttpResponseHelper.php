@@ -11,12 +11,12 @@ class HttpResponseHelper
     public static function success(?string $message = null, Model|array|Collection|null|bool $data = null, int $status = 200): JsonResponse
     {
 
-        return response()->json(['success' => true, 'message' => $message, 'data' => $data], $status);
+        return response()->json(['message' => $message, 'data' => $data], $status);
     }
 
     public static function error(?string $message = null, array $errors = [], int $status = 500): JsonResponse
     {
 
-        return response()->json(['success' => false, 'message' => $message, 'errors' => $errors], $status);
+        return response()->json(['message' => $message, 'errors' => $errors], $status);
     }
 }
