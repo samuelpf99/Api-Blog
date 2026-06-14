@@ -15,13 +15,14 @@ class MediaResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+            'id' => $this->id,
             'filename' => $this->filename,
-            'filename_stored' => $this->filename_stored,
+            // 'filename_stored' => $this->filename_stored,
             'url' => $this->url,
-            'mimetype' => $this->mimetype,
+            // 'mimetype' => $this->mimetype,
             'extension' => $this->extension,
-            'size' => $this->size,
-            'dimension' => $this->dimension,
+            // 'size' => $this->size,
+            // 'dimension' => $this->dimension,
             'owner_id' => $this->owner_id,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,

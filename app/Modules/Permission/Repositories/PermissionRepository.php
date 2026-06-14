@@ -34,7 +34,6 @@ class PermissionRepository extends BaseRepository implements CatchExceptionInter
         return $this->catchException(function () use ($dto) {
             $query = Permission::query();
             $this->model->filter($query, $dto->filters);
-
             return $query->with($dto->with)->withCount($dto->counts)->orderBy($dto->orderby, $dto->direction)->offset($dto->offset)->limit($dto->limit)->get();
         });
     }

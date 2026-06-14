@@ -13,7 +13,6 @@ use App\Modules\Role\Requests\RoleGetAllRequest;
 use App\Modules\Role\Requests\RoleGetRequest;
 use App\Modules\Role\Requests\RoleUpdateRequest;
 use App\Modules\Shared\Base\BaseController;
-use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 
