@@ -19,7 +19,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $guest = Role::firstOrCreate(['name' =>  UserRole::GUEST]);
         $member = Role::firstOrCreate(['name' =>  UserRole::MEMBER]);
         $author = Role::firstOrCreate(['name' =>  UserRole::AUTHOR]);
         $admin = Role::firstOrCreate(['name' => UserRole::ADMIN]);
@@ -28,19 +27,16 @@ class DatabaseSeeder extends Seeder
             Permission::firstOrCreate(['name' => $value]);
         }
 
-        $guest->syncPermissions(UserPermission::guest());
         $member->syncPermissions(UserPermission::member());
         $author->syncPermissions(UserPermission::author());
         $admin->syncPermissions(UserPermission::admin());
 
-        $guestUser = User::factory()->create(['name' => 'guest', 'email' => 'guest@example.com', 'password' => 'guest123']);
         $memberUser =  User::factory()->create(['name' => 'member', 'email' => 'member@example.com', 'password' => 'member123']);
         $authorUser = User::factory()->create(['name' => 'author', 'email' => 'author@example.com', 'password' => 'author123']);
         $adminUser = User::factory()->create(['name' => 'admin', 'email' => 'admin@example.com', 'password' => 'admin123']);
 
-        $adminUser->assignRole($admin->name);
         $memberUser->assignRole($member->name);
-        $guestUser->assignRole($guest->name);
         $authorUser->assignRole($author->name);
+        $adminUser->assignRole($admin->name);
     }
 }
