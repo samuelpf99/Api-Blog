@@ -16,6 +16,7 @@ class PostResource extends JsonResource
     {
         return [
             'title' => $this->title,
+            'slug' => $this->slug,
             'content' => $this->content,
             'state' => $this->state,
             'author_id' => $this->author_id,

@@ -11,11 +11,10 @@ use App\Modules\PostReaction\Requests\PostReactionGetRequest;
 use App\Modules\PostReaction\Requests\PostReactionUpdateRequest;
 use App\Modules\PostReaction\Resources\PostReactionResource;
 use App\Modules\Shared\Base\BaseController;
-use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 
-#[Middleware('auth:sanctum', except: ['get', 'getAll'])]
+#[Middleware('auth:sanctum')]
 class PostReactionResourceController extends BaseController
 {
     public function __construct(protected PostReactionRepository $postReactionRepository) {}
@@ -24,7 +23,8 @@ class PostReactionResourceController extends BaseController
     {
 
         $dto = $request->toDto();
-        // $this->checkIfUserCan($request, PostReactionGates::GET, $dto->_authorId);
+
+        $this->checkIfUserCan($request, PostReactionGates::GET, $dto->_authorId);
         return new PostReactionResource($this->postReactionRepository->get($dto));
     }
 
@@ -32,7 +32,8 @@ class PostReactionResourceController extends BaseController
     {
 
         $dto = $request->toDto();
-        // $this->checkIfUserCan($request, PostReactionGates::GET_ALL);
+
+        $this->checkIfUserCan($request, PostReactionGates::GET_ALL);
         return PostReactionResource::collection($this->postReactionRepository->getAll($dto));
     }
 

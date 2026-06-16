@@ -8,6 +8,7 @@ class PostCreateDto extends BaseDto
 {
     public function __construct(
         public readonly string $title,
+        public readonly string $slug,
         public readonly string $content,
         public readonly string $state,
         public readonly int $authorId,
@@ -19,6 +20,7 @@ class PostCreateDto extends BaseDto
     {
         return new self(
             title: $data['title'],
+            slug: $data['slug'],
             content: $data['content'],
             state: $data['state'],
             authorId: $data['author_id'],
@@ -31,6 +33,7 @@ class PostCreateDto extends BaseDto
     {
         return [
             'title' => $this->title,
+            'slug' => $this->slug,
             'content' => $this->content,
             'state' => $this->state,
             'author_id' => $this->authorId,

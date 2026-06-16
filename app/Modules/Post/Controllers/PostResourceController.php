@@ -11,7 +11,6 @@ use App\Modules\Post\Requests\PostGetRequest;
 use App\Modules\Post\Requests\PostUpdateRequest;
 use App\Modules\Post\Resources\PostResource;
 use App\Modules\Shared\Base\BaseController;
-use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 
@@ -24,15 +23,15 @@ class PostResourceController extends BaseController
     {
 
         $dto = $request->toDto();
-        // $this->checkIfUserCan($request, PostGates::GET, $dto->_authorId);
-        return  new PostResource($this->postRepository->get($dto));
+
+        return new PostResource($this->postRepository->get($dto));
     }
 
     public function getAll(PostGetAllRequest $request)
     {
 
         $dto = $request->toDto();
-        // $this->checkIfUserCan($request, PostGates::GET_ALL);
+
         return PostResource::collection($this->postRepository->getAll($dto));
     }
 
@@ -40,8 +39,8 @@ class PostResourceController extends BaseController
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, PostGates::CREATE);
-
         $this->postRepository->create($dto);
+
         return response(status: Response::HTTP_CREATED);
     }
 

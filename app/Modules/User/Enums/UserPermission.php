@@ -54,18 +54,6 @@ enum UserPermission: string
     case REACTION_UPDATE_ANY = 'reactions.update.any';
     case REACTION_DELETE_ANY = 'reactions.delete.any';
 
-    public static function guest(): array
-    {
-
-        return [
-            self::POST_READ_ANY->value,
-            self::MEDIA_READ_ANY->value,
-            self::CATEGORY_READ->value,
-            self::TAG_READ->value,
-            self::COMMENT_READ_ANY->value,
-            self::REACTION_READ_ANY->value,
-        ];
-    }
 
     public static function member(): array
     {

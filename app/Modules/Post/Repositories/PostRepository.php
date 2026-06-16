@@ -51,6 +51,7 @@ final class PostRepository extends BaseRepository implements CatchExceptionInter
             return DB::transaction(function () use ($dto) {
                 $post = Post::create([
                     'title' => $dto->title,
+                    'slug' => $dto->slug,
                     'content' => $dto->content,
                     'state' => $dto->state,
                     'author_id' => $dto->authorId,
@@ -122,7 +123,7 @@ final class PostRepository extends BaseRepository implements CatchExceptionInter
         try {
             return $operation();
         } catch (Throwable $e) {
-            throw new PostRepositoryException('Error in '.$this::class, previous: $e);
+            throw new PostRepositoryException('Error in ' . $this::class, previous: $e);
         }
     }
 }

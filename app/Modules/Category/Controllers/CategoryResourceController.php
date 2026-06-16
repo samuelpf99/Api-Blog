@@ -11,7 +11,6 @@ use App\Modules\Category\Requests\CategoryGetRequest;
 use App\Modules\Category\Requests\CategoryUpdateRequest;
 use App\Modules\Category\Resources\CategoryResource;
 use App\Modules\Shared\Base\BaseController;
-use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 
@@ -23,7 +22,7 @@ class CategoryResourceController extends BaseController
     public function get(CategoryGetRequest $request)
     {
         $dto = $request->toDto();
-        // $this->checkIfUserCan($request, CategoryGates::GET);
+
         return new CategoryResource($this->categoryRepository->get($dto));
     }
 
@@ -31,7 +30,6 @@ class CategoryResourceController extends BaseController
     {
         $dto = $request->toDto();
 
-        // $this->checkIfUserCan($request, CategoryGates::GET_ALL);
         return CategoryResource::collection($this->categoryRepository->getAll($dto));
     }
 
@@ -39,7 +37,7 @@ class CategoryResourceController extends BaseController
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, CategoryGates::CREATE);
-        response(content: new CategoryResource($this->categoryRepository->create($dto)), status: Response::HTTP_CREATED);
+        return response(content: new CategoryResource($this->categoryRepository->create($dto)), status: Response::HTTP_CREATED);
     }
 
     public function update(CategoryUpdateRequest $request)

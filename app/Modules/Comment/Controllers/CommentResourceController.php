@@ -11,7 +11,6 @@ use App\Modules\Comment\Requests\CommentGetRequest;
 use App\Modules\Comment\Requests\CommentUpdateRequest;
 use App\Modules\Comment\Resources\CommentResource;
 use App\Modules\Shared\Base\BaseController;
-use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 
@@ -24,7 +23,9 @@ class CommentResourceController extends BaseController
     {
 
         $dto = $request->toDto();
-        // $this->checkIfUserCan($request, CommentGates::GET, $dto->_authorId);
+
+        $this->checkIfUserCan($request, CommentGates::GET, $dto->_authorId);
+
         return new CommentResource($this->commentRepository->get($dto));
     }
 
@@ -32,7 +33,9 @@ class CommentResourceController extends BaseController
     {
 
         $dto = $request->toDto();
-        // $this->checkIfUserCan($request, CommentGates::GET_ALL);
+
+        $this->checkIfUserCan($request, CommentGates::GET_ALL);
+
         return CommentResource::collection($this->commentRepository->getAll($dto));
     }
 

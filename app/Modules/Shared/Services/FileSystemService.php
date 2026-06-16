@@ -42,7 +42,7 @@ class FileSystemService implements CatchExceptionInterface
     public function destroy(string $filename, string $folder = 'uploads', string $disk = 'public'): true
     {
         return $this->catchException(function () use ($disk, $filename, $folder) {
-            $deleted = $this->storage::disk($disk)->delete("$folder/" . $filename);
+            $deleted = $this->storage::disk($disk)->delete("$folder/".$filename);
             if ($deleted) {
                 return true;
             }
@@ -57,7 +57,7 @@ class FileSystemService implements CatchExceptionInterface
         } catch (Exception $e) {
             throw $e;
         } catch (\Throwable $e) {
-            throw new Exception($e . FileSystemService::class);
+            throw new Exception($e.FileSystemService::class);
         }
     }
 }

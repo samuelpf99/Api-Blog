@@ -13,7 +13,6 @@ final class MediaCreateAction
     public function execute(MediaCreateDto $dto)
     {
         $this->fileSystemService->saveToDisk(file: $dto->file, name: $dto->filenameStored);
-
         return $this->mediaRepository->create($dto);
     }
 }

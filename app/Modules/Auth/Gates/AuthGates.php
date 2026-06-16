@@ -2,9 +2,9 @@
 
 namespace App\Modules\Auth\Gates;
 
-use App\Models\User;
 use App\Modules\Shared\Contracts\LoaderInterface;
 use App\Modules\User\Enums\UserPermission;
+use App\Modules\User\Models\User;
 use Illuminate\Support\Facades\Gate;
 
 final class AuthGates implements LoaderInterface

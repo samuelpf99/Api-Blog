@@ -35,7 +35,6 @@ use Illuminate\Support\Carbon;
  * @mixin \Eloquent
  * @mixin IdeHelperComment
  */
-
 #[UseResource(CommentResource::class)]
 class Comment extends Model
 {

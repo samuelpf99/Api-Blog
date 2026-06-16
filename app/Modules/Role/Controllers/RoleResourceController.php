@@ -26,6 +26,7 @@ class RoleResourceController extends BaseController
         $dto = $request->toDto();
 
         $this->checkIfUserCan($request, RoleGates::GET);
+
         return new RoleResource($this->roleRepository->get($dto));
     }
 
@@ -42,6 +43,7 @@ class RoleResourceController extends BaseController
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, RoleGates::CREATE);
+
         return response(content: new RoleResource($this->roleCreateAction->execute($dto)), status: Response::HTTP_CREATED);
     }
 

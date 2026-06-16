@@ -12,7 +12,6 @@ use App\Modules\PostReaction\Gates\PostReactionGates;
 use App\Modules\Role\Gates\RoleGates;
 use App\Modules\Tag\Gates\TagGates;
 use App\Modules\User\Gates\UserGates;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider

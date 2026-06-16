@@ -8,7 +8,6 @@ use App\Modules\Permission\Requests\PermissionGetAllRequest;
 use App\Modules\Permission\Requests\PermissionGetRequest;
 use App\Modules\PostReaction\Resources\PermissionResource;
 use App\Modules\Shared\Base\BaseController;
-use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 
 #[Middleware('auth:sanctum')]
@@ -20,6 +19,7 @@ class PermissionResourceController extends BaseController
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, PermissionGates::GET);
+
         return new PermissionResource($this->permissionRepository->get($dto));
     }
 
@@ -27,6 +27,7 @@ class PermissionResourceController extends BaseController
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, PermissionGates::GET_ALL);
+
         return PermissionResource::collection($this->permissionRepository->getAll($dto));
     }
 }

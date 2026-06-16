@@ -12,8 +12,8 @@ class CommentDeleteDto extends BaseDto
         public ?int $_authorId = null,
         public ?int $_postId = null
     ) {
-        $comment = Comment::select(['author_id', 'post_id'])->findOrFail($id)->author_id;
-        $this->_authorId = $comment->author;
+        $comment = Comment::select(['author_id', 'post_id'])->findOrFail($id);
+        $this->_authorId = $comment->author->id;
         $this->_postId = $comment->post_id;
     }
 

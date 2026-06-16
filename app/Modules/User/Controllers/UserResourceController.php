@@ -3,7 +3,6 @@
 namespace App\Modules\User\Controllers;
 
 use App\Modules\Shared\Base\BaseController;
-use App\Modules\Shared\Helpers\HttpResponseHelper;
 use App\Modules\User\Gates\UserGates;
 use App\Modules\User\Repositories\UserRepository;
 use App\Modules\User\Requests\UserCreateRequest;
@@ -32,6 +31,7 @@ class UserResourceController extends BaseController
 
         $dto = $request->toDto();
         $this->checkIfUserCan($request, UserGates::GET_ALL);
+
         return UserResource::collection($this->userRepository->getAll($dto));
     }
 
@@ -40,6 +40,7 @@ class UserResourceController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, UserGates::CREATE);
         $this->userRepository->create($dto);
+
         return response(new UserResource($this->userRepository->create($dto)), status: Response::HTTP_CREATED);
     }
 

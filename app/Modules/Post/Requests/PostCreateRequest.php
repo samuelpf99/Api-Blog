@@ -25,11 +25,12 @@ class PostCreateRequest extends BaseFormRequest
     {
         return [
             'title' => $this->json('title') ?? null,
+            'slug' => $this->json('slug') ?? null,
             'content' => $this->json('content') ?? null,
             'state' => $this->json('state') ?? null,
             'author_id' => $this->json('author_id') ?? null,
             'category_id' => $this->json('category_id') ?? null,
-            'tags' => $this->input('tags') ?? null,
+            'tags' => $this->input('tags') ?? [],
         ];
     }
 
@@ -37,11 +38,12 @@ class PostCreateRequest extends BaseFormRequest
     {
         return [
             'title' => 'required|string',
+            'slug' => 'required|string',
             'content' => 'required|string',
             'state' => 'required|string|max:10',
             'author_id' => 'required|integer|exists:users,id',
             'category_id' => 'nullable|integer|exists:categories,id',
-            'tags' => 'nullable|array',
+            'tags' => 'array',
             'tags.*' => 'exists:tags,id',
         ];
     }
@@ -50,6 +52,7 @@ class PostCreateRequest extends BaseFormRequest
     {
         return new PostCreateDto(
             title: $this->validated('title'),
+            slug: $this->validated('slug'),
             content: $this->validated('content'),
             state: $this->validated('state'),
             authorId: $this->validated('author_id'),

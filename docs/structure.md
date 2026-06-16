@@ -1,3 +1,4 @@
+# Estructura de carpetas #
 
 app/Modules
 ├── Auth
@@ -39,6 +40,8 @@ app/Modules
 │   │   └── CategoryRepositoryException.php
 │   ├── Gates
 │   │   └── CategoryGates.php
+│   ├── Models
+│   │   └── Category.php
 │   ├── Repositories
 │   │   └── CategoryRepository.php
 │   ├── Requests
@@ -47,6 +50,8 @@ app/Modules
 │   │   ├── CategoryGetAllRequest.php
 │   │   ├── CategoryGetRequest.php
 │   │   └── CategoryUpdateRequest.php
+│   ├── Resources
+│   │   └── CategoryResource.php
 │   └── Routes
 │       └── CategoryResourceRoutes.php
 ├── Comment
@@ -58,11 +63,12 @@ app/Modules
 │   │   ├── CommentGetAllDto.php
 │   │   ├── CommentGetDto.php
 │   │   └── CommentUpdateDto.php
-│   ├── Enums
 │   ├── Exceptions
 │   │   └── CommentRepositoryException.php
 │   ├── Gates
 │   │   └── CommentGates.php
+│   ├── Models
+│   │   └── Comment.php
 │   ├── Repositories
 │   │   └── CommentRepository.php
 │   ├── Requests
@@ -71,6 +77,8 @@ app/Modules
 │   │   ├── CommentGetAllRequest.php
 │   │   ├── CommentGetRequest.php
 │   │   └── CommentUpdateRequest.php
+│   ├── Resources
+│   │   └── CommentResource.php
 │   └── Routes
 │       └── CommentResourceRoutes.php
 ├── Media
@@ -92,6 +100,8 @@ app/Modules
 │   │   └── MediaRepositoryException.php
 │   ├── Gates
 │   │   └── MediaGates.php
+│   ├── Models
+│   │   └── Media.php
 │   ├── Repositories
 │   │   └── MediaRepository.php
 │   ├── Requests
@@ -100,6 +110,8 @@ app/Modules
 │   │   ├── MediaGetAllRequest.php
 │   │   ├── MediaGetRequest.php
 │   │   └── MediaUpdateRequest.php
+│   ├── Resources
+│   │   └── MediaResource.php
 │   └── Routes
 │       └── MediaResourceRoutes.php
 ├── Permission
@@ -112,11 +124,15 @@ app/Modules
 │   │   └── PermissionRepositoryException.php
 │   ├── Gates
 │   │   └── PermissionGates.php
+│   ├── Models
+│   │   └── Permission.php
 │   ├── Repositories
 │   │   └── PermissionRepository.php
 │   ├── Requests
 │   │   ├── PermissionGetAllRequest.php
 │   │   └── PermissionGetRequest.php
+│   ├── Resources
+│   │   └── PermissionResource.php
 │   └── Routes
 │       └── PermissionResourceRoutes.php
 ├── Post
@@ -134,6 +150,8 @@ app/Modules
 │   │   └── PostRepositoryException.php
 │   ├── Gates
 │   │   └── PostGates.php
+│   ├── Models
+│   │   └── Post.php
 │   ├── Repositories
 │   │   └── PostRepository.php
 │   ├── Requests
@@ -142,6 +160,8 @@ app/Modules
 │   │   ├── PostGetAllRequest.php
 │   │   ├── PostGetRequest.php
 │   │   └── PostUpdateRequest.php
+│   ├── Resources
+│   │   └── PostResource.php
 │   └── Routes
 │       └── PostResourceRoutes.php
 ├── PostReaction
@@ -159,6 +179,8 @@ app/Modules
 │   │   └── PostReactionRepositoryException.php
 │   ├── Gates
 │   │   └── PostReactionGates.php
+│   ├── Models
+│   │   └── PostReaction.php
 │   ├── Repositories
 │   │   └── PostReactionRepository.php
 │   ├── Requests
@@ -167,6 +189,8 @@ app/Modules
 │   │   ├── PostReactionGetAllRequest.php
 │   │   ├── PostReactionGetRequest.php
 │   │   └── PostReactionUpdateRequest.php
+│   ├── Resources
+│   │   └── PostReactionResource.php
 │   └── Routes
 │       └── PostReactionResourceRoutes.php
 ├── Role
@@ -187,6 +211,8 @@ app/Modules
 │   │   └── RoleUpdateActionException.php
 │   ├── Gates
 │   │   └── RoleGates.php
+│   ├── Models
+│   │   └── Role.php
 │   ├── Repositories
 │   │   └── RoleRepository.php
 │   ├── Requests
@@ -195,6 +221,8 @@ app/Modules
 │   │   ├── RoleGetAllRequest.php
 │   │   ├── RoleGetRequest.php
 │   │   └── RoleUpdateRequest.php
+│   ├── Resources
+│   │   └── RoleResource.php
 │   └── Routes
 │       └── RoleResourceRoutes.php
 ├── Shared
@@ -234,6 +262,8 @@ app/Modules
 │   │   └── TagRepositoryException.php
 │   ├── Gates
 │   │   └── TagGates.php
+│   ├── Models
+│   │   └── Tag.php
 │   ├── Repositories
 │   │   └── TagRepository.php
 │   ├── Requests
@@ -242,6 +272,8 @@ app/Modules
 │   │   ├── TagGetAllRequest.php
 │   │   ├── TagGetRequest.php
 │   │   └── TagUpdateRequest.php
+│   ├── Resources
+│   │   └── TagResource.php
 │   └── Routes
 │       └── TagResourceRoutes.php
 └── User
@@ -261,6 +293,8 @@ app/Modules
     │   └── UserRepositoryException.php
     ├── Gates
     │   └── UserGates.php
+    ├── Models
+    │   └── User.php
     ├── Repositories
     │   └── UserRepository.php
     ├── Requests
@@ -269,7 +303,9 @@ app/Modules
     │   ├── UserGetAllRequest.php
     │   ├── UserGetRequest.php
     │   └── UserUpdateRequest.php
+    ├── Resources
+    │   └── UserResource.php
     └── Routes
         └── UserResourceRoutes.php
 
-95 directories, 176 files
+

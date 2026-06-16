@@ -9,7 +9,6 @@ use App\Modules\Auth\Gates\AuthGates;
 use App\Modules\Auth\Requests\UserLoginRequest;
 use App\Modules\Auth\Requests\UserRegisterRequest;
 use App\Modules\Shared\Base\BaseController;
-use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
@@ -29,6 +28,7 @@ class AuthController extends BaseController
         $dto = $request->toDto();
         $this->checkIfUserCan($request, AuthGates::REGISTER);
         $result = $this->userRegisterAction->execute($dto);
+
         return response(status: Response::HTTP_CREATED);
     }
 
@@ -37,18 +37,18 @@ class AuthController extends BaseController
 
         $dto = $request->toDto();
         $result = $this->userRegisterAction->execute($dto);
+
         return response(status: Response::HTTP_CREATED);
     }
 
     public function login(UserLoginRequest $request)
     {
         $dto = $request->toDto();
-        $result = $this->userLoginAction->execute($dto);
+        return response($this->userLoginAction->execute($dto));
     }
 
     public function logout(Request $request)
     {
         $this->userLogoutAction->execute($request);
-
     }
 }

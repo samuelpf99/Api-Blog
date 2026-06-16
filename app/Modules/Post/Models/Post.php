@@ -23,12 +23,13 @@ class Post extends Model
 
     protected $table = 'posts';
 
-    protected $fillable = ['title', 'content', 'state', 'author_id', 'category_id'];
+    protected $fillable = ['title', 'slug', 'content', 'state', 'author_id', 'category_id'];
 
-    public static array $relationNames = ['author', 'category', 'comments'];
+    public static array $relationNames = ['author', 'category', 'comments', 'tags'];
 
     public static array $filters = [
         'title' => Operator::Equal,
+        'slug' => Operator::Equal,
         'content' => Operator::Equal,
         'state' => Operator::Equal,
         'author_id' => Operator::Equal,

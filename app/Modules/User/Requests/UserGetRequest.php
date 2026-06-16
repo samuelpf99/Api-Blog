@@ -39,5 +39,4 @@ class UserGetRequest extends BaseFormRequest
             counts: $this->validated('counts'),
         );
     }
-
 }

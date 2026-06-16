@@ -16,8 +16,8 @@ class CommentResource extends JsonResource
     {
         return [
             'content' => $this->content,
-            'author_id' =>  $this->author_id,
-            'post_id' =>  $this->post_id,
+            'author_id' => $this->author_id,
+            'post_id' => $this->post_id,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

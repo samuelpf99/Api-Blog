@@ -13,11 +13,10 @@ use App\Modules\Media\Requests\MediaGetRequest;
 use App\Modules\Media\Requests\MediaUpdateRequest;
 use App\Modules\Media\Resources\MediaResource;
 use App\Modules\Shared\Base\BaseController;
-use App\Modules\Shared\Helpers\HttpResponseHelper;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 
-#[Middleware('auth:sanctum', except: ['get', 'getAll'])]
+#[Middleware('auth:sanctum')]
 class MediaResourceController extends BaseController
 {
     public function __construct(
@@ -31,7 +30,8 @@ class MediaResourceController extends BaseController
 
         $dto = $request->toDto();
 
-        // $this->checkIfUserCan($request, MediaGates::GET, $dto->_ownerId);
+        $this->checkIfUserCan($request, MediaGates::GET, $dto->_ownerId);
+
         return new MediaResource($this->mediaRepository->get($dto));
     }
 
@@ -40,7 +40,8 @@ class MediaResourceController extends BaseController
 
         $dto = $request->toDto();
 
-        // $this->checkIfUserCan($request, MediaGates::GET_ALL);
+        $this->checkIfUserCan($request, MediaGates::GET_ALL);
+
         return MediaResource::collection($this->mediaRepository->getAll($dto));
     }
 
@@ -48,6 +49,7 @@ class MediaResourceController extends BaseController
     {
         $dto = $request->toDto();
         $this->checkIfUserCan($request, MediaGates::CREATE);
+
         return response(content: new MediaResource($this->mediaCreateAction->execute($dto)), status: Response::HTTP_CREATED);
     }
 
