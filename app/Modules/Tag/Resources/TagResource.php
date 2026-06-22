@@ -17,7 +17,8 @@ class TagResource extends JsonResource
     {
         return [
             'name' => $this->name,
-            'posts' => PostResource::collection($this->posts),
+            'posts' => PostResource::collection($this->whenLoaded('posts')),
+            'posts_count' => $this->whenCounted('posts'),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

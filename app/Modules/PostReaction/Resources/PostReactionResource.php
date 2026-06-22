@@ -19,8 +19,10 @@ class PostReactionResource extends JsonResource
         return [
             'post_id' => $this->post_id,
             'user_id' => $this->user_id,
-            'post' => PostResource::collection($this->post),
-            'user' => UserResource::collection($this->user),
+            'post' => PostResource::collection($this->whenLoaded('post')),
+            'user' => UserResource::collection($this->whenLoaded('user')),
+            'post_count' => $this->whenCounted('post'),
+            'user_count' => $this->whenCounted('user'),
             'reaction_type' => $this->reaction_type,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,

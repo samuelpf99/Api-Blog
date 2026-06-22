@@ -24,9 +24,12 @@ class UserResource extends JsonResource
             'state' => $this->state,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
-            'roles' => RoleResource::collection($this->roles),
-            'posts' => PostResource::collection($this->posts),
-            'comments' => CommentResource::collection($this->comments)
+            'roles' => RoleResource::collection($this->whenLoaded('roles')),
+            'posts' => PostResource::collection($this->whenLoaded('posts')),
+            'comments' => CommentResource::collection($this->whenLoaded('comments')),
+            'roles_count' => $this->whenCounted('roles'),
+            'posts_count' => $this->whenCounted('posts'),
+            'comments_count' => $this->whenCounted('comments')
         ];
     }
 }

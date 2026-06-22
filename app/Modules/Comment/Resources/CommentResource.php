@@ -20,8 +20,10 @@ class CommentResource extends JsonResource
             'content' => $this->content,
             'author_id' => $this->author_id,
             'post_id' => $this->post_id,
-            'post' => new PostResource($this->post),
-            'author' => new UserResource($this->author),
+            'post' => new PostResource($this->whenLoaded('post')),
+            'author' => new UserResource($this->whenLoaded('author')),
+            'post_count' => $this->whenCounted('post'),
+            'author_count' => $this->whenCounted('author'),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

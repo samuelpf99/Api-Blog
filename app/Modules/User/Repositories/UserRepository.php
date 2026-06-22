@@ -37,7 +37,6 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
     {
         return $this->catchException(function () use ($dto) {
             $user = User::with($dto->with)->withCount($dto->counts)->findOrFail($dto->id);
-
             return $user;
         });
     }
@@ -93,7 +92,7 @@ class UserRepository extends BaseRepository implements CatchExceptionInterface, 
         try {
             return $operation();
         } catch (Throwable $e) {
-            throw new UserRepositoryException('Error in '.$this::class, previous: $e);
+            throw new UserRepositoryException('Error in ' . $this::class, previous: $e);
         }
     }
 }

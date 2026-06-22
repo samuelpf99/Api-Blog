@@ -21,7 +21,8 @@ class MediaResource extends JsonResource
             'url' => $this->url,
             'extension' => $this->extension,
             'owner_id' => $this->owner_id,
-            'owner' => new UserResource($this->owner),
+            'owner' => new UserResource($this->whenLoaded('owner')),
+            'owner_count' => $this->whenCounted('owner'),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

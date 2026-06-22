@@ -17,7 +17,8 @@ class RoleResource extends JsonResource
     {
         return [
             'name' => $this->name,
-            // 'permissions' => PermissionResource::collection($this->permissions),
+            'permissions' => PermissionResource::collection($this->whenLoaded('permissions')),
+            'permissions_count' => $this->whenCounted('permissions'),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];
