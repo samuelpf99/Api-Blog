@@ -25,7 +25,7 @@ class Post extends Model
 
     protected $fillable = ['title', 'slug', 'content', 'state', 'author_id', 'category_id'];
 
-    public static array $relationNames = ['author', 'category', 'comments', 'tags'];
+    public static array $relationNames = ['author', 'category', 'comments', 'tags', 'reactions'];
 
     public static array $filters = [
         'title' => Operator::Equal,

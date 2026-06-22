@@ -14,7 +14,7 @@ use App\Modules\Shared\Base\BaseController;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 
-#[Middleware('auth:sanctum', except: ['get', 'getAll'])]
+#[Middleware('auth:sanctum')]
 class CommentResourceController extends BaseController
 {
     public function __construct(protected CommentRepository $commentRepository) {}

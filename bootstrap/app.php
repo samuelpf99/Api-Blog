@@ -28,7 +28,7 @@ return Application::configure(basePath: dirname(__DIR__))
             if ($e instanceof LogExceptionInterface && $e instanceof Exception) {
                 if (!$e->getPrevious()) {
                     Log::error($e->getMessageToLog());
-                    return HttpResponseHelper::error(message: 'An unexpected error ocurred');
+                    return HttpResponseHelper::error(message: 'An unexpected error ocurred', status: Response::HTTP_INTERNAL_SERVER_ERROR);
                 } else {
                     if ($e->getPrevious() instanceof UserInvalidCredentialsException) {
                         Log::error($e->getMessageToLog());
@@ -41,9 +41,9 @@ return Application::configure(basePath: dirname(__DIR__))
             }
         });
 
-        // $exceptions->render(function (RouteNotFoundException $e, Request $request) {
-        //     if (str_contains($e->getMessage(), 'login')) {
-        //         return HttpResponseHelper::error(message: 'User not authenticated', status: 403);
-        //     }
-        // });
+        $exceptions->render(function (RouteNotFoundException $e, Request $request) {
+            if (str_contains($e->getMessage(), 'login')) {
+                return HttpResponseHelper::error(message: 'User not authenticated', status: Response::HTTP_FORBIDDEN);
+            }
+        });
     })->create();

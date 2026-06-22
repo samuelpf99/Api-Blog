@@ -2,6 +2,7 @@
 
 namespace App\Modules\Tag\Resources;
 
+use App\Modules\Post\Resources\PostResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -16,6 +17,7 @@ class TagResource extends JsonResource
     {
         return [
             'name' => $this->name,
+            'posts' => PostResource::collection($this->posts),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

@@ -22,7 +22,7 @@ class Category extends Model
         'name' => Operator::Equal,
     ];
 
-    public function post(): HasMany
+    public function posts(): HasMany
     {
         return $this->hasMany(Post::class, 'category_id', 'id');
     }

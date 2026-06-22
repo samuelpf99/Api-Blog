@@ -2,7 +2,7 @@
 
 namespace App\Modules\Role\Models;
 
-use App\Modules\PostReaction\Resources\RoleResource;
+use App\Modules\Role\Resources\RoleResource;
 use App\Modules\Shared\Constants\Operator;
 use App\Modules\Shared\Traits\Filterable;
 use Illuminate\Database\Eloquent\Attributes\UseResource;

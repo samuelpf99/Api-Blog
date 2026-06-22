@@ -16,7 +16,7 @@ class Media extends Model
 
     protected $fillable = ['filename', 'filename_stored', 'url', 'mimetype', 'extension', 'size', 'dimension', 'owner_id'];
 
-    public static array $relationNames = [];
+    public static array $relationNames = ['owner'];
 
     public static array $filters = [
         'filename' => Operator::Equal,

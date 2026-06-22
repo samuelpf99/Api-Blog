@@ -1,4 +1,4 @@
-# 👥 Roles del Sistema
+# 👥 Roles del sistema
 
 ## 📚 Permisos Disponibles
 

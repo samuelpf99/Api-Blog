@@ -2,6 +2,8 @@
 
 namespace App\Modules\User\Resources;
 
+use App\Modules\Comment\Resources\CommentResource;
+use App\Modules\Post\Resources\PostResource;
 use App\Modules\Role\Resources\RoleResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -22,7 +24,9 @@ class UserResource extends JsonResource
             'state' => $this->state,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
-            'roles' => RoleResource::collection($this->roles)
+            'roles' => RoleResource::collection($this->roles),
+            'posts' => PostResource::collection($this->posts),
+            'comments' => CommentResource::collection($this->comments)
         ];
     }
 }

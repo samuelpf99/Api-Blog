@@ -45,7 +45,7 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    public static array $relationNames = ['posts', 'comments'];
+    public static array $relationNames = ['roles','posts', 'comments'];
 
     public static array $filters = [
         'name' => Operator::Equal,

@@ -2,7 +2,6 @@
 
 namespace App\Modules\Role\Controllers;
 
-use App\Modules\PostReaction\Resources\RoleResource;
 use App\Modules\Role\Actions\RoleCreateAction;
 use App\Modules\Role\Actions\RoleUpdateAction;
 use App\Modules\Role\Gates\RoleGates;
@@ -12,6 +11,7 @@ use App\Modules\Role\Requests\RoleDeleteRequest;
 use App\Modules\Role\Requests\RoleGetAllRequest;
 use App\Modules\Role\Requests\RoleGetRequest;
 use App\Modules\Role\Requests\RoleUpdateRequest;
+use App\Modules\Role\Resources\RoleResource;
 use App\Modules\Shared\Base\BaseController;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
